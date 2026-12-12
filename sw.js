@@ -1,10 +1,11 @@
-/* PraiaPedido — Service Worker (Cache rápido p/ 4G fraco de praia) */
-var CACHE_NAME = "praiapedido-shell-v1";
+/* PraiaPedido — Service Worker v2 (Cache local seguro p/ 4G fraco de praia) */
+var CACHE_NAME = "praiapedido-shell-v2";
 var SHELL_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
   "./js/qrcode.js",
+  "./js/supabase.min.js",
   "./js/supabase-client.js"
 ];
 
@@ -31,9 +32,15 @@ self.addEventListener("activate", function (ev) {
 self.addEventListener("fetch", function (ev) {
   var req = ev.request;
   if (req.method !== "GET") return;
-  var url = req.url || "";
-  // Nunca faz cache de chamadas de API do Supabase
-  if (url.indexOf("supabase.co") !== -1) return;
+
+  // Nunca intercepta requisições externas (Supabase API, Realtime, etc.)
+  var url;
+  try {
+    url = new URL(req.url);
+  } catch (e) {
+    return;
+  }
+  if (url.origin !== self.location.origin) return;
 
   ev.respondWith(
     fetch(req).then(function (res) {
@@ -44,7 +51,9 @@ self.addEventListener("fetch", function (ev) {
       return res;
     }).catch(function () {
       return caches.match(req).then(function (cached) {
-        return cached || caches.match("./index.html");
+        if (cached) return cached;
+        if (req.mode === "navigate") return caches.match("./index.html");
+        return Response.error();
       });
     })
   );
