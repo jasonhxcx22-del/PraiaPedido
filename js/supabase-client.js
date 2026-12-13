@@ -1,8 +1,9 @@
 /**
- * PraiaPedido — Cliente Supabase (Produção) + Realtime + Fila Offline 4G
+ * PraiaPedido — Cliente Supabase (Produção) + Perfis (Dono/Atendente/Cozinha) + Realtime + Fila Offline 4G
  *
  * - Usa APENAS a Publishable key (nunca secret/service_role)
- * - Isolamento multi-barraca (barraca_id) garantido por RLS no banco
+ * - Perfis reais validados por RLS no banco: dono, atendente, cozinha
+ * - Convites por e-mail autorizado + link para WhatsApp (?convite=TOKEN)
  * - Cliente (banhista) opera exclusivamente via RPCs validadas por token
  * - Fila offline com idempotency_key para tolerância ao 4G fraco da praia
  */
@@ -71,7 +72,7 @@
       msg.indexOf("fetch") !== -1;
   }
 
-  // ---- Auth (Dono / Equipe) ----
+  // ---- Auth (Dono / Atendente / Cozinha) ----
 
   async function getSession() {
     var client = initClient();
@@ -80,23 +81,33 @@
     return res.data ? res.data.session : null;
   }
 
-  async function signUp(email, password, barracaNome, gsCount) {
+  async function signUp(email, password, barracaNome, gsCount, inviteToken, memberNome) {
     var client = initClient();
     if (!client) throw new Error("Biblioteca Supabase indisponível (sem internet).");
     var res = await client.auth.signUp({ email: email, password: password });
     if (res.error) throw res.error;
-    // Se sessão já veio ativa (Confirm email desabilitado), já cria a barraca
     if (res.data && res.data.session) {
-      await ensureOwnerBarraca(barracaNome, gsCount);
+      if (inviteToken) {
+        await claimMyMembership(inviteToken, memberNome);
+      } else {
+        // Verifica primeiro se já existe convite autorizado por e-mail
+        var claimed = await claimMyMembership(null, memberNome);
+        if (!claimed || !claimed.has_barraca) {
+          await ensureOwnerBarraca(barracaNome, gsCount);
+        }
+      }
     }
     return res.data;
   }
 
-  async function signIn(email, password) {
+  async function signIn(email, password, inviteToken, memberNome) {
     var client = initClient();
     if (!client) throw new Error("Biblioteca Supabase indisponível (sem internet).");
     var res = await client.auth.signInWithPassword({ email: email, password: password });
     if (res.error) throw res.error;
+    if (inviteToken) {
+      await claimMyMembership(inviteToken, memberNome);
+    }
     return res.data;
   }
 
@@ -117,29 +128,97 @@
     return res.data;
   }
 
-  // ---- Carregamento Completo do Estado do Dono/Equipe ----
+  // ---- Convites & Vínculo de Equipe ----
 
-  async function loadOwnerState(fallbackNome, fallbackGs) {
+  async function getInvitePreview(token) {
+    var client = initClient();
+    if (!client) return { ok: false, error: "Sem conexão com o servidor." };
+    var res = await client.rpc("get_invite_preview", { p_token: token });
+    if (res.error) return { ok: false, error: res.error.message };
+    return res.data;
+  }
+
+  async function claimMyMembership(token, nome) {
+    var client = initClient();
+    if (!client) return null;
+    var res = await client.rpc("claim_my_membership", {
+      p_token: token || null,
+      p_nome: nome || null
+    });
+    if (res.error) {
+      // Compatibilidade se o usuário ainda não rodou migration_roles.sql
+      var msg = String(res.error.message || "");
+      if (msg.indexOf("claim_my_membership") !== -1) return null;
+      throw res.error;
+    }
+    return res.data;
+  }
+
+  // ---- Carregamento do Estado conforme o Perfil (dono | atendente | cozinha) ----
+
+  async function loadOwnerState(fallbackNome, fallbackGs, inviteToken, memberNome) {
     var client = initClient();
     if (!client) throw new Error("Supabase offline.");
 
-    var bRes = await client.from("barracas").select("*").limit(1);
+    var session = await getSession();
+    var userEmail = session && session.user ? session.user.email : "";
+
+    var myRole = "dono";
+    var myNome = userEmail ? userEmail.split("@")[0] : "Dono";
+    var targetBarracaId = null;
+
+    // 1. Tenta vincular convites pendentes e descobrir o cargo real no banco
+    var claim = null;
+    try {
+      claim = await claimMyMembership(inviteToken, memberNome);
+    } catch (e) {
+      claim = null;
+    }
+
+    if (claim && claim.ok === false && claim.error) {
+      throw new Error(claim.error);
+    }
+
+    if (claim && claim.has_barraca) {
+      myRole = claim.role || "dono";
+      myNome = claim.nome || myNome;
+      targetBarracaId = claim.barraca_id;
+    }
+
+    // 2. Busca a barraca correspondente
+    var bQuery = client.from("barracas").select("*");
+    if (targetBarracaId) bQuery = bQuery.eq("id", targetBarracaId);
+    var bRes = await bQuery.limit(1);
     if (bRes.error) throw bRes.error;
 
     var bar = (bRes.data && bRes.data[0]) || null;
     if (!bar) {
+      // Usuário novo criando sua própria barraca (vira Dono)
       bar = await ensureOwnerBarraca(fallbackNome || "Barraca Sol & Mar", fallbackGs || 20);
+      myRole = "dono";
     }
 
-    var results = await Promise.all([
+    // 3. Carrega apenas as tabelas permitidas para o cargo (RLS no banco também reforça!)
+    var baseQueries = [
       client.from("menu_items").select("*").eq("barraca_id", bar.id).order("created_at", { ascending: true }),
       client.from("comandas").select("*").eq("barraca_id", bar.id).eq("aberta", true).order("gs", { ascending: true }),
-      client.from("pedidos").select("*").eq("barraca_id", bar.id).order("em", { ascending: true }),
-      client.from("historico_vendas").select("*").eq("barraca_id", bar.id).order("fechada_em", { ascending: false }).limit(200),
-      client.from("estoque_log").select("*").eq("barraca_id", bar.id).order("ts", { ascending: false }).limit(120)
-    ]);
+      client.from("pedidos").select("*").eq("barraca_id", bar.id).order("em", { ascending: true })
+    ];
 
-    results.forEach(function (r) { if (r.error) throw r.error; });
+    if (myRole === "dono") {
+      baseQueries.push(
+        client.from("historico_vendas").select("*").eq("barraca_id", bar.id).order("fechada_em", { ascending: false }).limit(200),
+        client.from("estoque_log").select("*").eq("barraca_id", bar.id).order("ts", { ascending: false }).limit(120),
+        client.from("barraca_membros").select("*").eq("barraca_id", bar.id).order("created_at", { ascending: true }),
+        client.from("barraca_convites").select("*").eq("barraca_id", bar.id).eq("usado", false).order("created_at", { ascending: false })
+      );
+    }
+
+    var results = await Promise.all(baseQueries);
+    // Primeiras 3 são obrigatórias; membros/convites podem não existir antes da migração
+    for (var idx = 0; idx < 3; idx++) {
+      if (results[idx].error) throw results[idx].error;
+    }
 
     var menu = (results[0].data || []).filter(function (m) { return m.ativo !== false; }).map(function (m) {
       return {
@@ -172,7 +251,6 @@
 
     var pedMap = {};
     (results[2].data || []).forEach(function (p) {
-      // Mantém pedidos de comandas abertas ou do dia atual (para aba Prontos hoje do KDS)
       var isToday = new Date(p.em).toDateString() === new Date().toDateString();
       if (comMap[p.comanda_id] || isToday) {
         pedMap[p.id] = {
@@ -189,36 +267,56 @@
       }
     });
 
-    var historico = (results[3].data || []).map(function (h) {
-      return {
-        id: h.id,
-        gs: Number(h.gs),
-        clienteNome: h.cliente_nome,
-        subtotal: Number(h.subtotal),
-        taxa: Number(h.taxa || 0),
-        total: Number(h.total),
-        pagamento: h.pagamento || "pix",
-        fechadaEm: new Date(h.fechada_em).getTime(),
-        itens: Array.isArray(h.itens) ? h.itens : []
-      };
-    });
+    var historico = [];
+    var estLog = [];
+    var membros = [];
+    var convites = [];
 
-    var estLog = (results[4].data || []).map(function (e) {
-      return {
-        id: e.id,
-        ts: new Date(e.ts).getTime(),
-        mid: e.menu_item_id,
-        nome: e.nome,
-        tipo: e.tipo,
-        qtd: Number(e.qtd),
-        saldo: Number(e.saldo),
-        obs: e.obs || ""
-      };
-    });
+    if (myRole === "dono") {
+      if (results[3] && !results[3].error) {
+        historico = (results[3].data || []).map(function (h) {
+          return {
+            id: h.id,
+            gs: Number(h.gs),
+            clienteNome: h.cliente_nome,
+            subtotal: Number(h.subtotal),
+            taxa: Number(h.taxa || 0),
+            total: Number(h.total),
+            pagamento: h.pagamento || "pix",
+            fechadaEm: new Date(h.fechada_em).getTime(),
+            itens: Array.isArray(h.itens) ? h.itens : []
+          };
+        });
+      }
+      if (results[4] && !results[4].error) {
+        estLog = (results[4].data || []).map(function (e) {
+          return {
+            id: e.id,
+            ts: new Date(e.ts).getTime(),
+            mid: e.menu_item_id,
+            nome: e.nome,
+            tipo: e.tipo,
+            qtd: Number(e.qtd),
+            saldo: Number(e.saldo),
+            obs: e.obs || ""
+          };
+        });
+      }
+      if (results[5] && !results[5].error) {
+        membros = results[5].data || [];
+      }
+      if (results[6] && !results[6].error) {
+        convites = results[6].data || [];
+      }
+    }
 
     return {
       barraca_id: bar.id,
       slug: bar.slug,
+      myRole: myRole,
+      myNome: myNome,
+      myEmail: userEmail,
+      myUserId: session && session.user ? session.user.id : null,
       cfg: {
         nome: bar.nome,
         gs: Number(bar.gs_count || 20),
@@ -229,8 +327,41 @@
       com: comMap,
       ped: pedMap,
       historico: historico,
-      estLog: estLog
+      estLog: estLog,
+      membros: membros,
+      convites: convites
     };
+  }
+
+  // ---- Gestão de Equipe (somente Dono) ----
+
+  async function createInvite(barracaId, nome, email, role) {
+    var client = initClient();
+    var session = await getSession();
+    var res = await client.from("barraca_convites").insert({
+      barraca_id: barracaId,
+      nome: String(nome || "").trim(),
+      email: String(email || "").trim().toLowerCase(),
+      role: role,
+      created_by: session && session.user ? session.user.id : null
+    }).select().single();
+    if (res.error) throw res.error;
+    return res.data;
+  }
+
+  async function deleteInvite(inviteId) {
+    var res = await initClient().from("barraca_convites").delete().eq("id", inviteId);
+    if (res.error) throw res.error;
+  }
+
+  async function updateMemberRole(memberId, role) {
+    var res = await initClient().from("barraca_membros").update({ role: role }).eq("id", memberId);
+    if (res.error) throw res.error;
+  }
+
+  async function removeMember(memberId) {
+    var res = await initClient().from("barraca_membros").delete().eq("id", memberId);
+    if (res.error) throw res.error;
   }
 
   // ---- Realtime (Dono / Atendente / Cozinha) ----
@@ -268,7 +399,7 @@
       .subscribe();
   }
 
-  // ---- Operações de Escrita do Dono / Equipe ----
+  // ---- Operações de Escrita ----
 
   async function updateBarraca(barracaId, fields) {
     var res = await initClient().from("barracas").update(fields).eq("id", barracaId);
@@ -533,7 +664,13 @@
     signIn: signIn,
     signOut: signOut,
     ensureOwnerBarraca: ensureOwnerBarraca,
+    getInvitePreview: getInvitePreview,
+    claimMyMembership: claimMyMembership,
     loadOwnerState: loadOwnerState,
+    createInvite: createInvite,
+    deleteInvite: deleteInvite,
+    updateMemberRole: updateMemberRole,
+    removeMember: removeMember,
     subscribeOwnerRealtime: subscribeOwnerRealtime,
     unsubscribeRealtime: unsubscribeRealtime,
     updateBarraca: updateBarraca,
