@@ -33,6 +33,8 @@ small,.s{font-size:12.5px;color:var(--mut)}.xs{font-size:12px;color:var(--mut)}.
 .pal i{width:18px;height:18px;border-radius:50%;display:block;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.pal .on i{box-shadow:0 0 0 2.5px var(--ink)}
 .rl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;background:var(--rt);padding:3px;border-radius:12px}
 .rl.cols3{grid-template-columns:repeat(3,1fr)}
+.rl.cols2{grid-template-columns:repeat(2,1fr)}
+.rl.cols1{grid-template-columns:1fr}
 .rl button{border:0;background:transparent;color:var(--mut);font-size:12.5px;font-weight:800;padding:7px 2px;border-radius:9px;min-height:34px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .rl button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(16,40,61,.08)}
 .badge{background:var(--red);color:#fff;font-size:10px;font-weight:800;min-width:16px;height:16px;padding:0 4px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center}
@@ -113,24 +115,64 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
 .toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:13px;z-index:50;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(16,40,61,.25)}
 .big{font-size:26px;font-weight:800}
 .code-pill{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--rt);padding:3px 8px;border-radius:8px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.sidebar{display:none}
+.sb-brand{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sb-user{margin:12px 0;padding:10px 12px;border-radius:14px;background:var(--rt);display:flex;flex-direction:column;gap:4px}
+.sb-user-name{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-section{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 8px 6px}
+.sb-nav{display:flex;flex-direction:column;gap:4px}
+.sb-link{width:100%;justify-content:space-between;border:0;background:transparent;color:var(--ink);font-size:13.5px;font-weight:700;padding:0 12px;min-height:40px;border-radius:12px}
+.sb-link:hover{background:var(--rt)}
+.sb-link.on{background:var(--btn);color:#fff}
+.sb-link.on .badge{background:rgba(255,255,255,.22);color:#fff}
+.sb-link-l{display:inline-flex;align-items:center;gap:9px}
+.sb-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.sb-role-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+.sb-role-sw button{min-height:28px;font-size:11px;padding:0 4px;border-radius:8px}
+.web-grid-2,.web-split,.kds-grid{display:block}
+.desk-only{display:none}
+.desk-net{display:none}
+@media (min-width:960px){
+  body.desktop-app .web-shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+  body.desktop-app .sidebar{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;background:var(--card);border-right:1px solid var(--line);padding:18px 14px;overflow-y:auto;z-index:25}
+  body.desktop-app .tb{display:none}
+  body.desktop-app .bn{display:none}
+  body.desktop-app .mob-only{display:none !important}
+  body.desktop-app .desk-only{display:block}
+  body.desktop-app .desk-net{display:block;max-width:1200px;margin:14px auto 0;padding:0 30px}
+  body.desktop-app .desk-net:empty{display:none}
+  body.desktop-app main{max-width:1200px;width:100%;padding:24px 30px 90px}
+  body.desktop-app .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  body.desktop-app .web-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  body.desktop-app .web-split{display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px;align-items:start}
+  body.desktop-app .kds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+  body.desktop-app .sb{left:260px;bottom:0;padding-bottom:14px}
+  body.desktop-app .net-bar{max-width:none;margin:0}
+}
 </style>
 </head>
 <body>
-<header class="tb">
-  <div class="in">
-    <div class="top">
-      <div class="brand">
-        <span class="logo"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 12a11 9 0 0 1 22 0z" fill="currentColor"/><path d="M13 12v12" stroke="currentColor" stroke-width="2"/></svg></span>
-        <span>PraiaPedido<small id="nome">Comanda Digital</small></span>
+<div class="web-shell">
+  <aside id="sidebar" class="sidebar" aria-label="Menu lateral"></aside>
+  <div class="web-main">
+    <header class="tb">
+      <div class="in">
+        <div class="top">
+          <div class="brand">
+            <span class="logo"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 12a11 9 0 0 1 22 0z" fill="currentColor"/><path d="M13 12v12" stroke="currentColor" stroke-width="2"/></svg></span>
+            <span>PraiaPedido<small id="nome">Comanda Digital</small></span>
+          </div>
+          <div class="top-right" id="top-right"></div>
+        </div>
+        <nav class="rl" id="role-nav" aria-label="Telas do aplicativo" hidden></nav>
+        <div id="net-slot"></div>
       </div>
-      <div class="top-right" id="top-right"></div>
-    </div>
-    <nav class="rl" id="role-nav" aria-label="Telas do aplicativo" hidden></nav>
-    <div id="net-slot"></div>
+    </header>
+    <div id="net-slot-desk" class="desk-net"></div>
+    <main id="app"></main>
+    <div id="bn"></div>
   </div>
-</header>
-<main id="app"></main>
-<div id="bn"></div>
+</div>
 <div id="toast" class="toast" hidden></div>
 
 <!-- Bibliotecas 100% locais (sem depender de CDN externa no 4G da praia) -->
@@ -286,7 +328,17 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         mv("mv-3", 300, "m-4", "perda", -2, 7, "Latas amassadas"),
         mv("mv-4", 1500, "m-1", "entrada", 36, 48, "Compra do fornecedor"),
         mv("mv-5", 1520, "m-11", "entrada", 40, 60, "Compra do fornecedor")
-      ]
+      ],
+      myUserId: "demo-owner",
+      myNome: "Dono (Demo)",
+      myEmail: "dono@barraca.com.br",
+      myRole: "dono",
+      membros: [
+        { id: "mem-1", user_id: "demo-owner", role: "dono", nome: "Você (Dono)", email: "dono@barraca.com.br" },
+        { id: "mem-2", user_id: "demo-att", role: "atendente", nome: "Carlos (Garçom)", email: "carlos@barraca.com.br" },
+        { id: "mem-3", user_id: "demo-coz", role: "cozinha", nome: "Lúcia (Cozinha)", email: "lucia@barraca.com.br" }
+      ],
+      convites: []
     };
   }
 
@@ -297,13 +349,26 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       d = createSeedData();
       LS.set(DEMO_KEY, d);
     }
+    if (!Array.isArray(d.membros)) {
+      d.membros = [
+        { id: "mem-1", user_id: "demo-owner", role: "dono", nome: "Você (Dono)", email: "dono@barraca.com.br" },
+        { id: "mem-2", user_id: "demo-att", role: "atendente", nome: "Carlos (Garçom)", email: "carlos@barraca.com.br" },
+        { id: "mem-3", user_id: "demo-coz", role: "cozinha", nome: "Lúcia (Cozinha)", email: "lucia@barraca.com.br" }
+      ];
+    }
+    if (!Array.isArray(d.convites)) d.convites = [];
+    if (!d.myUserId) d.myUserId = "demo-owner";
     return d;
   }
 
   // ---- Modos Reais de Execução ----
-  // appMode: "portal" | "owner_cloud" | "client_cloud" | "demo"
+  // appMode: "portal" | "invite" | "owner_cloud" | "client_cloud" | "demo"
   var appMode = "portal";
   var portalTab = "login"; // "login" | "signup" | "cliente_pin"
+  var inviteToken = null;
+  var inviteInfo = null;
+  var inviteMode = "signup"; // "signup" | "login"
+  var demoRole = "dono"; // "dono" | "atendente" | "cozinha" (para testar perfis no modo demo)
   var busyMsg = "";
   var portalErr = "";
   var clientTok = null;
@@ -356,8 +421,27 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
   var $ = function (id) { return document.getElementById(id); };
   var cfg = function () { return S.cfg; };
   var pal = function () {
-    if (appMode === "client_cloud" && clientCloudData && clientCloudData.barraca) return clientCloudData.barraca.pal || "3";
+    if (appMode === "client_cloud" && clientCloudData && clientCloudData.barraca) {
+      return LS.get("bp-pal-client") || clientCloudData.barraca.pal || "3";
+    }
     return LS.get("bp-pal") || (S && S.cfg ? S.cfg.pal : "3") || "3";
+  };
+  var ROLE_LABELS = { dono: "Dono", atendente: "Atendente", cozinha: "Cozinha" };
+  var getMyRole = function () {
+    if (appMode === "owner_cloud") return (S && S.myRole) || "dono";
+    if (appMode === "demo") return demoRole || "dono";
+    return "dono";
+  };
+  var allowedViews = function () {
+    var r = getMyRole();
+    if (appMode === "demo") {
+      if (r === "cozinha") return ["cozinha"];
+      if (r === "atendente") return ["atendente", "cozinha"];
+      return ["cliente", "atendente", "cozinha", "gestao"];
+    }
+    if (r === "cozinha") return ["cozinha"];
+    if (r === "atendente") return ["atendente", "cozinha"];
+    return ["atendente", "cozinha", "gestao"];
   };
   var esc = function (s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -559,13 +643,27 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     }
   }
 
-  async function enterOwnerCloud(barracaNome, gsCount) {
+  async function enterOwnerCloud(barracaNome, gsCount, invTok, memNome) {
     busyMsg = "Conectando sua barraca na nuvem...";
     render();
     try {
-      S = await window.PraiaCloud.loadOwnerState(barracaNome, gsCount);
+      var pendInv = LS.get("pp_pending_invite");
+      var useTok = invTok || (pendInv && pendInv.token) || null;
+      var useNome = memNome || (pendInv && pendInv.nome) || null;
+      S = await window.PraiaCloud.loadOwnerState(barracaNome, gsCount, useTok, useNome);
+      if (useTok) {
+        LS.set("pp_pending_invite", null);
+        inviteToken = null;
+        inviteInfo = null;
+        if (window.history && window.history.replaceState && window.location.search.indexOf("convite=") !== -1) {
+          window.history.replaceState({}, "", window.location.pathname);
+        }
+      }
       appMode = "owner_cloud";
-      view = "atendente";
+      var roleNow = S.myRole || "dono";
+      if (roleNow === "cozinha") view = "cozinha";
+      else if (roleNow === "atendente") view = "atendente";
+      else view = window.innerWidth >= 960 ? "gestao" : "atendente";
       busyMsg = "";
       portalErr = "";
       window.PraiaCloud.subscribeOwnerRealtime(
@@ -753,6 +851,38 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     );
   }
 
+  // ---- TELA DE CONVITE DA EQUIPE (?convite=TOKEN) ----
+  function vInvite() {
+    if (busyMsg) {
+      return '<div class="card" style="text-align:center;padding:28px 16px"><h3>' + esc(busyMsg) + '</h3><p class="s" style="margin:6px 0 0">Aguarde um instante...</p></div>';
+    }
+    if (!inviteInfo || !inviteInfo.ok) {
+      return (
+        '<div class="hero"><small>CONVITE DE EQUIPE</small><h1>PraiaPedido</h1></div>' +
+        '<div class="card"><h3>Convite indisponível</h3><p class="m" style="margin:6px 0 12px">' + esc((inviteInfo && inviteInfo.error) || "Este link de convite expirou, já foi usado ou não é válido.") + '</p><button type="button" class="pri full" data-act="exitDemo">Ir para o login</button></div>'
+      );
+    }
+    var roleLbl = ROLE_LABELS[inviteInfo.role] || inviteInfo.role;
+    var lockedEmail = inviteInfo.email ? String(inviteInfo.email) : "";
+    return (
+      '<div class="hero"><small>CONVITE PARA EQUIPE</small><h1>' + esc(inviteInfo.barraca_nome) + '</h1><div class="chs"><span>Perfil: ' + esc(roleLbl) + "</span>" + (inviteInfo.nome ? "<span>Para: " + esc(inviteInfo.nome) + "</span>" : "") + "</div></div>" +
+      '<div class="chips">' +
+        '<button type="button" class="' + (inviteMode === "signup" ? "on" : "") + '" data-act="invMode" data-v="signup">Criar minha conta</button>' +
+        '<button type="button" class="' + (inviteMode === "login" ? "on" : "") + '" data-act="invMode" data-v="login">Já tenho conta</button>' +
+      "</div>" +
+      '<div class="card">' +
+        "<h3>" + (inviteMode === "signup" ? "Ativar meu acesso" : "Entrar e aceitar convite") + "</h3>" +
+        '<p class="s" style="margin:4px 0 8px">' + (inviteMode === "signup" ? "Crie sua senha pessoal para acessar como " + esc(roleLbl) + "." : "Entre com sua conta já cadastrada para entrar na equipe como " + esc(roleLbl) + ".") + "</p>" +
+        (inviteMode === "signup" ? '<label for="inv-nome">Seu nome</label><input id="inv-nome" value="' + esc(inviteInfo.nome || "") + '" placeholder="Ex: Carlos">' : "") +
+        '<label for="inv-email">E-mail</label><input id="inv-email" type="email" autocomplete="email" value="' + esc(lockedEmail) + '"' + (lockedEmail ? " readonly" : "") + ' placeholder="seu@email.com">' +
+        '<label for="inv-pass">' + (inviteMode === "signup" ? "Crie sua senha (mín. 6 caracteres)" : "Sua senha") + '</label><input id="inv-pass" type="password" autocomplete="' + (inviteMode === "signup" ? "new-password" : "current-password") + '" placeholder="••••••">' +
+        (portalErr ? '<div class="err">' + esc(portalErr) + "</div>" : "") +
+        '<button type="button" class="pri full" style="margin-top:12px" data-act="doAcceptInvite">' + (inviteMode === "signup" ? "Criar conta e entrar na barraca" : "Entrar e aceitar convite") + "</button>" +
+        '<button type="button" class="full" style="margin-top:8px" data-act="exitDemo">Voltar ao início</button>' +
+      "</div>"
+    );
+  }
+
   // ---- CLIENTE (Modo Nuvem Travado OU Modo Demo) ----
   function vClienteCloud() {
     var d = clientCloudData;
@@ -861,11 +991,13 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       return '<div class="card"><h2>Conta paga</h2><p class="m">Obrigado! Sua parte já foi recebida.</p><button type="button" class="pri full" data-act="sairMesa">Voltar ao início</button></div>';
     }
     bnav([["home", "Início", "ini"], ["menu", "Cardápio", "card"], ["list", "Comanda", "com"], ["user", "Perfil", "per"]], tabC, "goC");
+    var deskCliTabs = '<div class="chips desk-only"><button type="button" class="' + (tabC === "ini" ? "on" : "") + '" data-act="goC" data-v="ini">Início</button><button type="button" class="' + (tabC === "card" ? "on" : "") + '" data-act="goC" data-v="card">Cardápio</button><button type="button" class="' + (tabC === "com" ? "on" : "") + '" data-act="goC" data-v="com">Comanda</button><button type="button" class="' + (tabC === "per" ? "on" : "") + '" data-act="goC" data-v="per">Perfil</button></div>';
     var all = pedsDe(com.id).flatMap(function (p) { return p.itens.map(function (i) { return Object.assign({}, i, { em: p.em, pn: p.pn }); }); }).sort(function (a, b) { return b.em - a.em; });
     var ac = all.filter(function (i) { return !i.x; }), ch = com.ch || {};
-    if (tabC === "card") return '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Cardápio</h1></div></div>" + menuHTML() + sendBar(false);
+    if (tabC === "card") return deskCliTabs + '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Cardápio</h1></div></div>" + menuHTML() + sendBar(false);
     if (tabC === "com") {
       return (
+        deskCliTabs +
         '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Minha comanda</h1></div></div>" +
         (pedsDe(com.id).length ? pedsDe(com.id).slice().reverse().map(function (p) {
           return '<div class="card"><div class="s" style="margin-bottom:4px"><b>' + hora(p.em) + "</b> · " + esc(p.pn || "") + (p.por === "garçom" ? " (garçom)" : "") + "</div>" + p.itens.map(function (i) { return rowC(i, false); }).join("") + "</div>";
@@ -875,6 +1007,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     }
     if (tabC === "per") {
       return (
+        deskCliTabs +
         '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Perfil</h1></div></div>" +
         '<div class="card"><h3>' + esc(eu.nome) + '</h3><p class="s" style="margin:2px 0 10px">' + (eu.fone ? "Celular final " + esc(eu.fone.slice(-4)) : "Sem celular") + "</p>" +
         '<div class="btns" style="margin-top:0"><button type="button" data-act="trocaP">Trocar pessoa</button><button type="button" data-act="sairMesa">Trocar guarda-sol</button></div></div>' +
@@ -884,6 +1017,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     var pr = ac.filter(function (i) { return i.s !== "entregue"; }).reduce(function (a, i) { return a + i.q; }, 0);
     var en = ac.filter(function (i) { return i.s === "entregue"; }).reduce(function (a, i) { return a + i.q; }, 0);
     return (
+      deskCliTabs +
       '<div class="hero"><div class="hd"><div><small>SUA MESA · PIN ' + esc(com.pin) + "</small><h1>Guarda-sol " + com.gs + '</h1></div><button type="button" class="sm" style="background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff" data-act="sairMesa">Trocar mesa</button></div>' +
       '<div class="chs"><span>' + Object.keys(com.pess).length + " pessoa(s)</span><span>Aberta às " + hora(com.abertaEm) + "</span><span>" + esc(eu.nome) + "</span></div>" +
       '<div class="st"><div><small>Preparando</small><b>' + pr + "</b></div><div><small>Entregues</small><b>" + en + "</b></div></div></div>" +
@@ -943,41 +1077,67 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     };
 
     var body = "";
+    var isDesk = window.innerWidth >= 960 && (appMode === "owner_cloud" || appMode === "demo");
+    var deskTabs =
+      '<div class="chips desk-only">' +
+        '<button type="button" class="' + (tab === "com" ? "on" : "") + '" data-act="tab" data-v="com">Comandas (' + cs.length + ")</button>" +
+        '<button type="button" class="' + (tab === "par" ? "on" : "") + '" data-act="tab" data-v="par">Entregar (' + entr.length + ")</button>" +
+        '<button type="button" class="' + (tab === "cham" ? "on" : "") + '" data-act="tab" data-v="cham">Chamados (' + calls.length + ")</button>" +
+      "</div>";
+
+    function renderComandaDet(c) {
+      var r = calc(c), pe = Object.values(c.pess || {});
+      var podeEncerrarVazia = (pe.length === 0 || r.total === 0);
+      return (
+        '<p class="s" style="margin:2px 0 8px">Aberta às ' + hora(c.abertaEm) + "</p>" +
+        '<button type="button" class="full" data-act="qr" data-v="' + esc(c.id) + '">' + (qrSel === c.id ? "Esconder QR e PIN" : "Mostrar QR e PIN") + "</button>" +
+        (qrSel === c.id ? '<div class="conta" style="text-align:center"><div style="display:inline-block;background:#fff;padding:12px;border-radius:12px">' + buildQrSvg(c.tok, 170) + '</div><div class="big" style="letter-spacing:.15em;margin-top:6px">PIN ' + esc(c.pin) + '</div>' + (S.slug ? '<div class="s" style="margin-top:4px">Código da barraca: <span class="code-pill">' + esc(S.slug) + "</span></div>" : "") + '<div class="btns"><button type="button" class="sm" data-act="copyQrLink" data-v="' + esc(c.tok) + '">Copiar link QR</button><button type="button" class="pri sm" data-act="abreComCli" data-v="' + esc(c.id) + '">Testar como cliente</button></div></div>' : "") +
+        '<p class="s" style="margin:8px 0 2px">Toque na letra para mudar: <span class="lt l-p">P</span> preparando · <span class="lt l-f">F</span> feito · <span class="lt l-e">E</span> entregue</p>' +
+        comandaS(c.id) +
+        (pe.length ? '<div class="conta"><h3>Por pessoa</h3>' + pe.map(function (p) {
+          var d = r.dev[p.id], g = r.pago[p.id];
+          return '<div class="line"><span><b>' + esc(p.nome) + "</b><br><small>" + (g ? "Pago " + hora(g.em) : "Itens " + brl(d.own) + " + div " + brl(d.div)) + "</small></span>" + (g ? '<span class="chip c-e">' + brl(g.valor) + '</span>' : '<button type="button" class="sm" data-act="pedePag" data-v="' + esc(c.id) + "|" + esc(p.id) + '">Receber ' + brl(d.tot) + "</button>") + "</div>";
+        }).join("") + (r.pend.length > 1 ? '<button type="button" class="full" style="margin-top:6px" data-act="pedePag" data-v="' + esc(c.id) + '|all">Receber conta inteira</button>' : "") + "</div>" : "") +
+        pagPanel(c) +
+        (trans === c.id ? '<div class="xrow"><input id="tgs" type="number" placeholder="Novo GS"><button type="button" class="pri sm" data-act="transfere" data-v="' + esc(c.id) + '">Transferir</button><button type="button" class="sm" data-act="naoTrans">Voltar</button></div>' : "") +
+        '<div class="btns"><button type="button" data-act="lancarGarcom" data-v="' + esc(c.id) + '">Lançar itens</button><button type="button" data-act="pedeTrans" data-v="' + esc(c.id) + '">Trocar GS</button>' + (podeEncerrarVazia ? '<button type="button" class="dng-soft" data-act="fecharVazia" data-v="' + esc(c.id) + '">Cancelar mesa</button>' : "") + "</div>"
+      );
+    }
+
     if (tab === "cham") {
-      body = calls.length ? calls.map(function (o) {
+      body = calls.length ? '<div class="web-grid-2">' + calls.map(function (o) {
         return '<div class="card order"><div class="hd"><b>Guarda-sol ' + o.c.gs + (o.t === "conta" ? " pede a conta" : " chama o garçom") + "</b><small>" + hora(o.x.em) + "</small></div><small>" + esc(o.x.nome || "") + '</small><button type="button" class="pri full" style="margin-top:8px" data-act="atendido" data-v="' + esc(o.c.id) + "|" + o.t + '">Atendido</button></div>';
-      }).join("") : '<div class="card"><p class="m" style="margin:0">Nenhum chamado pendente.</p></div>';
+      }).join("") + "</div>" : '<div class="card"><p class="m" style="margin:0">Nenhum chamado pendente.</p></div>';
     } else if (tab === "par") {
-      body = entr.length ? entr.map(function (c) {
+      body = entr.length ? '<div class="web-grid-2">' + entr.map(function (c) {
         var r = prn(c), ag = {};
         r.forEach(function (i) { ag[i.n] = (ag[i.n] || 0) + i.q; });
         return '<div class="card order pr2"><div class="hd"><span class="gsn">Guarda-sol ' + c.gs + "</span><small>Pronto para entrega</small></div>" + Object.entries(ag).map(function (e) { return '<div class="line"><span><b>' + e[1] + "×</b> " + esc(e[0]) + "</span></div>"; }).join("") + '<button type="button" class="grn full" style="margin-top:8px" data-act="entrega" data-v="' + esc(c.id) + '">Entregar prontos (E)</button></div>';
-      }).join("") : '<div class="card"><p class="m" style="margin:0">Nenhum item pronto aguardando entrega.</p></div>';
+      }).join("") + "</div>" : '<div class="card"><p class="m" style="margin:0">Nenhum item pronto aguardando entrega.</p></div>';
     } else {
       var opts = "";
       for (var i = 1; i <= cfg().gs; i++) if (!aberta(i)) opts += '<option value="' + i + '">Guarda-sol ' + i + "</option>";
-      body = '<div class="card"><h3>Abrir comanda</h3>' + (opts ? '<div class="row2" style="margin-top:8px"><select id="ags">' + opts + '</select><button type="button" class="hot" data-act="abre">Abrir e gerar QR</button></div>' : '<p class="s" style="margin:6px 0 0">Todos os guarda-sóis estão ocupados no momento.</p>') + "</div>" +
-        cs.map(function (c) {
-          var r = calc(c), pe = Object.values(c.pess || {}), op = ocom === c.id, np = prn(c).length;
-          var podeEncerrarVazia = (pe.length === 0 || r.total === 0);
-          var det = !op ? "" : (
-            '<p class="s" style="margin:2px 0 8px">Aberta às ' + hora(c.abertaEm) + "</p>" +
-            '<button type="button" class="full" data-act="qr" data-v="' + esc(c.id) + '">' + (qrSel === c.id ? "Esconder QR e PIN" : "Mostrar QR e PIN") + "</button>" +
-            (qrSel === c.id ? '<div class="conta" style="text-align:center"><div style="display:inline-block;background:#fff;padding:12px;border-radius:12px">' + buildQrSvg(c.tok, 170) + '</div><div class="big" style="letter-spacing:.15em;margin-top:6px">PIN ' + esc(c.pin) + '</div>' + (S.slug ? '<div class="s" style="margin-top:4px">Código da barraca: <span class="code-pill">' + esc(S.slug) + "</span></div>" : "") + '<div class="btns"><button type="button" class="sm" data-act="copyQrLink" data-v="' + esc(c.tok) + '">Copiar link QR</button><button type="button" class="pri sm" data-act="abreComCli" data-v="' + esc(c.id) + '">Testar como cliente</button></div></div>' : "") +
-            '<p class="s" style="margin:8px 0 2px">Toque na letra para mudar: <span class="lt l-p">P</span> preparando · <span class="lt l-f">F</span> feito · <span class="lt l-e">E</span> entregue</p>' +
-            comandaS(c.id) +
-            (pe.length ? '<div class="conta"><h3>Por pessoa</h3>' + pe.map(function (p) {
-              var d = r.dev[p.id], g = r.pago[p.id];
-              return '<div class="line"><span><b>' + esc(p.nome) + "</b><br><small>" + (g ? "Pago " + hora(g.em) : "Itens " + brl(d.own) + " + div " + brl(d.div)) + "</small></span>" + (g ? '<span class="chip c-e">' + brl(g.valor) + '</span>' : '<button type="button" class="sm" data-act="pedePag" data-v="' + esc(c.id) + "|" + esc(p.id) + '">Receber ' + brl(d.tot) + "</button>") + "</div>";
-            }).join("") + (r.pend.length > 1 ? '<button type="button" class="full" style="margin-top:6px" data-act="pedePag" data-v="' + esc(c.id) + '|all">Receber conta inteira</button>' : "") + "</div>" : "") +
-            pagPanel(c) +
-            (trans === c.id ? '<div class="xrow"><input id="tgs" type="number" placeholder="Novo GS"><button type="button" class="pri sm" data-act="transfere" data-v="' + esc(c.id) + '">Transferir</button><button type="button" class="sm" data-act="naoTrans">Voltar</button></div>' : "") +
-            '<div class="btns"><button type="button" data-act="lancarGarcom" data-v="' + esc(c.id) + '">Lançar itens</button><button type="button" data-act="pedeTrans" data-v="' + esc(c.id) + '">Trocar GS</button>' + (podeEncerrarVazia ? '<button type="button" class="dng-soft" data-act="fecharVazia" data-v="' + esc(c.id) + '">Cancelar mesa</button>' : "") + "</div>"
-          );
-          return '<div class="card"><button type="button" class="crowh" data-act="ocom" data-v="' + esc(c.id) + '"><span><b class="gsn">GS ' + c.gs + "</b><br><small>" + pe.length + " pessoa(s)" + (np ? " · " + np + " p/ entregar" : "") + "</small></span><b>" + brl(r.total) + " " + ic(op ? "up" : "down", 16) + "</b></button>" + det + "</div>";
-        }).join("");
+      var abrirCard = '<div class="card"><h3>Abrir comanda</h3>' + (opts ? '<div class="row2" style="margin-top:8px"><select id="ags">' + opts + '</select><button type="button" class="hot" data-act="abre">Abrir e gerar QR</button></div>' : '<p class="s" style="margin:6px 0 0">Todos os guarda-sóis estão ocupados no momento.</p>') + "</div>";
+      if (isDesk) {
+        var selC = cs.find(function (x) { return x.id === ocom; }) || cs[0] || null;
+        if (selC && ocom !== selC.id) ocom = selC.id;
+        var listCol = abrirCard + (cs.length ? cs.map(function (c) {
+          var r = calc(c), pe = Object.values(c.pess || {}), np = prn(c).length, isSel = selC && selC.id === c.id;
+          return '<div class="card" style="padding:10px 14px;' + (isSel ? "border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc)" : "") + '"><button type="button" class="crowh" data-act="ocom" data-v="' + esc(c.id) + '"><span><b class="gsn">GS ' + c.gs + "</b><br><small>" + pe.length + " pessoa(s)" + (np ? " · " + np + " p/ entregar" : "") + "</small></span><b class=\"num\">" + brl(r.total) + "</b></button></div>";
+        }).join("") : '<div class="card"><p class="m" style="margin:0">Nenhuma comanda aberta no momento.</p></div>');
+        var detCol = selC
+          ? '<div class="card"><div class="hd" style="margin-bottom:4px"><div><span class="gsn">Guarda-sol ' + selC.gs + '</span></div><b class="num" style="font-size:18px">' + brl(totCom(selC.id)) + "</b></div>" + renderComandaDet(selC) + "</div>"
+          : '<div class="card"><p class="m" style="margin:0">Abra uma comanda ao lado para visualizar itens, QR Code e fechamento.</p></div>';
+        body = '<div class="web-split"><div>' + listCol + "</div><div>" + detCol + "</div></div>";
+      } else {
+        body = abrirCard +
+          cs.map(function (c) {
+            var r = calc(c), pe = Object.values(c.pess || {}), op = ocom === c.id, np = prn(c).length;
+            return '<div class="card"><button type="button" class="crowh" data-act="ocom" data-v="' + esc(c.id) + '"><span><b class="gsn">GS ' + c.gs + "</b><br><small>" + pe.length + " pessoa(s)" + (np ? " · " + np + " p/ entregar" : "") + "</small></span><b>" + brl(r.total) + " " + ic(op ? "up" : "down", 16) + "</b></button>" + (op ? renderComandaDet(c) : "") + "</div>";
+          }).join("");
+      }
     }
-    return '<div class="hd2"><h1>Atendente</h1></div>' + body;
+    return '<div class="hd2"><h1>Atendente</h1></div>' + deskTabs + body;
   }
 
   function vCozinha() {
@@ -987,15 +1147,16 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     if (kfil !== "tudo" && !sectors.some(function (s) { return s.id === kfil; })) kfil = "tudo";
     bnav([["flame", "Em preparo", "fila", nk], ["ok", "Prontos hoje", "ok"]], ktab, "kt");
     var filterBtns = [{ id: "tudo", label: "Tudo" }].concat(sectors);
-    var hd = '<div class="hd2"><h1>Cozinha e bar</h1></div><div class="card"><div class="btns" style="margin:0"><button type="button" class="sm" data-act="som">' + (on ? "Som ligado" : "Som desligado") + '</button><button type="button" class="sm" data-act="testaSom">Testar som</button></div><div class="chips" style="margin:10px 0 0">' + filterBtns.map(function (e) { return '<button type="button" class="' + (kfil === e.id ? "on" : "") + '" data-act="kf" data-v="' + esc(e.id) + '">' + esc(e.label) + "</button>"; }).join("") + "</div></div>";
+    var deskKdsTabs = '<div class="chips desk-only"><button type="button" class="' + (ktab === "fila" ? "on" : "") + '" data-act="kt" data-v="fila">Em preparo (' + nk + ')</button><button type="button" class="' + (ktab === "ok" ? "on" : "") + '" data-act="kt" data-v="ok">Prontos hoje</button></div>';
+    var hd = '<div class="hd2"><h1>Cozinha e bar</h1></div>' + deskKdsTabs + '<div class="card"><div class="btns" style="margin:0"><button type="button" class="sm" data-act="som">' + (on ? "Som ligado" : "Som desligado") + '</button><button type="button" class="sm" data-act="testaSom">Testar som</button></div><div class="chips" style="margin:10px 0 0">' + filterBtns.map(function (e) { return '<button type="button" class="' + (kfil === e.id ? "on" : "") + '" data-act="kf" data-v="' + esc(e.id) + '">' + esc(e.label) + "</button>"; }).join("") + "</div></div>";
     if (ktab === "ok") {
       var psOk = all.filter(function (p) { return new Date(p.em).toDateString() === hj && !p.itens.some(isNovo); }).sort(function (a, b) { return (b.ph || b.em) - (a.ph || a.em); });
-      return hd + (psOk.length ? psOk.map(function (p) {
+      return hd + (psOk.length ? '<div class="kds-grid">' + psOk.map(function (p) {
         return '<div class="card"><div class="hd"><span class="gsn">Guarda-sol ' + p.gs + "</span><small>" + (p.ph ? "pronto às " + hora(p.ph) + " · " + dur(p.ph - p.em) : hora(p.em)) + "</small></div>" + p.itens.filter(function (i) { return !i.x; }).map(function (i) { return '<div class="line"><span><b>' + i.q + "×</b> " + esc(i.n) + "</span></div>"; }).join("") + "</div>";
-      }).join("") : '<div class="card"><p class="m" style="margin:0">Nada pronto ainda.</p></div>');
+      }).join("") + "</div>" : '<div class="card"><p class="m" style="margin:0">Nada pronto ainda.</p></div>');
     }
     var ps = all.filter(function (p) { return p.itens.some(function (i) { return isNovo(i) && (kfil === "tudo" || sOf(i) === kfil); }); }).sort(function (a, b) { return a.em - b.em; });
-    return hd + (ps.length ? ps.map(function (p) {
+    return hd + (ps.length ? '<div class="kds-grid">' + ps.map(function (p) {
       var orderSecIds = [];
       p.itens.forEach(function (i) { var sc = sOf(i); if (isNovo(i) && orderSecIds.indexOf(sc) === -1) orderSecIds.push(sc); });
       return '<div class="card order"><div class="hd"><span class="gsn">GS ' + p.gs + "</span>" + tm(p.em) + "</div><small>" + esc(p.pn || "") + "</small>" +
@@ -1004,7 +1165,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
           var lbl = sectorLabel(s);
           return it.length ? '<div class="blk"><h3>' + esc(lbl) + "</h3>" + it.map(function (i) { return '<div style="font-size:15px;font-weight:800;padding:2px 0">' + i.q + "× " + esc(i.n) + "</div>"; }).join("") + '<button type="button" class="pri full" style="margin-top:8px" data-act="prontoB" data-v="' + esc(p.id) + "|" + esc(s) + '">' + esc(lbl) + " pronto</button></div>" : "";
         }).join("") + "</div>";
-    }).join("") : '<div class="card"><p class="m" style="margin:0">Cozinha livre no momento.</p></div>');
+    }).join("") + "</div>" : '<div class="card"><p class="m" style="margin:0">Cozinha livre no momento.</p></div>');
   }
 
   function aggregate(list) {
@@ -1081,22 +1242,28 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         kpi("Em aberto agora", brl(emAberto), comandasAbertas.length + " mesas abertas") +
         kpi("Receita de itens", brl(A.sub), "Sem taxa de serviço") +
       "</div>" +
-      '<div class="card"><div class="hd" style="margin-bottom:4px"><h3 style="font-size:14.5px">' + (hourMode ? "Faturamento por hora" : "Faturamento por dia") + "</h3>" + (sel ? '<button type="button" class="sm" data-act="limparDia">Todos os dias</button>' : '<span class="s num">Pico ' + brl(maxCol > 1 ? maxCol : 0) + "</span>") + '</div><div class="chart-cols" style="grid-template-columns:repeat(' + cols.length + ',1fr)">' +
-        cols.map(function (c) {
-          var pc = c.total > 0 ? Math.max(4, Math.round((c.total / maxCol) * 100)) : 0;
-          var tag = hourMode ? "div" : "button";
-          var attrs = hourMode ? ' class="chart-col static"' : ' type="button" class="chart-col' + (sel === c.key ? " active" : "") + '" data-act="dia" data-v="' + c.key + '"';
-          return "<" + tag + attrs + '><div class="chart-bar" style="height:' + (pc * 0.82) + "px;" + (pc === 0 ? "opacity:.25;min-height:2px" : "") + '"></div><div class="chart-lab">' + c.label + "</div></" + tag + ">";
-        }).join("") +
-      '</div><div class="s" style="margin-top:8px">' + (selCol ? esc(dowLabel(selCol.ts)) + " · " + brl(selCol.total) + " em " + selCol.n + " contas" : (hourMode ? "Horas do dia, das 8h às 20h" : "Toque em uma coluna para filtrar o dia")) + "</div></div>" +
-      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Receita por categoria</h3>' + (catKeys.length === 0 ? '<p class="m" style="margin:0">Sem vendas no período.</p>' : catKeys.map(function (k) { var pc = (A.cats[k] / catTotal) * 100; return '<div class="hbar-row"><span style="font-size:12.5px;font-weight:700">' + esc(k) + '</span><div class="hbar-track"><div class="hbar-fill" style="width:' + pc.toFixed(1) + '%"></div></div><span class="num" style="font-size:12.5px;font-weight:800;text-align:right">' + brl(A.cats[k]) + "</span></div>"; }).join("")) + "</div>" +
-      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Formas de pagamento</h3><div class="stack-bar">' + Object.keys(PAG).map(function (k) { var w = (A.pag[k] / pagTotal) * 100; return w > 0 ? '<div style="width:' + w.toFixed(2) + "%;background:" + PAG[k].color + '"></div>' : ""; }).join("") + '</div><div style="margin-top:10px">' + Object.keys(PAG).map(function (k) { return '<div class="line"><span style="display:inline-flex;align-items:center;gap:7px;font-weight:700"><span class="legend-dot" style="background:' + PAG[k].color + '"></span>' + PAG[k].label + '</span><span class="num"><b>' + brl(A.pag[k]) + "</b> <small>" + fmtPct((A.pag[k] / pagTotal) * 100) + "</small></span></div>"; }).join("") + "</div></div>" +
-      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Itens que mais dão lucro</h3>' + (top.length === 0 ? '<p class="m" style="margin:0">Sem vendas no período.</p>' : top.map(function (it) { return '<div class="line"><div><b>' + esc(it.nome) + '</b><br><small class="num">' + it.qtd + " un · receita " + brl(it.rec) + '</small></div><span class="chip c-e num">' + brl(it.lucro) + "</span></div>"; }).join("")) + "</div>" +
-      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Últimas contas fechadas</h3>' + (ultimas.length === 0 ? '<p class="m" style="margin:0">Nenhuma conta fechada no período.</p>' : ultimas.map(function (h) { return '<div class="line"><div><b>GS ' + h.gs + " · " + esc(h.clienteNome) + "</b><br><small>" + fmtWhen(h.fechadaEm) + " · " + PAG[h.pagamento || "pix"].label + (h.taxa > 0 ? " · c/ 10%" : "") + '</small></div><b class="num">' + brl(h.total) + "</b></div>"; }).join("")) + "</div>" +
-      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Encerrar comandas abertas</h3>' +
-        (zerarStep === 0
-          ? '<div class="row2"><button type="button" class="dng-soft" data-act="pedeZerar">Zerar comandas</button>' + (appMode === "demo" ? '<button type="button" data-act="demo2">Restaurar demo</button>' : '<button type="button" data-act="lockGestao">' + ic("lock", 15) + " Bloquear Gestão</button>") + "</div>"
-          : '<div class="row2"><button type="button" data-act="naoZerar">Cancelar</button><button type="button" class="dng" data-act="zerar">Confirmar limpeza</button></div>') +
+      '<div class="web-grid-2">' +
+        '<div class="card"><div class="hd" style="margin-bottom:4px"><h3 style="font-size:14.5px">' + (hourMode ? "Faturamento por hora" : "Faturamento por dia") + "</h3>" + (sel ? '<button type="button" class="sm" data-act="limparDia">Todos os dias</button>' : '<span class="s num">Pico ' + brl(maxCol > 1 ? maxCol : 0) + "</span>") + '</div><div class="chart-cols" style="grid-template-columns:repeat(' + cols.length + ',1fr)">' +
+          cols.map(function (c) {
+            var pc = c.total > 0 ? Math.max(4, Math.round((c.total / maxCol) * 100)) : 0;
+            var tag = hourMode ? "div" : "button";
+            var attrs = hourMode ? ' class="chart-col static"' : ' type="button" class="chart-col' + (sel === c.key ? " active" : "") + '" data-act="dia" data-v="' + c.key + '"';
+            return "<" + tag + attrs + '><div class="chart-bar" style="height:' + (pc * 0.82) + "px;" + (pc === 0 ? "opacity:.25;min-height:2px" : "") + '"></div><div class="chart-lab">' + c.label + "</div></" + tag + ">";
+          }).join("") +
+        '</div><div class="s" style="margin-top:8px">' + (selCol ? esc(dowLabel(selCol.ts)) + " · " + brl(selCol.total) + " em " + selCol.n + " contas" : (hourMode ? "Horas do dia, das 8h às 20h" : "Toque em uma coluna para filtrar o dia")) + "</div></div>" +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Receita por categoria</h3>' + (catKeys.length === 0 ? '<p class="m" style="margin:0">Sem vendas no período.</p>' : catKeys.map(function (k) { var pc = (A.cats[k] / catTotal) * 100; return '<div class="hbar-row"><span style="font-size:12.5px;font-weight:700">' + esc(k) + '</span><div class="hbar-track"><div class="hbar-fill" style="width:' + pc.toFixed(1) + '%"></div></div><span class="num" style="font-size:12.5px;font-weight:800;text-align:right">' + brl(A.cats[k]) + "</span></div>"; }).join("")) + "</div>" +
+      "</div>" +
+      '<div class="web-grid-2">' +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Formas de pagamento</h3><div class="stack-bar">' + Object.keys(PAG).map(function (k) { var w = (A.pag[k] / pagTotal) * 100; return w > 0 ? '<div style="width:' + w.toFixed(2) + "%;background:" + PAG[k].color + '"></div>' : ""; }).join("") + '</div><div style="margin-top:10px">' + Object.keys(PAG).map(function (k) { return '<div class="line"><span style="display:inline-flex;align-items:center;gap:7px;font-weight:700"><span class="legend-dot" style="background:' + PAG[k].color + '"></span>' + PAG[k].label + '</span><span class="num"><b>' + brl(A.pag[k]) + "</b> <small>" + fmtPct((A.pag[k] / pagTotal) * 100) + "</small></span></div>"; }).join("") + "</div></div>" +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Itens que mais dão lucro</h3>' + (top.length === 0 ? '<p class="m" style="margin:0">Sem vendas no período.</p>' : top.map(function (it) { return '<div class="line"><div><b>' + esc(it.nome) + '</b><br><small class="num">' + it.qtd + " un · receita " + brl(it.rec) + '</small></div><span class="chip c-e num">' + brl(it.lucro) + "</span></div>"; }).join("")) + "</div>" +
+      "</div>" +
+      '<div class="web-grid-2">' +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Últimas contas fechadas</h3>' + (ultimas.length === 0 ? '<p class="m" style="margin:0">Nenhuma conta fechada no período.</p>' : ultimas.map(function (h) { return '<div class="line"><div><b>GS ' + h.gs + " · " + esc(h.clienteNome) + "</b><br><small>" + fmtWhen(h.fechadaEm) + " · " + PAG[h.pagamento || "pix"].label + (h.taxa > 0 ? " · c/ 10%" : "") + '</small></div><b class="num">' + brl(h.total) + "</b></div>"; }).join("")) + "</div>" +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Encerrar comandas abertas</h3>' +
+          (zerarStep === 0
+            ? '<div class="row2"><button type="button" class="dng-soft" data-act="pedeZerar">Zerar comandas</button>' + (appMode === "demo" ? '<button type="button" data-act="demo2">Restaurar demo</button>' : '<button type="button" data-act="lockGestao">' + ic("lock", 15) + " Bloquear Gestão</button>") + "</div>"
+            : '<div class="row2"><button type="button" data-act="naoZerar">Cancelar</button><button type="button" class="dng" data-act="zerar">Confirmar limpeza</button></div>') +
+        "</div>" +
       "</div>"
     );
   }
@@ -1133,14 +1300,18 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         '<button type="button" class="' + (efil === "atencao" ? "on" : "") + '" data-act="efil" data-v="atencao">Atenção (' + (baixo + esgot) + ")</button>" +
         '<button type="button" class="' + (efil === "esgotado" ? "on" : "") + '" data-act="efil" data-v="esgotado">Esgotados (' + esgot + ")</button>" +
       "</div>" +
-      '<div class="card">' + (lista.length === 0 ? '<p class="m" style="margin:0">Nenhum item neste filtro.</p>' : lista.map(function (m) {
-        var st = estSt(m), cor = st === "esgotado" ? "var(--red)" : (st === "baixo" ? "var(--amber)" : "var(--green)");
-        var pc = Math.min(100, Math.round((m.estoque / Math.max((m.minimo || 1) * 3, 1)) * 100));
-        var aberto = estEdit === m.id;
-        return '<div class="stock-row"><div class="hd" style="align-items:flex-start"><div><b>' + esc(m.nome) + '</b><div class="s">' + esc(m.cat) + " · " + esc(sectorLabel(m.set)) + " · mínimo " + (m.minimo || 0) + '</div></div><div><div class="stock-qty">' + m.estoque + '</div><span class="chip ' + (st === "ok" ? "c-e" : (st === "baixo" ? "c-p" : "c-d")) + '">' + (st === "ok" ? "Em dia" : (st === "baixo" ? "Baixo" : "Esgotado")) + '</span></div></div><div class="stock-level"><i style="width:' + pc + "%;background:" + cor + '"></i></div><div class="hd" style="margin-top:8px"><span class="s num">Custo ' + brl(m.custo || 0) + " · em estoque " + brl((m.custo || 0) * m.estoque) + '</span><button type="button" class="sm" data-act="estOpen" data-v="' + esc(m.id) + '">' + (aberto ? "Fechar" : "Movimentar") + "</button></div>" + (aberto ? '<div class="conta" style="margin-top:10px"><div class="row2"><div><label for="etipo">Movimento</label><select id="etipo"><option value="entrada">Entrada de compra</option><option value="perda">Perda ou quebra</option><option value="ajuste">Ajustar contagem</option></select></div><div><label for="eqtd">Quantidade</label><input id="eqtd" type="number" inputmode="numeric" min="0" placeholder="Ex: 24"></div></div><div class="row2" style="margin-top:10px"><button type="button" data-act="estClose">Cancelar</button><button type="button" class="pri" data-act="estSalvar" data-v="' + esc(m.id) + '">Registrar</button></div></div>' : "") + "</div>";
-      }).join("")) + "</div>" +
-      (sugestao.length === 0 ? '<div class="card"><h3 style="font-size:14.5px">Reposição sugerida</h3><p class="m" style="margin:4px 0 0">Todos os itens estão acima do mínimo.</p></div>' : '<div class="card"><h3 style="font-size:14.5px">Reposição sugerida</h3><p class="s" style="margin:2px 0 8px">Quantidade para chegar a 2× o mínimo.</p>' + sugestao.map(function (x) { return '<div class="line"><span><b>' + esc(x.m.nome) + '</b></span><span class="num"><b>+' + x.qtd + "</b> <small>" + brl(x.qtd * (x.m.custo || 0)) + "</small></span></div>"; }).join("") + '<div class="tot"><span>Custo estimado</span><span class="num">' + brl(sugTotal) + '</span></div><button type="button" class="pri full" style="margin-top:10px" data-act="reporSug">Registrar reposição</button></div>') +
-      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Movimentações recentes</h3>' + ((S.estLog || []).length === 0 ? '<p class="m" style="margin:0">Nenhuma movimentação ainda.</p>' : (S.estLog || []).slice(0, 8).map(function (x) { var T = { entrada: "Entrada", venda: "Venda", perda: "Perda", ajuste: "Ajuste", estorno: "Estorno" }; return '<div class="line"><div><b>' + esc(x.nome) + "</b><br><small>" + fmtWhen(x.ts) + " · " + (T[x.tipo] || x.tipo) + (x.obs ? " · " + esc(x.obs) : "") + '</small></div><div style="text-align:right"><b class="num" style="color:' + (x.qtd < 0 ? "var(--red-ink)" : "var(--green-ink)") + '">' + (x.qtd > 0 ? "+" : "") + x.qtd + '</b><br><small class="num">saldo ' + x.saldo + "</small></div></div>"; }).join("")) + "</div>"
+      '<div class="web-grid-2">' +
+        '<div class="card">' + (lista.length === 0 ? '<p class="m" style="margin:0">Nenhum item neste filtro.</p>' : lista.map(function (m) {
+          var st = estSt(m), cor = st === "esgotado" ? "var(--red)" : (st === "baixo" ? "var(--amber)" : "var(--green)");
+          var pc = Math.min(100, Math.round((m.estoque / Math.max((m.minimo || 1) * 3, 1)) * 100));
+          var aberto = estEdit === m.id;
+          return '<div class="stock-row"><div class="hd" style="align-items:flex-start"><div><b>' + esc(m.nome) + '</b><div class="s">' + esc(m.cat) + " · " + esc(sectorLabel(m.set)) + " · mínimo " + (m.minimo || 0) + '</div></div><div><div class="stock-qty">' + m.estoque + '</div><span class="chip ' + (st === "ok" ? "c-e" : (st === "baixo" ? "c-p" : "c-d")) + '">' + (st === "ok" ? "Em dia" : (st === "baixo" ? "Baixo" : "Esgotado")) + '</span></div></div><div class="stock-level"><i style="width:' + pc + "%;background:" + cor + '"></i></div><div class="hd" style="margin-top:8px"><span class="s num">Custo ' + brl(m.custo || 0) + " · em estoque " + brl((m.custo || 0) * m.estoque) + '</span><button type="button" class="sm" data-act="estOpen" data-v="' + esc(m.id) + '">' + (aberto ? "Fechar" : "Movimentar") + "</button></div>" + (aberto ? '<div class="conta" style="margin-top:10px"><div class="row2"><div><label for="etipo">Movimento</label><select id="etipo"><option value="entrada">Entrada de compra</option><option value="perda">Perda ou quebra</option><option value="ajuste">Ajustar contagem</option></select></div><div><label for="eqtd">Quantidade</label><input id="eqtd" type="number" inputmode="numeric" min="0" placeholder="Ex: 24"></div></div><div class="row2" style="margin-top:10px"><button type="button" data-act="estClose">Cancelar</button><button type="button" class="pri" data-act="estSalvar" data-v="' + esc(m.id) + '">Registrar</button></div></div>' : "") + "</div>";
+        }).join("")) + "</div>" +
+        '<div>' +
+          (sugestao.length === 0 ? '<div class="card"><h3 style="font-size:14.5px">Reposição sugerida</h3><p class="m" style="margin:4px 0 0">Todos os itens estão acima do mínimo.</p></div>' : '<div class="card"><h3 style="font-size:14.5px">Reposição sugerida</h3><p class="s" style="margin:2px 0 8px">Quantidade para chegar a 2× o mínimo.</p>' + sugestao.map(function (x) { return '<div class="line"><span><b>' + esc(x.m.nome) + '</b></span><span class="num"><b>+' + x.qtd + "</b> <small>" + brl(x.qtd * (x.m.custo || 0)) + "</small></span></div>"; }).join("") + '<div class="tot"><span>Custo estimado</span><span class="num">' + brl(sugTotal) + '</span></div><button type="button" class="pri full" style="margin-top:10px" data-act="reporSug">Registrar reposição</button></div>') +
+          '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Movimentações recentes</h3>' + ((S.estLog || []).length === 0 ? '<p class="m" style="margin:0">Nenhuma movimentação ainda.</p>' : (S.estLog || []).slice(0, 8).map(function (x) { var T = { entrada: "Entrada", venda: "Venda", perda: "Perda", ajuste: "Ajuste", estorno: "Estorno" }; return '<div class="line"><div><b>' + esc(x.nome) + "</b><br><small>" + fmtWhen(x.ts) + " · " + (T[x.tipo] || x.tipo) + (x.obs ? " · " + esc(x.obs) : "") + '</small></div><div style="text-align:right"><b class="num" style="color:' + (x.qtd < 0 ? "var(--red-ink)" : "var(--green-ink)") + '">' + (x.qtd > 0 ? "+" : "") + x.qtd + '</b><br><small class="num">saldo ' + x.saldo + "</small></div></div>"; }).join("")) + "</div>" +
+        "</div>" +
+      "</div>"
     );
   }
 
@@ -1172,51 +1343,134 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
           );
         }).join("");
     return (
-      (S.slug ? '<div class="card"><h3 style="font-size:14.5px">Identificação da Barraca na Nuvem</h3><p class="s" style="margin:4px 0 8px">Código para clientes digitarem junto com Guarda-Sol + PIN:</p><div class="hd"><span class="code-pill">' + esc(S.slug) + '</span><button type="button" class="sm" data-act="copySlug">Copiar código</button></div></div>' : "") +
-      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Cor padrão da barraca</h3><div class="btns" style="margin-top:0">' + [1, 2, 3].map(function (k) { return '<button type="button" class="pb' + (pal() == k ? " on" : "") + '" data-act="palDef" data-v="' + k + '"><i style="background:' + PALC[k] + '"></i>' + PALN[k] + "</button>"; }).join("") + "</div></div>" +
-      '<div class="card"><h3 style="font-size:14.5px">Configuração da barraca</h3>' +
-        '<div class="row2"><div><label for="cnome">Nome</label><input id="cnome" value="' + esc(c.nome) + '"></div><div><label for="cgs">Guarda-sóis</label><input id="cgs" type="number" value="' + c.gs + '"></div></div>' +
-        '<div class="row2"><div><label for="cslug">Código na nuvem</label><input id="cslug" value="' + esc(S.slug || slugify(c.nome)) + '" placeholder="ex: point-do-gordao"></div><div><label for="cpin">PIN da Gestão (4 díg.)</label><input id="cpin" inputmode="numeric" maxlength="4" value="' + esc(c.pin || "1234") + '"></div></div>' +
-        '<button type="button" class="pri full" style="margin-top:10px" data-act="salvaCfg">Salvar barraca</button>' +
-      "</div>" +
-      '<div class="card"><h3 style="font-size:14.5px">' + (ed ? "Editar item" : "Novo item do cardápio") + "</h3>" +
-        '<label for="inome">Título do produto</label><input id="inome" value="' + (ed ? esc(ed.nome) : "") + '" placeholder="Ex: Caipirinha de Morango">' +
-        '<label for="idesc">Descrição curta</label><input id="idesc" value="' + (ed ? esc(ed.desc) : "") + '" placeholder="Ex: Morangos frescos macerados, gelo e cachaça">' +
-        '<div class="row2">' +
-          '<div>' +
-            '<div class="hd"><label for="icat">Categoria</label><button type="button" class="ln" style="font-size:11.5px;min-height:24px" data-act="toggleNewCat">+ Nova</button></div>' +
-            '<select id="icat">' + cats.map(function (catOpt) { return '<option value="' + esc(catOpt) + '"' + (curCatVal === catOpt ? " selected" : "") + ">" + esc(catOpt) + "</option>"; }).join("") + '<option value="__new__">+ Nova categoria...</option></select>' +
-            '<div id="box-new-cat" class="row2" style="margin-top:6px" hidden><input id="icat-new" placeholder="Ex: Drinks"><button type="button" class="pri sm" data-act="addCustomCat">Criar</button></div>' +
+      '<div class="web-grid-2">' +
+        '<div>' +
+          (S.slug ? '<div class="card"><h3 style="font-size:14.5px">Identificação da Barraca na Nuvem</h3><p class="s" style="margin:4px 0 8px">Código para clientes digitarem junto com Guarda-Sol + PIN:</p><div class="hd"><span class="code-pill">' + esc(S.slug) + '</span><button type="button" class="sm" data-act="copySlug">Copiar código</button></div></div>' : "") +
+          '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Cor padrão da barraca</h3><div class="btns" style="margin-top:0">' + [1, 2, 3].map(function (k) { return '<button type="button" class="pb' + (pal() == k ? " on" : "") + '" data-act="palDef" data-v="' + k + '"><i style="background:' + PALC[k] + '"></i>' + PALN[k] + "</button>"; }).join("") + "</div></div>" +
+          '<div class="card"><h3 style="font-size:14.5px">Configuração da barraca</h3>' +
+            '<div class="row2"><div><label for="cnome">Nome</label><input id="cnome" value="' + esc(c.nome) + '"></div><div><label for="cgs">Guarda-sóis</label><input id="cgs" type="number" value="' + c.gs + '"></div></div>' +
+            '<div class="row2"><div><label for="cslug">Código na nuvem</label><input id="cslug" value="' + esc(S.slug || slugify(c.nome)) + '" placeholder="ex: point-do-gordao"></div><div><label for="cpin">PIN da Gestão (4 díg.)</label><input id="cpin" inputmode="numeric" maxlength="4" value="' + esc(c.pin || "1234") + '"></div></div>' +
+            '<button type="button" class="pri full" style="margin-top:10px" data-act="salvaCfg">Salvar barraca</button>' +
           "</div>" +
-          '<div>' +
-            '<div class="hd"><label for="iset">Setor</label><button type="button" class="ln" style="font-size:11.5px;min-height:24px" data-act="toggleNewSec">+ Novo</button></div>' +
-            '<select id="iset">' + secs.map(function (sOpt) { return '<option value="' + esc(sOpt.id) + '"' + (curSecVal === sOpt.id ? " selected" : "") + ">" + esc(sOpt.label) + "</option>"; }).join("") + '<option value="__new__">+ Novo setor...</option></select>' +
-            '<div id="box-new-sec" class="row2" style="margin-top:6px" hidden><input id="iset-new" placeholder="Ex: Churrasqueira"><button type="button" class="pri sm" data-act="addCustomSec">Criar</button></div>' +
+          '<div class="card"><h3 style="font-size:14.5px">' + (ed ? "Editar item" : "Novo item do cardápio") + "</h3>" +
+            '<label for="inome">Título do produto</label><input id="inome" value="' + (ed ? esc(ed.nome) : "") + '" placeholder="Ex: Caipirinha de Morango">' +
+            '<label for="idesc">Descrição curta</label><input id="idesc" value="' + (ed ? esc(ed.desc) : "") + '" placeholder="Ex: Morangos frescos macerados, gelo e cachaça">' +
+            '<div class="row2">' +
+              '<div>' +
+                '<div class="hd"><label for="icat">Categoria</label><button type="button" class="ln" style="font-size:11.5px;min-height:24px" data-act="toggleNewCat">+ Nova</button></div>' +
+                '<select id="icat">' + cats.map(function (catOpt) { return '<option value="' + esc(catOpt) + '"' + (curCatVal === catOpt ? " selected" : "") + ">" + esc(catOpt) + "</option>"; }).join("") + '<option value="__new__">+ Nova categoria...</option></select>' +
+                '<div id="box-new-cat" class="row2" style="margin-top:6px" hidden><input id="icat-new" placeholder="Ex: Drinks"><button type="button" class="pri sm" data-act="addCustomCat">Criar</button></div>' +
+              "</div>" +
+              '<div>' +
+                '<div class="hd"><label for="iset">Setor</label><button type="button" class="ln" style="font-size:11.5px;min-height:24px" data-act="toggleNewSec">+ Novo</button></div>' +
+                '<select id="iset">' + secs.map(function (sOpt) { return '<option value="' + esc(sOpt.id) + '"' + (curSecVal === sOpt.id ? " selected" : "") + ">" + esc(sOpt.label) + "</option>"; }).join("") + '<option value="__new__">+ Novo setor...</option></select>' +
+                '<div id="box-new-sec" class="row2" style="margin-top:6px" hidden><input id="iset-new" placeholder="Ex: Churrasqueira"><button type="button" class="pri sm" data-act="addCustomSec">Criar</button></div>' +
+              "</div>" +
+            "</div>" +
+            '<div class="row2"><div><label for="ipreco">Preço venda (R$)</label><input id="ipreco" inputmode="decimal" value="' + (ed ? String(ed.preco).replace(".", ",") : "") + '" placeholder="24,00"></div><div><label for="icusto">Custo (R$)</label><input id="icusto" inputmode="decimal" value="' + (ed ? String(ed.custo || 0).replace(".", ",") : "") + '" placeholder="9,00"></div></div>' +
+            '<div class="row2"><div><label for="iest">Estoque atual</label><input id="iest" type="number" value="' + (ed ? ed.estoque : 20) + '"></div><div><label for="imin">Estoque mínimo</label><input id="imin" type="number" value="' + (ed ? (ed.minimo || 0) : 5) + '"></div></div>' +
+            '<div class="btns">' + (ed ? '<button type="button" data-act="cancelaEd">Cancelar</button>' : "") + '<button type="button" class="pri" data-act="salvaItem">' + (ed ? "Atualizar item" : "Adicionar item") + "</button></div>" +
           "</div>" +
         "</div>" +
-        '<div class="row2"><div><label for="ipreco">Preço venda (R$)</label><input id="ipreco" inputmode="decimal" value="' + (ed ? String(ed.preco).replace(".", ",") : "") + '" placeholder="24,00"></div><div><label for="icusto">Custo (R$)</label><input id="icusto" inputmode="decimal" value="' + (ed ? String(ed.custo || 0).replace(".", ",") : "") + '" placeholder="9,00"></div></div>' +
-        '<div class="row2"><div><label for="iest">Estoque atual</label><input id="iest" type="number" value="' + (ed ? ed.estoque : 20) + '"></div><div><label for="imin">Estoque mínimo</label><input id="imin" type="number" value="' + (ed ? (ed.minimo || 0) : 5) + '"></div></div>' +
-        '<div class="btns">' + (ed ? '<button type="button" data-act="cancelaEd">Cancelar</button>' : "") + '<button type="button" class="pri" data-act="salvaItem">' + (ed ? "Atualizar item" : "Adicionar item") + "</button></div>" +
-      "</div>" +
-      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Itens cadastrados (' + c.menu.length + ")</h3>" +
-        '<div class="chips" style="padding-bottom:6px">' +
-          ["Todas"].concat(usedCats).map(function (ct) {
-            return '<button type="button" class="' + (adminCatFilter === ct ? "on" : "") + '" data-act="adminCat" data-v="' + esc(ct) + '">' + esc(ct) + "</button>";
-          }).join("") +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Itens cadastrados (' + c.menu.length + ")</h3>" +
+          '<div class="chips" style="padding-bottom:6px">' +
+            ["Todas"].concat(usedCats).map(function (ct) {
+              return '<button type="button" class="' + (adminCatFilter === ct ? "on" : "") + '" data-act="adminCat" data-v="' + esc(ct) + '">' + esc(ct) + "</button>";
+            }).join("") +
+          "</div>" +
+          groupedItemsHtml +
         "</div>" +
-        groupedItemsHtml +
       "</div>"
     );
   }
 
+  function renderEquipe() {
+    var membros = S.membros || [];
+    var convites = S.convites || [];
+    var baseUrl = window.location.origin + window.location.pathname;
+    var roleChip = function (r) {
+      var cls = r === "dono" ? "c-b" : (r === "atendente" ? "c-e" : "c-p");
+      return '<span class="chip ' + cls + '">' + esc(ROLE_LABELS[r] || r) + "</span>";
+    };
+    var demoBanner = appMode === "demo"
+      ? '<div class="card" style="background:var(--rt)"><h3 style="font-size:14.5px">Simular visão de cada perfil (Demo)</h3><p class="s" style="margin:4px 0 8px">Teste na prática o que cada perfil enxerga no celular e no computador:</p><div class="row3">' +
+          ["dono", "atendente", "cozinha"].map(function (r) {
+            return '<button type="button" class="sm' + (demoRole === r ? " pri" : "") + '" data-act="setDemoRole" data-v="' + r + '">' + ROLE_LABELS[r] + "</button>";
+          }).join("") +
+        "</div></div>"
+      : "";
+
+    var formCard =
+      '<div class="card"><h3 style="font-size:14.5px">Convidar para a equipe</h3>' +
+        '<p class="s" style="margin:4px 0 8px">Gere um link de convite para enviar no WhatsApp. O funcionário cria a própria senha e entra com o perfil escolhido.</p>' +
+        '<label for="eq-nome">Nome da pessoa</label><input id="eq-nome" placeholder="Ex: Carlos (Garçom)">' +
+        '<label for="eq-role">Perfil de acesso</label>' +
+        '<select id="eq-role">' +
+          '<option value="atendente">Atendente — Mesas, Pedidos, Caixa e Cozinha</option>' +
+          '<option value="cozinha">Cozinha / Bar — Apenas fila de preparo (KDS)</option>' +
+          '<option value="dono">Dono / Sócio — Acesso total (inclui Financeiro e Equipe)</option>' +
+        "</select>" +
+        '<label for="eq-email">E-mail autorizado (opcional)</label><input id="eq-email" type="email" placeholder="Deixe vazio para qualquer e-mail com o link">' +
+        '<button type="button" class="pri full" style="margin-top:12px" data-act="createInvite">Gerar link de convite</button>' +
+      "</div>";
+
+    var convitesCard =
+      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Convites pendentes (' + convites.length + ")</h3>" +
+        (convites.length === 0
+          ? '<p class="m" style="margin:0">Nenhum convite pendente no momento.</p>'
+          : convites.map(function (inv) {
+              var link = baseUrl + "?convite=" + encodeURIComponent(inv.token);
+              var waText = encodeURIComponent("Olá" + (inv.nome ? " " + inv.nome : "") + "! Você foi convidado(a) para a equipe de " + cfg().nome + " no PraiaPedido como " + (ROLE_LABELS[inv.role] || inv.role) + ". Acesse o link para criar seu acesso: " + link);
+              return (
+                '<div class="line" style="flex-direction:column;align-items:stretch;gap:8px">' +
+                  '<div class="hd"><div><b>' + esc(inv.nome || "Convite sem nome") + "</b>" + (inv.email ? '<div class="s">' + esc(inv.email) + "</div>" : '<div class="s">Qualquer e-mail com o link</div>') + "</div>" + roleChip(inv.role) + "</div>" +
+                  '<div class="btns" style="margin-top:0">' +
+                    '<button type="button" class="sm" data-act="copyInviteLink" data-v="' + esc(inv.token) + '">Copiar link</button>' +
+                    '<a class="btn sm grn" href="https://wa.me/?text=' + waText + '" target="_blank" rel="noopener">WhatsApp</a>' +
+                    '<button type="button" class="sm dng-soft" data-act="deleteInvite" data-v="' + esc(inv.id) + '">Revogar</button>' +
+                  "</div>" +
+                "</div>"
+              );
+            }).join("")) +
+      "</div>";
+
+    var membrosCard =
+      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Membros ativos (' + membros.length + ")</h3>" +
+        (membros.length === 0
+          ? '<p class="m" style="margin:0">Você é o único membro cadastrado.</p>'
+          : membros.map(function (m) {
+              var isMe = S.myUserId && m.user_id === S.myUserId;
+              return (
+                '<div class="line">' +
+                  '<div class="g"><b>' + esc(m.nome || m.email || "Membro") + (isMe ? " (você)" : "") + "</b>" + (m.email ? '<div class="s">' + esc(m.email) + "</div>" : "") + "</div>" +
+                  '<div class="rt">' +
+                    (isMe
+                      ? roleChip(m.role)
+                      : '<select class="sm" style="width:auto;min-height:34px;padding:0 8px;font-size:12px" data-member-role="' + esc(m.id) + '">' +
+                          ["dono", "atendente", "cozinha"].map(function (r) {
+                            return '<option value="' + r + '"' + (m.role === r ? " selected" : "") + ">" + ROLE_LABELS[r] + "</option>";
+                          }).join("") +
+                        '</select><button type="button" class="dng-soft sm" data-act="removeMember" data-v="' + esc(m.id) + '" aria-label="Remover membro">✕</button>') +
+                  "</div>" +
+                "</div>"
+              );
+            }).join("")) +
+      "</div>";
+
+    return demoBanner + '<div class="web-grid-2"><div>' + formCard + convitesCard + "</div><div>" + membrosCard + "</div></div>";
+  }
+
   function vGestao() {
+    if (getMyRole() !== "dono") {
+      return '<div class="hd2"><h1>Acesso restrito</h1></div><div class="card"><p class="m" style="margin:0">Apenas usuários com perfil <b>Dono</b> podem acessar Gestão, Financeiro, Estoque, Cardápio e Equipe.</p></div>';
+    }
     if (gestaoLocked) {
       return (
         '<div class="hd2"><h1>Gestão bloqueada</h1></div>' +
         '<div class="card" style="text-align:center;padding:24px 16px">' +
           '<div style="margin-bottom:8px;color:var(--acc)">' + ic("lock", 34) + "</div>" +
           "<h3>Área exclusiva do Dono</h3>" +
-          '<p class="s" style="margin:6px 0 12px">Digite o PIN de 4 dígitos para liberar o Financeiro, Estoque e Cardápio.</p>' +
+          '<p class="s" style="margin:6px 0 12px">Digite o PIN de 4 dígitos para liberar o Financeiro, Estoque, Cardápio e Equipe.</p>' +
           '<input id="unlock-pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN (padrão 1234)" style="max-width:180px;margin:0 auto;text-align:center;letter-spacing:.2em;font-weight:800">' +
           '<button type="button" class="pri full" style="margin-top:12px" data-act="unlockGestao">Desbloquear Gestão</button>' +
         "</div>"
@@ -1224,14 +1478,81 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     }
     var alerts = estAlerts();
     var subTabs =
-      '<div class="chips">' +
+      '<div class="chips mob-only">' +
         '<button type="button" class="' + (dtab === "fat" ? "on" : "") + '" data-act="dtab" data-v="fat">Financeiro</button>' +
         '<button type="button" class="' + (dtab === "est" ? "on" : "") + '" data-act="dtab" data-v="est">Estoque' + (alerts > 0 ? " (" + alerts + ")" : "") + "</button>" +
         '<button type="button" class="' + (dtab === "cad" ? "on" : "") + '" data-act="dtab" data-v="cad">Cardápio e mesas</button>' +
+        '<button type="button" class="' + (dtab === "eqp" ? "on" : "") + '" data-act="dtab" data-v="eqp">Equipe</button>' +
       "</div>";
-    bnav([["cash", "Financeiro", "fat"], ["box", "Estoque", "est", alerts], ["sl", "Cardápio", "cad"]], dtab, "dtab");
-    var inner = dtab === "est" ? renderEstoque() : (dtab === "cad" ? renderCardapioAdmin() : renderFinanceiro());
-    return '<div class="hd2"><h1>Gestão</h1></div>' + subTabs + inner;
+    bnav([["cash", "Financeiro", "fat"], ["box", "Estoque", "est", alerts], ["sl", "Cardápio", "cad"], ["users", "Equipe", "eqp"]], dtab, "dtab");
+    var titleMap = { fat: "Financeiro", est: "Estoque", cad: "Cardápio e mesas", eqp: "Equipe e acessos" };
+    var inner = dtab === "est" ? renderEstoque() : (dtab === "cad" ? renderCardapioAdmin() : (dtab === "eqp" ? renderEquipe() : renderFinanceiro()));
+    return '<div class="hd2"><div><small class="desk-only">GESTÃO DA BARRACA</small><h1>' + (window.innerWidth >= 960 ? (titleMap[dtab] || "Gestão") : "Gestão") + "</h1></div></div>" + subTabs + inner;
+  }
+
+  function renderSidebar(counts) {
+    var sb = $("sidebar");
+    if (!sb) return;
+    if (appMode !== "owner_cloud" && appMode !== "demo") {
+      sb.innerHTML = "";
+      return;
+    }
+    var allowed = allowedViews();
+    var roleNow = getMyRole();
+    var roleLbl = ROLE_LABELS[roleNow] || roleNow;
+    var userDisplay = appMode === "owner_cloud" ? (S.myNome || S.myEmail || "Usuário") : "Modo Demo";
+    var palBtns = '<div class="pal" role="group" aria-label="Cor">' + [1, 2, 3].map(function (k) {
+      return '<button type="button" class="' + (pal() == k ? "on" : "") + '" data-act="pal" data-v="' + k + '" aria-label="Cor ' + PALN[k] + '"><i style="background:' + PALC[k] + '"></i></button>';
+    }).join("") + "</div>";
+
+    function sbBtn(iconName, label, vTarget, isActive, badge) {
+      return '<button type="button" class="sb-link' + (isActive ? " on" : "") + '" data-act="sideGo" data-v="' + vTarget + '"><span class="sb-link-l">' + ic(iconName, 17) + "<span>" + esc(label) + "</span></span>" + (badge > 0 ? '<span class="badge">' + badge + "</span>" : "") + "</button>";
+    }
+
+    var opLinks = "";
+    if (allowed.indexOf("cliente") !== -1) opLinks += sbBtn("home", "Cliente (Demo)", "cliente", view === "cliente", 0);
+    if (allowed.indexOf("atendente") !== -1) opLinks += sbBtn("list", "Atendente", "atendente", view === "atendente", counts.att);
+    if (allowed.indexOf("cozinha") !== -1) opLinks += sbBtn("flame", "Cozinha e bar", "cozinha", view === "cozinha", counts.coz);
+
+    var gestaoLinks = "";
+    if (allowed.indexOf("gestao") !== -1) {
+      gestaoLinks =
+        '<div class="sb-section">Gestão</div>' +
+        '<div class="sb-nav">' +
+          sbBtn("cash", "Financeiro", "gestao|fat", view === "gestao" && dtab === "fat", 0) +
+          sbBtn("box", "Estoque", "gestao|est", view === "gestao" && dtab === "est", counts.est) +
+          sbBtn("sl", "Cardápio e mesas", "gestao|cad", view === "gestao" && dtab === "cad", 0) +
+          sbBtn("users", "Equipe e acessos", "gestao|eqp", view === "gestao" && dtab === "eqp", 0) +
+        "</div>";
+    }
+
+    var demoSw = appMode === "demo"
+      ? '<div class="sb-role-sw">' +
+          ["dono", "atendente", "cozinha"].map(function (r) {
+            return '<button type="button" class="' + (demoRole === r ? "pri" : "") + '" data-act="setDemoRole" data-v="' + r + '">' + (r === "atendente" ? "Atend." : ROLE_LABELS[r]) + "</button>";
+          }).join("") +
+        "</div>"
+      : "";
+
+    sb.innerHTML =
+      '<div class="sb-brand">' +
+        '<span class="logo"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 12a11 9 0 0 1 22 0z" fill="currentColor"/><path d="M13 12v12" stroke="currentColor" stroke-width="2"/></svg></span>' +
+        '<div><div style="font-weight:800;font-size:15px;line-height:1.1">PraiaPedido</div><small>' + esc(cfg().nome) + "</small></div>" +
+      "</div>" +
+      '<div class="sb-user">' +
+        '<div class="hd"><span class="sb-user-name">' + esc(userDisplay) + '</span><span class="chip c-b">' + esc(roleLbl) + "</span></div>" +
+        (appMode === "owner_cloud" && S.myEmail ? '<div class="xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(S.myEmail) + "</div>" : "") +
+        demoSw +
+      "</div>" +
+      '<div class="sb-section">Operação</div>' +
+      '<div class="sb-nav">' + opLinks + "</div>" +
+      gestaoLinks +
+      '<div class="sb-foot">' +
+        '<div class="hd"><span class="xs" style="font-weight:700">Cor do tema</span>' + palBtns + "</div>" +
+        (appMode === "owner_cloud"
+          ? '<button type="button" class="full sm" data-act="doLogout">Sair da conta</button>'
+          : '<button type="button" class="pri full sm" data-act="exitDemo">Entrar na Nuvem</button>') +
+      "</div>";
   }
 
   // ---- RENDER PRINCIPAL ----
@@ -1239,15 +1560,23 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     try {
       NAV = "";
       document.documentElement.dataset.pal = pal();
+      var isStaffApp = (appMode === "owner_cloud" || appMode === "demo");
+      document.body.classList.toggle("desktop-app", isStaffApp);
+
+      if (isStaffApp) {
+        var allowed = allowedViews();
+        if (allowed.indexOf(view) === -1) view = allowed[0];
+      }
 
       var nomeEl = $("nome");
       if (nomeEl) {
         if (appMode === "client_cloud" && clientCloudData && clientCloudData.barraca) nomeEl.textContent = clientCloudData.barraca.nome;
-        else if (appMode === "portal") nomeEl.textContent = "Comanda Digital";
+        else if (appMode === "invite" && inviteInfo && inviteInfo.barraca_nome) nomeEl.textContent = inviteInfo.barraca_nome;
+        else if (appMode === "portal" || appMode === "invite") nomeEl.textContent = "Comanda Digital";
         else nomeEl.textContent = cfg().nome;
       }
 
-      // Controles do canto superior direito
+      // Controles do canto superior direito (paleta visível também para o Cliente!)
       var topRight = $("top-right");
       if (topRight) {
         var palBtns = '<div class="pal" role="group" aria-label="Cor">' + [1, 2, 3].map(function (k) {
@@ -1258,58 +1587,74 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         } else if (appMode === "demo") {
           topRight.innerHTML = palBtns + '<button type="button" class="sm" data-act="exitDemo">Login</button>';
         } else if (appMode === "client_cloud") {
-          topRight.innerHTML = '<span class="chip c-e" style="font-size:11px">Mesa ativa</span>';
+          topRight.innerHTML = palBtns + '<span class="chip c-e" style="font-size:11px">Mesa ativa</span>';
         } else {
           topRight.innerHTML = palBtns;
         }
       }
 
-      // Barra de Perfis: NUNCA aparece no modo client_cloud nem no portal!
+      // Contadores ao vivo (usados na barra mobile e na sidebar desktop)
+      var callsCount = 0, prontosCount = 0, prepCount = 0;
+      if (isStaffApp) {
+        Object.values(S.com).forEach(function (c) { if (c.aberta) callsCount += Object.keys(c.ch || {}).length; });
+        Object.values(S.ped).forEach(function (p) {
+          var c = S.com[p.com];
+          if (!c || !c.aberta) return;
+          (p.itens || []).forEach(function (i) {
+            if (i.x) return;
+            if (i.s === "pronto") prontosCount++;
+            if ((i.s || "novo") === "novo") prepCount++;
+          });
+        });
+      }
+      var estCount = isStaffApp && getMyRole() === "dono" ? estAlerts() : 0;
+      renderSidebar({ att: callsCount + prontosCount, coz: prepCount, est: estCount });
+
+      // Barra de Perfis Mobile: filtrada pelo perfil real (dono / atendente / cozinha)
       var navEl = $("role-nav");
       if (navEl) {
-        if (appMode === "portal" || appMode === "client_cloud") {
+        if (!isStaffApp) {
           navEl.hidden = true;
           navEl.innerHTML = "";
         } else {
-          var callsCount = 0, prontosCount = 0, prepCount = 0;
-          Object.values(S.com).forEach(function (c) { if (c.aberta) callsCount += Object.keys(c.ch || {}).length; });
-          Object.values(S.ped).forEach(function (p) {
-            var c = S.com[p.com];
-            if (!c || !c.aberta) return;
-            (p.itens || []).forEach(function (i) {
-              if (i.x) return;
-              if (i.s === "pronto") prontosCount++;
-              if ((i.s || "novo") === "novo") prepCount++;
-            });
-          });
-          var tabs = appMode === "demo"
-            ? [["cliente", "Cliente"], ["atendente", "Atendente", callsCount + prontosCount], ["cozinha", "Cozinha", prepCount], ["gestao", "Gestão", estAlerts()]]
-            : [["atendente", "Atendente", callsCount + prontosCount], ["cozinha", "Cozinha", prepCount], ["gestao", "Gestão", estAlerts()]];
-          navEl.className = "rl" + (tabs.length === 3 ? " cols3" : "");
-          navEl.hidden = false;
-          navEl.innerHTML = tabs.map(function (t) {
-            var b = t[2] > 0 ? ' <span class="badge">' + t[2] + "</span>" : "";
-            return '<button type="button" class="' + (view === t[0] ? "on" : "") + '" data-nav="' + t[0] + '">' + t[1] + b + "</button>";
-          }).join("");
+          var allowedNow = allowedViews();
+          var allTabs = [
+            ["cliente", "Cliente", 0],
+            ["atendente", "Atendente", callsCount + prontosCount],
+            ["cozinha", "Cozinha", prepCount],
+            ["gestao", "Gestão", estCount]
+          ].filter(function (t) { return allowedNow.indexOf(t[0]) !== -1; });
+          if (allTabs.length <= 1) {
+            navEl.hidden = true;
+            navEl.innerHTML = "";
+          } else {
+            navEl.className = "rl" + (allTabs.length === 3 ? " cols3" : (allTabs.length === 2 ? " cols2" : ""));
+            navEl.hidden = false;
+            navEl.innerHTML = allTabs.map(function (t) {
+              var b = t[2] > 0 ? ' <span class="badge">' + t[2] + "</span>" : "";
+              return '<button type="button" class="' + (view === t[0] ? "on" : "") + '" data-nav="' + t[0] + '">' + t[1] + b + "</button>";
+            }).join("");
+          }
         }
       }
 
-      // Aviso de Conexão / Fila Offline 4G / Modo Demo
-      var netSlot = $("net-slot");
-      if (netSlot) {
-        var qCount = window.PraiaCloud ? window.PraiaCloud.getPendingQueueCount() : 0;
-        if (!navigator.onLine || qCount > 0) {
-          netSlot.innerHTML = '<div class="net-bar net-off"><span>' + (!navigator.onLine ? "🟠 Sem sinal 4G" : "🔄 Sincronizando") + (qCount > 0 ? " · " + qCount + " pedido(s) na fila" : "") + '</span><button type="button" class="sm" data-act="retryQueue">Reenviar</button></div>';
-        } else if (appMode === "demo") {
-          netSlot.innerHTML = '<div class="net-bar net-demo"><span>🧪 Modo Demo Offline (dados só neste aparelho)</span><button type="button" class="sm pri" data-act="exitDemo">Usar Nuvem</button></div>';
-        } else {
-          netSlot.innerHTML = "";
-        }
+      // Aviso de Conexão / Fila Offline 4G / Modo Demo (mobile + desktop)
+      var netHtml = "";
+      var qCount = window.PraiaCloud ? window.PraiaCloud.getPendingQueueCount() : 0;
+      if (!navigator.onLine || qCount > 0) {
+        netHtml = '<div class="net-bar net-off"><span>' + (!navigator.onLine ? "🟠 Sem sinal 4G" : "🔄 Sincronizando") + (qCount > 0 ? " · " + qCount + " pedido(s) na fila" : "") + '</span><button type="button" class="sm" data-act="retryQueue">Reenviar</button></div>';
+      } else if (appMode === "demo") {
+        netHtml = '<div class="net-bar net-demo"><span>🧪 Modo Demo (' + esc(ROLE_LABELS[demoRole] || "Dono") + ')</span><div class="rt">' + (demoRole !== "dono" ? '<button type="button" class="sm" data-act="setDemoRole" data-v="dono">Voltar p/ Dono</button>' : "") + '<button type="button" class="sm pri" data-act="exitDemo">Usar Nuvem</button></div></div>';
       }
+      var netSlot = $("net-slot");
+      if (netSlot) netSlot.innerHTML = netHtml;
+      var netSlotDesk = $("net-slot-desk");
+      if (netSlotDesk) netSlotDesk.innerHTML = isStaffApp ? netHtml : "";
 
       var appEl = $("app");
       if (appEl) {
         if (appMode === "portal") appEl.innerHTML = vPortal();
+        else if (appMode === "invite") appEl.innerHTML = vInvite();
         else if (appMode === "client_cloud") appEl.innerHTML = vClienteCloud();
         else if (view === "cliente") appEl.innerHTML = vClienteDemo();
         else if (view === "atendente") appEl.innerHTML = vAtendente();
@@ -1371,7 +1716,8 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       window.PraiaCloud.unsubscribeRealtime();
       S = loadDemoState();
       appMode = "demo";
-      view = "cliente";
+      demoRole = "dono";
+      view = window.innerWidth >= 960 ? "gestao" : "cliente";
       activeComId = "com-15";
       if (!LS.get("bp-pid")) LS.set("bp-pid", "13998129912");
       toast("Modo Demo Offline ativado.");
@@ -1380,6 +1726,11 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     exitDemo: function () {
       stopClientPolling();
       window.PraiaCloud.unsubscribeRealtime();
+      inviteToken = null;
+      inviteInfo = null;
+      if (window.history && window.history.replaceState && window.location.search.indexOf("convite=") !== -1) {
+        window.history.replaceState({}, "", window.location.pathname);
+      }
       appMode = "portal";
       portalTab = "login";
       portalErr = "";
@@ -1478,7 +1829,120 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       }
     },
 
-    pal: function (v) { LS.set("bp-pal", v); render(); },
+    pal: function (v) {
+      if (appMode === "client_cloud") LS.set("bp-pal-client", v);
+      else LS.set("bp-pal", v);
+      render();
+    },
+    sideGo: function (v) {
+      var parts = String(v || "").split("|");
+      var nextV = parts[0];
+      if (allowedViews().indexOf(nextV) === -1) return;
+      garcom = false;
+      view = nextV;
+      if (parts[1]) { dtab = parts[1]; estEdit = null; }
+      window.scrollTo(0, 0);
+      render();
+    },
+    setDemoRole: function (r) {
+      if (appMode !== "demo") return;
+      demoRole = r;
+      var al = allowedViews();
+      if (al.indexOf(view) === -1) view = al[0];
+      toast("Visualizando como: " + (ROLE_LABELS[r] || r));
+      render();
+    },
+    invMode: function (m) { inviteMode = m; portalErr = ""; render(); },
+    doAcceptInvite: async function () {
+      var nome = String(($("inv-nome") || {}).value || (inviteInfo && inviteInfo.nome) || "").trim();
+      var email = String(($("inv-email") || {}).value || "").trim();
+      var pass = String(($("inv-pass") || {}).value || "");
+      if (!email || pass.length < 6) {
+        portalErr = "Informe e-mail válido e senha com pelo menos 6 caracteres.";
+        render();
+        return;
+      }
+      busyMsg = inviteMode === "signup" ? "Criando seu acesso na equipe..." : "Validando convite...";
+      portalErr = "";
+      render();
+      try {
+        if (inviteMode === "signup") {
+          var data = await window.PraiaCloud.signUp(email, pass, null, null, nome);
+          if (data && data.session) {
+            await enterOwnerCloud(null, null, inviteToken, nome);
+            toast("Bem-vindo(a) à equipe!");
+          } else {
+            LS.set("pp_pending_invite", { token: inviteToken, nome: nome });
+            busyMsg = "";
+            appMode = "portal";
+            portalTab = "login";
+            toast("Conta criada! Confirme o e-mail e faça login para entrar na barraca.");
+            render();
+          }
+        } else {
+          await window.PraiaCloud.signIn(email, pass);
+          await enterOwnerCloud(null, null, inviteToken, nome);
+          toast("Convite aceito! Bem-vindo(a) à equipe.");
+        }
+      } catch (err) {
+        busyMsg = "";
+        portalErr = String(err && err.message ? err.message : err);
+        render();
+      }
+    },
+    createInvite: async function () {
+      var nome = String(($("eq-nome") || {}).value || "").trim();
+      var role = ($("eq-role") || {}).value || "atendente";
+      var email = String(($("eq-email") || {}).value || "").trim().toLowerCase();
+      if (!nome) { toast("Informe o nome da pessoa."); return; }
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.createInvite(S.barraca_id, { nome: nome, role: role, email: email || null });
+          toast("Convite criado! Copie ou envie no WhatsApp.");
+          await refreshOwnerCloud(false);
+        } catch (err) {
+          toast("Erro ao criar convite: " + (err.message || err));
+        }
+        return;
+      }
+      S.convites = [{ id: uid(), token: "demo" + uid(), nome: nome, role: role, email: email || null, created_at: new Date().toISOString() }].concat(S.convites || []);
+      toast("Convite criado (Demo)!");
+      saveDemo();
+    },
+    copyInviteLink: function (tok) {
+      var url = window.location.origin + window.location.pathname + "?convite=" + encodeURIComponent(tok);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { toast("Link de convite copiado!"); }).catch(function () { toast(url); });
+      } else {
+        toast(url);
+      }
+    },
+    deleteInvite: async function (id) {
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.deleteInvite(id);
+          toast("Convite revogado.");
+          await refreshOwnerCloud(false);
+        } catch (err) { toast("Erro: " + (err.message || err)); }
+        return;
+      }
+      S.convites = (S.convites || []).filter(function (c) { return c.id !== id; });
+      toast("Convite revogado.");
+      saveDemo();
+    },
+    removeMember: async function (id) {
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.removeMember(id);
+          toast("Acesso removido da equipe.");
+          await refreshOwnerCloud(false);
+        } catch (err) { toast("Erro: " + (err.message || err)); }
+        return;
+      }
+      S.membros = (S.membros || []).filter(function (m) { return m.id !== id; });
+      toast("Membro removido (Demo).");
+      saveDemo();
+    },
     palDef: async function (v) {
       LS.set("bp-pal", v);
       cfg().pal = v;
@@ -2035,8 +2499,10 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     var navBtn = e.target.closest("[data-nav]");
     if (navBtn) {
       e.preventDefault();
+      var targetV = navBtn.getAttribute("data-nav");
+      if (allowedViews().indexOf(targetV) === -1) return;
       garcom = false;
-      view = navBtn.getAttribute("data-nav");
+      view = targetV;
       window.scrollTo(0, 0);
       render();
       return;
@@ -2070,13 +2536,63 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     } else if (e.target.id === "iset" && e.target.value === "__new__") {
       var bS = $("box-new-sec"); if (bS) bS.hidden = false;
       var elS = $("iset-new"); if (elS) elS.focus();
+    } else if (e.target.hasAttribute("data-member-role")) {
+      var memId = e.target.getAttribute("data-member-role");
+      var nextRole = e.target.value;
+      if (appMode === "owner_cloud") {
+        window.PraiaCloud.updateMemberRole(memId, nextRole).then(function () {
+          toast("Perfil atualizado para " + (ROLE_LABELS[nextRole] || nextRole));
+          refreshOwnerCloud(false);
+        }).catch(function (err) { toast("Erro: " + (err.message || err)); });
+      } else {
+        (S.membros || []).forEach(function (m) { if (m.id === memId) m.role = nextRole; });
+        toast("Perfil atualizado (Demo): " + (ROLE_LABELS[nextRole] || nextRole));
+        saveDemo();
+      }
     }
   });
 
-  // ---- BOOTSTRAP: Decide rota automaticamente (QR Cliente vs Sessão Dono vs Portal) ----
+  var lastIsDesk = window.innerWidth >= 960;
+  window.addEventListener("resize", function () {
+    var nowDesk = window.innerWidth >= 960;
+    if (nowDesk !== lastIsDesk) {
+      lastIsDesk = nowDesk;
+      if (appMode === "owner_cloud" || appMode === "demo") render();
+    }
+  });
+
+  // ---- BOOTSTRAP: Decide rota automaticamente (Convite vs QR Cliente vs Sessão Equipe vs Portal) ----
   async function boot() {
     var params = new URLSearchParams(window.location.search);
+    var invTok = params.get("convite");
     var qrTok = params.get("qr");
+
+    // 0. Link de convite da equipe (?convite=TOKEN)
+    if (invTok) {
+      inviteToken = invTok;
+      var cloudReady = window.PraiaCloud && window.PraiaCloud.isAvailable();
+      if (cloudReady) {
+        try {
+          var existingSess = await window.PraiaCloud.getSession();
+          if (existingSess) {
+            await enterOwnerCloud(null, null, invTok);
+            return;
+          }
+        } catch (e) {}
+        busyMsg = "Validando convite da equipe...";
+        appMode = "invite";
+        render();
+        inviteInfo = await window.PraiaCloud.getInvitePreview(invTok);
+        busyMsg = "";
+        inviteMode = "signup";
+        render();
+        return;
+      }
+      inviteInfo = { ok: false, error: "Sem conexão com o servidor para validar o convite." };
+      appMode = "invite";
+      render();
+      return;
+    }
 
     // 1. Link de QR Code da mesa -> Abre travado no modo Cliente!
     if (qrTok) {
