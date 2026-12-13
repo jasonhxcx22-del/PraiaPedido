@@ -545,10 +545,33 @@
     return res.data;
   }
 
+  function getDeviceId() {
+    var key = "pp_device_id";
+    try {
+      var id = localStorage.getItem(key);
+      if (!id) {
+        id = "dev-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem(key, id);
+      }
+      return id;
+    } catch (e) {
+      return "dev-mem-" + Math.random().toString(36).slice(2, 10);
+    }
+  }
+
   async function clientRegisterGuest(tok, nome, fone) {
     var client = initClient();
     if (!client) return { ok: false, error: "Sem conexão." };
-    var res = await client.rpc("client_register_guest", { p_tok: tok, p_nome: nome, p_fone: fone });
+    var devId = getDeviceId();
+    var res = await client.rpc("client_register_guest", {
+      p_tok: tok,
+      p_nome: nome,
+      p_fone: fone,
+      p_device_id: devId
+    });
+    if (res.error && String(res.error.message || "").indexOf("client_register_guest") !== -1) {
+      res = await client.rpc("client_register_guest", { p_tok: tok, p_nome: nome, p_fone: fone });
+    }
     if (res.error) return { ok: false, error: res.error.message };
     return res.data;
   }
@@ -704,6 +727,7 @@
     updatePedido: updatePedido,
     insertSaleHistory: insertSaleHistory,
     closeAllOpenComandas: closeAllOpenComandas,
+    getDeviceId: getDeviceId,
     clientEnterByPin: clientEnterByPin,
     clientGetState: clientGetState,
     clientRegisterGuest: clientRegisterGuest,
