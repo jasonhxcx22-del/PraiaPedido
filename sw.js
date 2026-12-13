@@ -1,10 +1,13 @@
-/* PraiaPedido — Service Worker v5 (Cache local seguro p/ 4G fraco de praia) */
-var CACHE_NAME = "praiapedido-shell-v6";
+/* PraiaPedido — Service Worker v7 (Cache local seguro p/ 4G fraco de praia) */
+var CACHE_NAME = "praiapedido-shell-v7";
 var SHELL_FILES = [
   "./",
   "./index.html",
   "./app.html",
   "./manifest.json",
+  "./assets/logo.png",
+  "./assets/icon-192.png",
+  "./assets/favicon.png",
   "./js/qrcode.js",
   "./js/supabase.min.js",
   "./js/supabase-client.js"
@@ -54,7 +57,7 @@ self.addEventListener("fetch", function (ev) {
       return caches.match(req).then(function (cached) {
         if (cached) return cached;
         if (req.mode === "navigate") {
-          var isApp = url.pathname.indexOf("app") !== -1 || url.search.indexOf("qr=") !== -1 || url.search.indexOf("convite=") !== -1;
+          var isApp = url.pathname.indexOf("app") !== -1 || url.search.indexOf("qr=") !== -1 || url.search.indexOf("convite=") !== -1 || url.search.indexOf("apresentacao=") !== -1;
           return caches.match(isApp ? "./app.html" : "./index.html");
         }
         return Response.error();

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2563EB">
+<link rel="icon" type="image/png" href="./assets/favicon.png">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>PraiaPedido</title>
 <style>
@@ -28,7 +30,7 @@ small,.s{font-size:12.5px;color:var(--mut)}.xs{font-size:12px;color:var(--mut)}.
 .tb{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px 16px 8px;border-bottom:1px solid var(--line)}
 .tb .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;line-height:1.1}.brand small{display:block;font-weight:500;margin-top:2px}
-.logo{width:38px;height:38px;border-radius:12px;background:var(--hero);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.logo{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--line);padding:3px;overflow:hidden;display:grid;place-items:center;flex-shrink:0}
 .top-right{display:flex;align-items:center;gap:6px}
 .pal{display:flex;gap:2px}.pal button{width:30px;height:30px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:50%;cursor:pointer}
 .pal i{width:18px;height:18px;border-radius:50%;display:block;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.pal .on i{box-shadow:0 0 0 2.5px var(--ink)}
@@ -179,7 +181,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       <div class="in">
         <div class="top">
           <div class="brand">
-            <span class="logo"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 12a11 9 0 0 1 22 0z" fill="currentColor"/><path d="M13 12v12" stroke="currentColor" stroke-width="2"/></svg></span>
+            <span class="logo"><img src="./assets/logo.png" alt="PraiaPedido" style="width:100%;height:100%;object-fit:contain"></span>
             <span>PraiaPedido<small id="nome">Comanda Digital</small></span>
           </div>
           <div class="top-right" id="top-right"></div>
@@ -752,6 +754,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     var ok = await refreshClientCloud(false);
     busyMsg = "";
     if (ok) {
+      LS.set("pp_active_client_tok", tok);
       appMode = "client_cloud";
       tabC = "ini";
       stopClientPolling();
@@ -764,6 +767,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         }
       }, 6000);
     } else {
+      if (LS.get("pp_active_client_tok") === tok) LS.set("pp_active_client_tok", null);
       appMode = "portal";
       portalTab = "cliente_pin";
     }
@@ -949,11 +953,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         '<button type="button" class="hot full" style="margin-top:12px" data-act="doClientPin">Entrar na Comanda</button>' +
         "</div>"
       ) : "") +
-      '<div class="card" style="background:var(--rt)">' +
-        '<div class="hd"><div><b>Quer apenas testar sem cadastro?</b><div class="s">Abre a simulação local com as 4 telas juntas.</div></div></div>' +
-        '<button type="button" class="full" style="margin-top:10px" data-act="enterDemo">Abrir Modo Demo Offline</button>' +
-      "</div>" +
-      '<div style="text-align:center;margin-top:10px"><a class="ln" style="text-decoration:none;font-weight:700" href="./index.html">← Voltar para a página inicial do PraiaPedido</a></div>'
+      '<div style="text-align:center;margin-top:12px"><a class="ln" style="text-decoration:none;font-weight:700" href="./index.html?site=1">← Voltar para a página inicial do PraiaPedido</a></div>'
     );
   }
 
@@ -1034,11 +1034,14 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       );
     }
     if (tabC === "per") {
+      var myLink = window.location.origin + window.location.pathname + "?qr=" + encodeURIComponent(com.tok);
+      var waSaveMsg = encodeURIComponent("Minha comanda ativa na " + bar.nome + " (Guarda-Sol #" + String(com.gs).padStart(2, "0") + "): " + myLink);
       return (
         greetHeader(eu.nome) +
         '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Perfil</h1></div></div>" +
         '<div class="card"><h3>' + esc(eu.nome) + '</h3><p class="s" style="margin:2px 0 10px">' + (eu.fone ? "Celular final " + esc(eu.fone.slice(-4)) : "Sem celular") + "</p>" +
-        '<p class="xs" style="margin:0">Seu acesso está vinculado ao seu celular para segurança da comanda. Outras pessoas da mesa entram pelo QR Code com o próprio celular. Para trocar de guarda-sol, solicite ao atendente.</p></div>' +
+        '<a class="btn grn full" style="margin-bottom:10px" href="https://wa.me/?text=' + waSaveMsg + '" target="_blank" rel="noopener">Salvar link da comanda no meu WhatsApp</a>' +
+        '<p class="xs" style="margin:0">Se fechar o navegador, basta abrir o site novamente neste celular ou tocar no link salvo no seu WhatsApp. Outras pessoas da mesa entram pelo QR Code com o próprio celular. Para trocar de guarda-sol, solicite ao atendente.</p></div>' +
         '<div class="card"><h3>Pessoas da mesa</h3>' + Object.values(com.pess || {}).map(function (p) { return '<div class="r"><div class="g"><b>' + esc(p.nome) + '</b></div><span class="s">' + (p.fone ? "final " + esc(p.fone.slice(-4)) : "") + "</span></div>"; }).join("") + "</div>"
       );
     }
@@ -1114,12 +1117,15 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       );
     }
     if (tabC === "per") {
+      var myDemoLink = window.location.origin + window.location.pathname + "?qr=" + encodeURIComponent(com.tok);
+      var waDemoMsg = encodeURIComponent("Minha comanda ativa na " + cfg().nome + " (Guarda-Sol #" + String(com.gs).padStart(2, "0") + "): " + myDemoLink);
       return (
         deskCliTabs +
         greetHeader(eu.nome) +
         '<div class="hd2"><div><small>Guarda-Sol #' + String(com.gs).padStart(2, "0") + "</small><h1>Perfil</h1></div></div>" +
         '<div class="card"><h3>' + esc(eu.nome) + '</h3><p class="s" style="margin:2px 0 10px">' + (eu.fone ? "Celular final " + esc(eu.fone.slice(-4)) : "Sem celular") + "</p>" +
-        '<p class="xs" style="margin:0">Seu acesso está vinculado ao seu celular para segurança da comanda. Outras pessoas da mesa entram pelo QR Code com o próprio celular. A troca de guarda-sol só pode ser feita pelo atendente.</p></div>' +
+        '<a class="btn grn full" style="margin-bottom:10px" href="https://wa.me/?text=' + waDemoMsg + '" target="_blank" rel="noopener">Salvar link da comanda no meu WhatsApp</a>' +
+        '<p class="xs" style="margin:0">Se fechar o navegador, basta abrir o site novamente neste celular ou tocar no link salvo no seu WhatsApp. Outras pessoas da mesa entram pelo QR Code com o próprio celular. A troca de guarda-sol só pode ser feita pelo atendente.</p></div>' +
         '<div class="card"><h3>Pessoas da mesa</h3>' + Object.values(com.pess).map(function (p) { return '<div class="r"><div class="g"><b>' + esc(p.nome) + '</b></div><span class="s">' + (p.fone ? "final " + esc(p.fone.slice(-4)) : "") + "</span></div>"; }).join("") + "</div>"
       );
     }
@@ -1646,7 +1652,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
 
     sb.innerHTML =
       '<div class="sb-brand">' +
-        '<span class="logo"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 12a11 9 0 0 1 22 0z" fill="currentColor"/><path d="M13 12v12" stroke="currentColor" stroke-width="2"/></svg></span>' +
+        '<span class="logo"><img src="./assets/logo.png" alt="PraiaPedido" style="width:100%;height:100%;object-fit:contain"></span>' +
         '<div><div style="font-weight:800;font-size:15px;line-height:1.1">PraiaPedido</div><small>' + esc(cfg().nome) + "</small></div>" +
       "</div>" +
       '<div class="sb-user">' +
@@ -2125,9 +2131,10 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     },
     fecharRevisao: function () { reviewOpen = false; render(); },
     sairMesa: function () {
-      cart = {}; divSet = {};
+      cart = {}; divSet = {}; reviewOpen = false; draftOrderObs = "";
       if (appMode === "client_cloud") {
         stopClientPolling();
+        LS.set("pp_active_client_tok", null);
         clientTok = null; clientCloudData = null;
         if (window.history && window.history.replaceState) window.history.replaceState({}, "", window.location.pathname);
         appMode = "portal"; portalTab = "cliente_pin";
@@ -2767,12 +2774,12 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       return;
     }
 
-    // 2. Verifica ação direta vinda da Landing Page (?acao=demo | cadastro | login | cliente)
-    var acao = params.get("acao");
-    if (acao === "demo") {
+    // 2. Atalho privado para apresentação presencial (?apresentacao=praia2026) + ações públicas da Landing Page (?acao=cadastro | login | cliente)
+    if (params.get("apresentacao") === "praia2026") {
       act.enterDemo();
       return;
     }
+    var acao = params.get("acao");
 
     // 3. Verifica se já existe sessão ativa do Dono/Equipe no Supabase
     if (window.PraiaCloud && window.PraiaCloud.isAvailable()) {
@@ -2783,6 +2790,23 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
           return;
         }
       } catch (e) {}
+    }
+
+    // 3.5 Retomada automática da comanda ativa do Cliente neste celular (se não veio de um botão específico)
+    var savedClientTok = LS.get("pp_active_client_tok");
+    if (!acao && savedClientTok && window.PraiaCloud && window.PraiaCloud.isAvailable()) {
+      clientTok = savedClientTok;
+      busyMsg = "Retomando sua comanda...";
+      render();
+      var okResume = await refreshClientCloud(true);
+      busyMsg = "";
+      if (okResume) {
+        await enterClientCloud(savedClientTok);
+        return;
+      } else {
+        LS.set("pp_active_client_tok", null);
+        clientTok = null;
+      }
     }
 
     // 4. Caso contrário, exibe o Portal (Login Dono / Criar Barraca / Sou Cliente / Demo)

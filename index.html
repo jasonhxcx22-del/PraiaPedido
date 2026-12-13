@@ -4,14 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2563EB">
+<link rel="icon" type="image/png" href="./assets/favicon.png">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
 <meta name="description" content="Comanda digital por QR Code, fila para Bar e Cozinha, controle de estoque e painel financeiro em tempo real para barracas de praia e quiosques. Teste 30 dias grátis.">
 <title>PraiaPedido — Comanda Digital por QR Code para Barracas de Praia e Quiosques</title>
 <script>
-  // Redirecionamento instantâneo: mantém 100% dos QR Codes (?qr=), convites (?convite=) e ações (?acao=) funcionando
+  // Redirecionamento instantâneo: mantém QR Codes (?qr=), convites (?convite=), atalho presencial (?apresentacao=) e retoma comanda ativa do cliente
   (function () {
     var q = window.location.search || "";
-    if (q.indexOf("qr=") !== -1 || q.indexOf("convite=") !== -1 || q.indexOf("acao=") !== -1) {
+    if (q.indexOf("qr=") !== -1 || q.indexOf("convite=") !== -1 || q.indexOf("acao=") !== -1 || q.indexOf("apresentacao=") !== -1) {
       window.location.replace("./app.html" + q);
+      return;
+    }
+    if (q.indexOf("site=1") === -1) {
+      try {
+        var savedTok = JSON.parse(localStorage.getItem("pp_active_client_tok") || "null");
+        if (savedTok) {
+          window.location.replace("./app.html?qr=" + encodeURIComponent(savedTok));
+        }
+      } catch (e) {}
     }
   })();
 </script>
@@ -94,15 +105,19 @@
     letter-spacing: -0.025em;
   }
   .brand-mark {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 11px;
-    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-2) 100%);
-    color: #fff;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 3px;
+    overflow: hidden;
     display: grid;
     place-items: center;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   }
+  .brand-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .nav-links { display: none; align-items: center; gap: 24px; }
   .nav-links a {
     text-decoration: none;
@@ -225,46 +240,126 @@
   .hero-checks { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13.5px; color: var(--sub); font-weight: 600; }
   .hero-checks span { display: inline-flex; align-items: center; gap: 6px; }
 
-  /* Preview Interativo Claro do Hero */
-  .showcase {
+  /* Player Animado estilo Vídeo ("Veja como funciona em 30 segundos") */
+  .vplayer {
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 24px;
     box-shadow: var(--sh-lg);
     overflow: hidden;
   }
-  .sc-top {
+  .vp-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 12px 14px;
+    padding: 12px 16px;
     background: var(--ice);
     border-bottom: 1px solid var(--line);
-    flex-wrap: wrap;
   }
-  .sc-tabs { display: flex; gap: 4px; background: #E2E8F0; padding: 3px; border-radius: 10px; flex: 1; }
-  .sc-tab {
-    flex: 1;
-    border: 0;
-    background: transparent;
-    color: var(--mut);
+  .vp-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .vp-rec {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+    animation: vpPulse 1.4s ease-in-out infinite;
+  }
+  .vp-rec.paused { animation: none; background: var(--sub); box-shadow: none; }
+  @keyframes vpPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+  .vp-ctrl { display: inline-flex; align-items: center; gap: 8px; }
+  .vp-time { font-size: 12px; font-weight: 800; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .vp-play {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
     font: inherit;
     font-size: 12px;
     font-weight: 800;
-    padding: 7px 6px;
-    border-radius: 8px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
     cursor: pointer;
-    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
-  .sc-tab.on { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1); }
-  .sc-pals { display: flex; align-items: center; gap: 5px; }
-  .sc-pal {
-    width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff;
-    cursor: pointer; box-shadow: 0 0 0 1px var(--line-2); transition: transform 0.15s;
+  .vp-play:hover { background: var(--blue-soft); border-color: #BFDBFE; color: var(--blue); }
+  .vp-prog {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 10px 16px 0;
+    background: #fff;
   }
-  .sc-pal.on { box-shadow: 0 0 0 2.5px var(--ink); transform: scale(1.08); }
-  .sc-body { padding: 18px; min-height: 368px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .vp-seg {
+    border: 0;
+    background: transparent;
+    padding: 4px 0 2px;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+  }
+  .vp-track {
+    height: 4px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    overflow: hidden;
+    margin-bottom: 5px;
+  }
+  .vp-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--blue) 0%, var(--blue-2) 100%);
+    transition: width 0.1s linear;
+  }
+  .vp-seg-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vp-seg.on .vp-seg-lbl { color: var(--blue); font-weight: 800; }
+  .vp-stage {
+    padding: 14px 18px 16px;
+    min-height: 332px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .vp-scene { animation: vpSlide 0.35s ease; }
+  @keyframes vpSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .vp-caption {
+    padding: 11px 16px;
+    background: #0F172A;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .vp-caption strong { color: #7DD3FC; font-weight: 800; }
+  .vp-step-pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #E2E8F0;
+    white-space: nowrap;
+  }
 
   .m-hero {
     border-radius: 18px;
@@ -488,12 +583,7 @@
   <header class="nav">
     <div class="nav-in">
       <a href="#topo" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 26 26" fill="none">
-            <path d="M2 12a11 9 0 0 1 22 0z" fill="currentColor"/>
-            <path d="M13 12v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        </span>
+        <span class="brand-mark"><img src="./assets/logo.png" alt="PraiaPedido"></span>
         <span>PraiaPedido</span>
       </a>
 
@@ -532,7 +622,10 @@
             Liberar 30 dias grátis agora
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-          <a href="./app.html?acao=demo" class="btn btn-lg">Testar Demo Interativa</a>
+          <button type="button" class="btn btn-lg" id="btn-watch-tour">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Ver tour de 30s
+          </button>
         </div>
 
         <div class="hero-checks">
@@ -542,22 +635,35 @@
         </div>
       </div>
 
-      <!-- Showcase Interativo Realista (3 Abas + 4 Cores do App) -->
-      <div class="showcase" aria-label="Demonstração interativa do PraiaPedido">
-        <div class="sc-top">
-          <div class="sc-tabs" role="tablist">
-            <button type="button" class="sc-tab on" data-sctab="cli" id="sct-cli">Cliente (GS 15)</button>
-            <button type="button" class="sc-tab" data-sctab="kds" id="sct-kds">Bar &amp; Cozinha</button>
-            <button type="button" class="sc-tab" data-sctab="pc" id="sct-pc">Painel do Dono</button>
-          </div>
-          <div class="sc-pals" aria-label="Testar cores do aplicativo">
-            <button type="button" class="sc-pal on" data-scpal="azul" style="background:#2563EB" title="Azul Praia"></button>
-            <button type="button" class="sc-pal" data-scpal="rosa" style="background:#DB2777" title="Rosa Verão"></button>
-            <button type="button" class="sc-pal" data-scpal="mar" style="background:#0F7C86" title="Mar"></button>
-            <button type="button" class="sc-pal" data-scpal="oceano" style="background:#0E3A5C" title="Areia e Oceano"></button>
+      <!-- Animação Automática Estilo Vídeo: "Veja como funciona em 30 segundos" -->
+      <div class="vplayer" id="tour-video" aria-label="Veja como funciona em 30 segundos">
+        <div class="vp-head">
+          <span class="vp-live"><span class="vp-rec" id="vp-rec"></span><span>Veja como funciona em 30s</span></span>
+          <div class="vp-ctrl">
+            <span class="vp-time" id="vp-time">00:00 / 00:30</span>
+            <button type="button" class="vp-play" id="vp-toggle">❚❚ Pausar</button>
           </div>
         </div>
-        <div class="sc-body" id="sc-body"></div>
+        <div class="vp-prog" role="tablist" aria-label="Cenas do tour de 30 segundos">
+          <button type="button" class="vp-seg on" data-vscene="0">
+            <div class="vp-track"><div class="vp-fill" id="vpf-0"></div></div>
+            <div class="vp-seg-lbl">1. Cliente pede</div>
+          </button>
+          <button type="button" class="vp-seg" data-vscene="1">
+            <div class="vp-track"><div class="vp-fill" id="vpf-1"></div></div>
+            <div class="vp-seg-lbl">2. Bar &amp; Cozinha</div>
+          </button>
+          <button type="button" class="vp-seg" data-vscene="2">
+            <div class="vp-track"><div class="vp-fill" id="vpf-2"></div></div>
+            <div class="vp-seg-lbl">3. Atendente</div>
+          </button>
+          <button type="button" class="vp-seg" data-vscene="3">
+            <div class="vp-track"><div class="vp-fill" id="vpf-3"></div></div>
+            <div class="vp-seg-lbl">4. Dono em casa</div>
+          </button>
+        </div>
+        <div class="vp-stage" id="vp-stage"></div>
+        <div class="vp-caption" id="vp-caption"></div>
       </div>
     </div>
   </section>
@@ -817,18 +923,13 @@
   <footer class="footer">
     <div class="footer-in">
       <div class="brand" style="font-size:15px">
-        <span class="brand-mark" style="width:28px;height:28px;border-radius:8px">
-          <svg width="15" height="15" viewBox="0 0 26 26" fill="none">
-            <path d="M2 12a11 9 0 0 1 22 0z" fill="currentColor"/>
-            <path d="M13 12v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        </span>
+        <span class="brand-mark" style="width:30px;height:30px;border-radius:9px"><img src="./assets/logo.png" alt="PraiaPedido"></span>
         <span>PraiaPedido</span>
       </div>
       <div>© 2026 PraiaPedido · Comanda digital, KDS e gestão em tempo real para barracas de praia e quiosques.</div>
       <div style="display:flex;gap:14px">
         <a href="./app.html?acao=login" style="color:var(--blue);font-weight:700;text-decoration:none">Entrar no App</a>
-        <a href="./app.html?acao=demo" style="color:var(--mut);font-weight:700;text-decoration:none">Modo Demo</a>
+        <a href="#" id="btn-wa-foot" target="_blank" rel="noopener" style="color:var(--green-ink);font-weight:700;text-decoration:none">Falar no WhatsApp</a>
       </div>
     </div>
   </footer>
@@ -847,101 +948,156 @@
   var WHATSAPP_COMERCIAL = "5513999999999";
   var WHATSAPP_MENSAGEM = "Olá! Vi o PraiaPedido no site e quero saber mais sobre o teste grátis de 30 dias para minha barraca.";
 
+  // >>> OPCIONAL: quando gravar um vídeo real (YouTube/MP4), cole a URL aqui para substituir a animação automática <<<
+  var VIDEO_URL = "";
+
   var waUrl = "https://wa.me/" + WHATSAPP_COMERCIAL + "?text=" + encodeURIComponent(WHATSAPP_MENSAGEM);
-  ["btn-wa-offer", "btn-wa-float"].forEach(function (id) {
+  ["btn-wa-offer", "btn-wa-float", "btn-wa-foot"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.href = waUrl;
   });
 
-  // ---- Showcase Interativo (3 Abas + 4 Cores do App) ----
-  var scTab = "cli";
-  var scPal = "azul";
-  var PALS = {
-    azul:   { grad: "linear-gradient(135deg,#2563EB 0%,#0284C7 100%)", btn: "#2563EB" },
-    rosa:   { grad: "linear-gradient(135deg,#DB2777 0%,#EC4899 100%)", btn: "#DB2777" },
-    mar:    { grad: "linear-gradient(135deg,#0F7C86 0%,#149CA8 100%)", btn: "#0B6770" },
-    oceano: { grad: "linear-gradient(135deg,#0E3A5C 0%,#16527E 100%)", btn: "#0E3A5C" }
-  };
+  // ---- Player Animado estilo Vídeo ("Veja como funciona em 30 segundos") ----
+  var TOTAL_S = 30;
+  var SCENE_S = 7.5;
+  var elapsed = 0;
+  var playing = true;
+  var lastScene = -1;
 
-  function renderShowcase() {
-    ["cli", "kds", "pc"].forEach(function (k) {
-      var b = document.getElementById("sct-" + k);
-      if (b) b.classList.toggle("on", scTab === k);
-    });
-    document.querySelectorAll("[data-scpal]").forEach(function (b) {
-      b.classList.toggle("on", b.getAttribute("data-scpal") === scPal);
-    });
-
-    var p = PALS[scPal] || PALS.azul;
-    var el = document.getElementById("sc-body");
-    if (!el) return;
-
-    if (scTab === "cli") {
-      el.innerHTML =
-        '<div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
-            '<div><div style="font-size:12px;color:#64748B;font-weight:700">Olá, Lucas</div><div style="font-size:17px;font-weight:800;color:#0F172A">Bem-vindo à praia</div></div>' +
-            '<span class="chip c-ok">Comanda ativa</span>' +
-          '</div>' +
-          '<div class="m-hero" style="background:' + p.grad + ';margin-bottom:12px">' +
-            '<div><div style="font-size:10.5px;font-weight:800;letter-spacing:.06em;opacity:.88">COMANDA ATIVA · PIN 8558</div><div style="font-size:21px;font-weight:800">Guarda-Sol #15</div><div style="font-size:11.5px;opacity:.9;margin-top:2px">2 pessoas · Aberta às 10:15</div></div>' +
-            '<div style="text-align:right"><div style="font-size:10.5px;opacity:.85">Entregues</div><div style="font-size:22px;font-weight:800">3</div></div>' +
-          '</div>' +
-          '<div class="m-card">' +
-            '<div class="m-row" style="padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #E2E8F0"><div style="display:flex;align-items:center;gap:6px"><span class="chip c-cli">Cliente</span><strong style="font-size:13px">Lucas</strong></div><span style="font-size:11.5px;color:#64748B">11:08</span></div>' +
-            '<div class="m-row"><span style="font-size:13.5px"><strong>2×</strong> Água de Coco Natural</span><span class="chip c-ok">Entregue</span></div>' +
-          '</div>' +
-          '<div class="m-card">' +
-            '<div class="m-row" style="padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #E2E8F0"><div style="display:flex;align-items:center;gap:6px"><span class="chip c-gar">Garçom</span><strong style="font-size:13px">Lucas</strong></div><span style="font-size:11.5px;color:#64748B">11:37</span></div>' +
-            '<div class="m-row"><span style="font-size:13.5px"><strong>2×</strong> Caipirinha de Limão</span><span class="chip c-pr">Feito / Pronto</span></div>' +
-            '<div style="margin-top:6px;font-size:12px;background:#fff;border:1px solid #E2E8F0;padding:5px 8px;border-radius:8px;color:#334155"><strong>Obs:</strong> pouco açúcar e limão extra</div>' +
-          '</div>' +
-        '</div>' +
-        '<div style="background:' + p.btn + ';color:#fff;padding:11px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800">' +
-          '<span>Revisar pedido · 2 itens</span><span>Com observação →</span>' +
-        '</div>';
-    } else if (scTab === "kds") {
-      el.innerHTML =
-        '<div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">' +
-            '<div><div style="font-size:16px;font-weight:800">Cozinha e Bar · Fila ao Vivo</div><div style="font-size:12px;color:#64748B">Ordenado do mais antigo para o mais novo</div></div>' +
-            '<span class="chip c-am">Som ligado</span>' +
-          '</div>' +
-          '<div class="m-card" style="border-left:4px solid ' + p.btn + '">' +
-            '<div class="m-row" style="margin-bottom:4px"><strong style="font-size:15px">GS #04</strong><span class="chip c-am">06m 12s</span></div>' +
-            '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><span class="chip c-cli">Cliente</span><span style="font-size:12px;color:#64748B">Mariana</span></div>' +
-            '<div style="background:#FEF3C7;color:#92400E;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:8px">Obs: Sem coentro, por favor</div>' +
-            '<div class="m-row"><strong style="font-size:13.5px">1× Camarão ao Alho e Óleo</strong><span style="background:' + p.btn + ';color:#fff;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:8px">Cozinha pronto</span></div>' +
-          '</div>' +
-          '<div class="m-card" style="border-left:4px solid #16A34A">' +
-            '<div class="m-row" style="margin-bottom:4px"><strong style="font-size:15px">GS #15</strong><span class="chip c-ok">02m 05s</span></div>' +
-            '<div class="m-row"><strong style="font-size:13.5px">2× Caipirinha de Limão (Bar)</strong><span class="chip c-pr">Avisou Garçom</span></div>' +
-          '</div>' +
-        '</div>' +
-        '<div style="font-size:12.5px;color:#64748B;text-align:center">Setores livres: Bar, Cozinha, Churrasqueira ou qualquer setor da sua barraca.</div>';
-    } else {
-      el.innerHTML =
-        '<div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
-            '<div><div style="font-size:16px;font-weight:800">Painel Web do Dono (PC / Celular)</div><div style="font-size:12px;color:#64748B">Monitoramento ao vivo de qualquer lugar</div></div>' +
-            '<span class="chip c-ok">▲ +22% vs ontem</span>' +
-          '</div>' +
-          '<div class="m-hero" style="background:' + p.grad + ';margin-bottom:10px">' +
-            '<div><div style="font-size:11px;opacity:.88;font-weight:700">FATURAMENTO · HOJE</div><div style="font-size:26px;font-weight:800" class="num">R$ 3.480,00</div></div>' +
-            '<div style="text-align:right"><div style="font-size:11px;opacity:.88">Lucro bruto</div><div style="font-size:19px;font-weight:800" class="num">R$ 2.018,00</div></div>' +
-          '</div>' +
-          '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">' +
-            '<div class="m-card" style="margin:0;padding:10px"><div style="font-size:11px;color:#64748B">Margem</div><strong style="font-size:16px;color:#166534">58,0%</strong></div>' +
-            '<div class="m-card" style="margin:0;padding:10px"><div style="font-size:11px;color:#64748B">Em aberto</div><strong style="font-size:16px" class="num">R$ 612</strong></div>' +
-            '<div class="m-card" style="margin:0;padding:10px"><div style="font-size:11px;color:#64748B">Equipe ativa</div><strong style="font-size:16px">4 pessoas</strong></div>' +
-          '</div>' +
-          '<div class="m-card" style="margin:0">' +
-            '<div class="m-row" style="font-size:12.5px"><span><strong>Pix:</strong> 56% · <strong>Cartão:</strong> 34% · <strong>Dinheiro:</strong> 10%</span><span class="chip c-am">2 itens estoque baixo</span></div>' +
-          '</div>' +
-        '</div>' +
-        '<div style="font-size:12.5px;color:#64748B;text-align:center">No computador, abre em tela cheia com menu lateral fixo de sistema web.</div>';
+  var SCENES = [
+    {
+      pill: "Cena 1 de 4 · Na areia",
+      caption: "<strong>1. Cliente lê o QR Code:</strong> entra sem baixar app, revisa quantidades, escreve observação e pede sem esperar fila.",
+      html: function () {
+        return (
+          '<div class="vp-scene">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
+              '<div><div style="font-size:12px;color:#64748B;font-weight:700">Olá, Lucas</div><div style="font-size:17px;font-weight:800;color:#0F172A">Bem-vindo à praia</div></div>' +
+              '<span class="chip c-ok">Comanda ativa</span>' +
+            '</div>' +
+            '<div class="m-hero" style="background:linear-gradient(135deg,#2563EB 0%,#0284C7 100%);margin-bottom:10px">' +
+              '<div><div style="font-size:10.5px;font-weight:800;letter-spacing:.06em;opacity:.88">COMANDA ATIVA · PIN 8558</div><div style="font-size:21px;font-weight:800">Guarda-Sol #15</div><div style="font-size:11.5px;opacity:.9;margin-top:2px">Celular vinculado · Preços ocultos na conta</div></div>' +
+              '<div style="text-align:right"><div style="font-size:10.5px;opacity:.85">Itens</div><div style="font-size:22px;font-weight:800">3</div></div>' +
+            '</div>' +
+            '<div class="m-card">' +
+              '<div class="m-row" style="margin-bottom:6px"><strong style="font-size:13.5px">Revisar pedido antes de enviar</strong><span class="chip c-pr">2× Caipirinha · 1× Isca</span></div>' +
+              '<div style="background:#fff;border:1px solid #BFDBFE;padding:7px 10px;border-radius:9px;font-size:12.5px;color:#0F172A"><strong>Observação:</strong> pouco açúcar e limão extra</div>' +
+            '</div>' +
+            '<div style="background:#2563EB;color:#fff;padding:10px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800">' +
+              '<span>Confirmar e enviar (3)</span><span>Enviado em 1s →</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+    },
+    {
+      pill: "Cena 2 de 4 · Produção",
+      caption: "<strong>2. Bar e Cozinha separados:</strong> cada item cai no setor certo com alerta sonoro, cronômetro e observação em destaque.",
+      html: function () {
+        return (
+          '<div class="vp-scene">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
+              '<div><div style="font-size:16px;font-weight:800">Cozinha e Bar · Fila ao Vivo</div><div style="font-size:12px;color:#64748B">Ordenado do mais antigo para o mais novo</div></div>' +
+              '<span class="chip c-am">🔔 Som ligado</span>' +
+            '</div>' +
+            '<div class="m-card" style="border-left:4px solid #2563EB">' +
+              '<div class="m-row" style="margin-bottom:4px"><strong style="font-size:15px">GS #15</strong><span class="chip c-am">01m 42s</span></div>' +
+              '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><span class="chip c-cli">Cliente</span><span style="font-size:12px;color:#64748B">Lucas</span></div>' +
+              '<div style="background:#FEF3C7;color:#92400E;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:8px">Obs: pouco açúcar e limão extra</div>' +
+              '<div class="m-row"><strong style="font-size:13.5px">2× Caipirinha de Limão (Bar)</strong><span style="background:#16A34A;color:#fff;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:8px">Bar pronto ✓</span></div>' +
+            '</div>' +
+            '<div class="m-card" style="border-left:4px solid #F59E0B">' +
+              '<div class="m-row"><strong style="font-size:13.5px">1× Isca de Peixe (Cozinha)</strong><span class="chip c-am">Preparando</span></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+    },
+    {
+      pill: "Cena 3 de 4 · Atendimento",
+      caption: "<strong>3. Garçom entrega e fecha sem fila:</strong> sabe quem pediu cada item (Cliente ou Garçom) e divide a conta por pessoa em 2 toques.",
+      html: function () {
+        return (
+          '<div class="vp-scene">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
+              '<div><div style="font-size:16px;font-weight:800">Atendente · Guarda-Sol #15</div><div style="font-size:12px;color:#64748B">Entrega parcial &amp; fechamento rápido</div></div>' +
+              '<span class="chip c-ok">2 prontos p/ entregar</span>' +
+            '</div>' +
+            '<div class="m-card">' +
+              '<div class="m-row" style="padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #E2E8F0"><div style="display:flex;align-items:center;gap:6px"><span class="chip c-gar">Garçom</span><strong style="font-size:13px">Lucas</strong></div><span style="font-size:12px;font-weight:800">R$ 44,00</span></div>' +
+              '<div class="m-row"><span style="font-size:13px">2× Caipirinha de Limão</span><span class="chip c-pr">Feito / Pronto</span></div>' +
+            '</div>' +
+            '<div class="m-card" style="background:#EFF6FF;border-color:#BFDBFE">' +
+              '<div class="m-row" style="margin-bottom:6px"><strong style="font-size:13.5px">Fechar conta · Pix / Cartão</strong><span class="chip c-ok">10% opcional</span></div>' +
+              '<div class="m-row" style="font-size:12.5px"><span>Dividir por 2 pessoas: <strong>R$ 59,40 cada</strong></span><span style="background:#2563EB;color:#fff;padding:5px 10px;border-radius:8px;font-weight:800;font-size:11.5px">Confirmar ✓</span></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+    },
+    {
+      pill: "Cena 4 de 4 · Gestão Web",
+      caption: "<strong>4. Dono acompanha de casa:</strong> painel web completo no PC com faturamento, lucro bruto, estoque e perfis isolados da equipe.",
+      html: function () {
+        return (
+          '<div class="vp-scene">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
+              '<div><div style="font-size:16px;font-weight:800">Painel Web do Dono · Ao Vivo</div><div style="font-size:12px;color:#64748B">Dono, Atendente e Cozinha com acessos separados</div></div>' +
+              '<span class="chip c-ok">▲ +22% vs ontem</span>' +
+            '</div>' +
+            '<div class="m-hero" style="background:linear-gradient(135deg,#2563EB 0%,#0284C7 100%);margin-bottom:10px">' +
+              '<div><div style="font-size:11px;opacity:.88;font-weight:700">FATURAMENTO · HOJE</div><div style="font-size:25px;font-weight:800" class="num">R$ 3.480,00</div></div>' +
+              '<div style="text-align:right"><div style="font-size:11px;opacity:.88">Lucro bruto (58%)</div><div style="font-size:19px;font-weight:800" class="num">R$ 2.018,00</div></div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">' +
+              '<div class="m-card" style="margin:0;padding:10px"><div style="font-size:11px;color:#64748B">Em aberto</div><strong style="font-size:15px" class="num">R$ 612</strong></div>' +
+              '<div class="m-card" style="margin:0;padding:10px"><div style="font-size:11px;color:#64748B">Estoque</div><strong style="font-size:15px;color:#92400E">2 alertas</strong></div>' +
+              '<div class="m-card" style="margin:0;padding:10px"><div style="font-size:11px;color:#64748B">Equipe</div><strong style="font-size:15px">4 ativos</strong></div>' +
+            '</div>' +
+            '<div class="m-card" style="margin:0"><div class="m-row" style="font-size:12px"><span><strong>Pix:</strong> 56% · <strong>Cartão:</strong> 34% · <strong>Dinheiro:</strong> 10%</span><span class="chip c-pr">Tempo real</span></div></div>' +
+          '</div>'
+        );
+      }
     }
+  ];
+
+  function fmtSec(s) {
+    var sec = Math.min(TOTAL_S, Math.max(0, Math.floor(s)));
+    return "00:" + String(sec).padStart(2, "0");
   }
+
+  function updateTourUI(forceScene) {
+    var idx = Math.min(SCENES.length - 1, Math.floor(elapsed / SCENE_S));
+    if (forceScene || idx !== lastScene) {
+      lastScene = idx;
+      var stage = document.getElementById("vp-stage");
+      var cap = document.getElementById("vp-caption");
+      if (stage) stage.innerHTML = SCENES[idx].html();
+      if (cap) cap.innerHTML = '<span>' + SCENES[idx].caption + '</span><span class="vp-step-pill">' + SCENES[idx].pill + '</span>';
+    }
+    var segs = document.querySelectorAll("[data-vscene]");
+    segs.forEach(function (el, i) {
+      el.classList.toggle("on", i === idx);
+      var fill = document.getElementById("vpf-" + i);
+      if (fill) {
+        var pct = i < idx ? 100 : (i > idx ? 0 : Math.min(100, ((elapsed - i * SCENE_S) / SCENE_S) * 100));
+        fill.style.width = pct.toFixed(1) + "%";
+      }
+    });
+    var tEl = document.getElementById("vp-time");
+    if (tEl) tEl.textContent = fmtSec(elapsed) + " / 00:30";
+    var btn = document.getElementById("vp-toggle");
+    if (btn) btn.textContent = playing ? "❚❚ Pausar" : "▶ Reproduzir";
+    var rec = document.getElementById("vp-rec");
+    if (rec) rec.classList.toggle("paused", !playing);
+  }
+
+  setInterval(function () {
+    if (!playing) return;
+    elapsed += 0.1;
+    if (elapsed >= TOTAL_S) elapsed = 0;
+    updateTourUI(false);
+  }, 100);
 
   // ---- Calculadora Interativa ----
   function brlInt(n) {
@@ -950,9 +1106,9 @@
   function updateCalc() {
     var gs = Number((document.getElementById("sl-gs") || {}).value || 20);
     var dias = Number((document.getElementById("sl-dias") || {}).value || 12);
-    var pedidosExtrasMes = gs * dias * 1; // 1 pedido extra médio por guarda-sol/dia sem fila
-    var fatExtraMes = pedidosExtrasMes * 28; // ticket médio conservador de R$ 28 por pedido adicional
-    var horasSalvasMes = Math.max(4, Math.round((gs * dias * 4) / 60)); // ~4 min economizados por mesa fechada
+    var pedidosExtrasMes = gs * dias * 1;
+    var fatExtraMes = pedidosExtrasMes * 28;
+    var horasSalvasMes = Math.max(4, Math.round((gs * dias * 4) / 60));
 
     var oGs = document.getElementById("out-gs");
     var oDias = document.getElementById("out-dias");
@@ -967,16 +1123,24 @@
   }
 
   document.addEventListener("click", function (e) {
-    var tBtn = e.target.closest("[data-sctab]");
-    if (tBtn) {
-      scTab = tBtn.getAttribute("data-sctab");
-      renderShowcase();
+    if (e.target && e.target.id === "vp-toggle") {
+      playing = !playing;
+      updateTourUI(false);
       return;
     }
-    var pBtn = e.target.closest("[data-scpal]");
-    if (pBtn) {
-      scPal = pBtn.getAttribute("data-scpal");
-      renderShowcase();
+    if (e.target && e.target.closest("#btn-watch-tour")) {
+      elapsed = 0;
+      playing = true;
+      updateTourUI(true);
+      var tv = document.getElementById("tour-video");
+      if (tv) tv.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    var scBtn = e.target.closest("[data-vscene]");
+    if (scBtn) {
+      var sIdx = Number(scBtn.getAttribute("data-vscene")) || 0;
+      elapsed = sIdx * SCENE_S;
+      updateTourUI(true);
       return;
     }
     var faqBtn = e.target.closest("[data-faq]");
@@ -990,7 +1154,7 @@
     if (e.target && (e.target.id === "sl-gs" || e.target.id === "sl-dias")) updateCalc();
   });
 
-  renderShowcase();
+  updateTourUI(true);
   updateCalc();
 })();
 </script>
