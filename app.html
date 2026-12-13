@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pal="4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2563EB">
+<link rel="manifest" href="manifest.json">
+<title>PraiaPedido</title>
+<style>
+:root{
+  --bg:#F6F1E6;--ink:#10283D;--mut:#5F6F7B;--hero:#0E3A5C;--hero2:#16527E;--btn:#0E3A5C;
+  --soft:#B8D4EA;--ic:#0E3A5C;--pedir:#FFC93C;--pedirIc:#10283D;--acc:#0E3A5C;--av:#D6E6F3;
+  --rt:#E6EEF5;--line:#E8E2D3;--card:#ffffff;--nb:68px;
+  --green:#16A34A;--green-soft:#DCFCE7;--green-ink:#166534;
+  --amber:#F59E0B;--amber-soft:#FEF3C7;--amber-ink:#92400E;
+  --red:#DC2626;--red-soft:#FEE2E2;--red-ink:#991B1B;
+  --orange:#EA580C;--orange-soft:#FFEDD5;--orange-ink:#9A3412;
+  color-scheme:light;
+}
+[data-pal="1"]{--bg:#EEF7F6;--ink:#0B2E33;--mut:#55767A;--hero:#0F7C86;--hero2:#149CA8;--btn:#0B6770;--soft:#BFE9EC;--ic:#0F7C86;--pedir:#0F7C86;--pedirIc:#fff;--acc:#0B6770;--av:#CDEFF1;--rt:#E3F4F5;--line:#DCE9E9}
+[data-pal="2"]{--bg:#FFF5F8;--ink:#3B0F26;--mut:#86536C;--hero:#DB2777;--hero2:#EC4899;--btn:#BE185D;--soft:#FBCFE8;--ic:#BE185D;--pedir:#DB2777;--pedirIc:#fff;--acc:#BE185D;--av:#FCE7F3;--rt:#FDF2F8;--line:#F5D0E0}
+[data-pal="4"]{--bg:#F4F7FC;--ink:#0F172A;--mut:#64748B;--hero:#2563EB;--hero2:#0284C7;--btn:#2563EB;--soft:#DBEAFE;--ic:#2563EB;--pedir:#2563EB;--pedirIc:#fff;--acc:#2563EB;--av:#DBEAFE;--rt:#EEF4FF;--line:#E2E8F0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px)}
+h1,h2,h3{font-weight:800;line-height:1.15;margin:0}h1{font-size:24px}h2{font-size:19px}h3{font-size:16px}
+small,.s{font-size:12.5px;color:var(--mut)}.xs{font-size:12px;color:var(--mut)}.m{color:var(--mut)}.num{font-variant-numeric:tabular-nums}
+.in{max-width:520px;margin:0 auto}
+.tb{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+.tb .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;line-height:1.1}.brand small{display:block;font-weight:500;margin-top:2px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--hero);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.top-right{display:flex;align-items:center;gap:6px}
+.pal{display:flex;gap:2px}.pal button{width:30px;height:30px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:50%;cursor:pointer}
+.pal i{width:18px;height:18px;border-radius:50%;display:block;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.pal .on i{box-shadow:0 0 0 2.5px var(--ink)}
+.rl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;background:var(--rt);padding:3px;border-radius:12px}
+.rl.cols3{grid-template-columns:repeat(3,1fr)}
+.rl.cols2{grid-template-columns:repeat(2,1fr)}
+.rl.cols1{grid-template-columns:1fr}
+.rl button{border:0;background:transparent;color:var(--mut);font-size:12.5px;font-weight:800;padding:7px 2px;border-radius:9px;min-height:34px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.rl button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(16,40,61,.08)}
+.badge{background:var(--red);color:#fff;font-size:10px;font-weight:800;min-width:16px;height:16px;padding:0 4px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center}
+.net-bar{max-width:520px;margin:8px auto 0;padding:8px 12px;border-radius:12px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.net-off{background:var(--amber-soft);color:var(--amber-ink);border:1px solid #fcd34d}
+.net-demo{background:var(--rt);color:var(--ink);border:1px solid var(--line)}
+main{max-width:520px;margin:0 auto;padding:10px 16px 165px}
+.card{background:var(--card);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px rgba(16,40,61,.05);border:1px solid var(--line)}
+button,.btn{font:inherit;font-weight:700;font-size:14px;border-radius:13px;min-height:42px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.pri{background:var(--btn);border-color:var(--btn);color:#fff}.hot{background:var(--pedir);border-color:var(--pedir);color:var(--pedirIc)}.dng{background:#B42318;border-color:#B42318;color:#fff}.dng-soft{background:var(--red-soft);border-color:#fecaca;color:var(--red-ink)}.grn{background:var(--green);border-color:var(--green);color:#fff}.full{width:100%}
+.sm{min-height:34px;padding:0 10px;font-size:12px;border-radius:10px}
+input,select,textarea{font:inherit;font-size:15px;min-height:44px;width:100%;padding:0 12px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;padding:10px 12px;resize:vertical}
+.greet-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
+.greet-sub{font-size:13px;font-weight:700;color:var(--mut);line-height:1.2}
+.greet-title{font-size:21px;font-weight:800;color:var(--ink);line-height:1.15;margin-top:2px}
+.greet-btn{min-height:36px;padding:0 12px;font-size:12.5px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);flex-shrink:0}
+.orig-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.orig-left{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.orig-chip{font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;flex-shrink:0}
+.orig-cliente{background:#EFF6FF;color:#1D4ED8}
+.orig-garcom{background:#FFF1E6;color:#C2410C}
+.obs-box{margin-top:6px;padding:7px 10px;border-radius:10px;background:var(--rt);font-size:12.5px;color:var(--ink);line-height:1.35}
+.obs-kds{margin-top:6px;padding:7px 10px;border-radius:10px;background:var(--amber-soft);color:var(--amber-ink);font-size:12.5px;font-weight:700}
+.rev-backdrop{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.56);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.rev-backdrop[hidden]{display:none}
+.rev-sheet{width:100%;max-width:500px;background:var(--card);border-radius:22px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(15,23,42,.26);overflow:hidden;max-height:88vh;display:flex;flex-direction:column}
+.rev-hd{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rev-body{padding:14px 18px;overflow-y:auto;flex:1}
+.rev-foot{padding:12px 18px 16px;border-top:1px solid var(--line);background:var(--card)}
+@media (min-width:640px){.rev-backdrop{align-items:center}}
+label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
+.err{color:#B42318;font-size:13px;font-weight:700;margin-top:6px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.btns>*{flex:1 1 120px}
+.hero{background:linear-gradient(135deg,var(--hero) 0%,var(--hero2) 100%);color:#fff;border-radius:22px;padding:18px;position:relative;overflow:hidden;margin-bottom:12px;box-shadow:0 10px 24px rgba(16,40,61,.16)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none}.hero:before{width:150px;height:150px;right:-40px;top:-46px}.hero:after{width:85px;height:85px;right:36px;bottom:-34px}
+.hero>*{position:relative}.hero small{color:var(--soft);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px}.hero h1{font-size:28px;margin:4px 0 6px}
+.chs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}.chs span{background:rgba(255,255,255,.18);border-radius:10px;padding:3px 10px;font-size:12px;font-weight:600}
+.st{display:flex;gap:8px}.st div{flex:1;background:rgba(255,255,255,.16);border-radius:14px;padding:9px 12px}.st b{display:block;font-size:22px}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 6px;text-align:center}
+.q{flex-direction:column;border:0;background:none;gap:5px;padding:0;font-size:12px;font-weight:700;min-height:0}
+.q span{width:54px;height:54px;border-radius:18px;background:var(--card);color:var(--ic);display:grid;place-items:center;box-shadow:0 2px 6px rgba(16,40,61,.08);border:1px solid var(--line)}.q.pd span{background:var(--pedir);color:var(--pedirIc);border-color:var(--pedir)}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px}.ln{border:0;background:none;color:var(--acc);min-height:32px;padding:0 4px;font-size:13px}
+.r{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.r:first-child{border-top:0}.g{flex:1}.cx{text-decoration:line-through;color:var(--mut)}
+.chip{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;flex:none;display:inline-flex;align-items:center}
+.c-p{background:var(--amber-soft);color:var(--amber-ink)}.c-e{background:var(--green-soft);color:var(--green-ink)}.c-x{background:var(--line);color:var(--mut)}.c-d{background:var(--red-soft);color:var(--red-ink)}.c-b{background:#DBEAFE;color:#1E40AF}
+.srch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;margin-bottom:10px;color:var(--mut)}.srch input{border:0;background:none;padding:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:36px;border-radius:99px;font-size:12.5px;padding:0 14px}.chips button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.it{padding:12px 0;border-top:1px solid var(--line)}.it:first-child{border-top:0}.ir{display:flex;align-items:center;gap:10px}.ir b{font-weight:800}.pr{font-weight:800;color:var(--acc);margin-top:3px}
+.stp{display:flex;align-items:center;gap:6px;flex:none}.stp button{width:36px;min-height:36px;padding:0;border-radius:50%}.stp .pl{background:var(--btn);border-color:var(--btn);color:#fff}.stp b{min-width:18px;text-align:center}
+.tgl{min-height:36px;margin-top:6px;font-size:12.5px;border-radius:11px}.tgl.on{background:var(--btn);border-color:var(--btn);color:#fff}
+.sb{position:fixed;left:0;right:0;bottom:calc(var(--nb) + env(safe-area-inset-bottom));padding:8px 16px;z-index:15}.sb.g{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.sb button{min-height:50px;font-size:15px;border-radius:16px;box-shadow:0 6px 18px rgba(16,40,61,.22)}
+.bn{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+.bn .in{display:flex;justify-content:space-around}.bn button{flex:1;flex-direction:column;gap:2px;border:0;background:none;color:var(--mut);font-size:11.5px;font-weight:700;min-height:var(--nb);border-radius:0;position:relative}
+.bn button.on{color:var(--acc);font-weight:800}.bn em{position:absolute;top:7px;left:calc(50% + 8px);background:var(--pedir);color:var(--pedirIc);font-style:normal;font-size:10px;font-weight:800;border-radius:99px;padding:1px 6px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}.hd2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 12px}
+.gsn{font-size:20px;font-weight:800}.order{border-left:5px solid var(--pedir)}.order.pr2{border-left-color:#2563EB}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.line:first-child{border-top:0}.line .h{white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}.rt{display:flex;align-items:center;gap:6px}
+.tot{display:flex;justify-content:space-between;font-weight:800;border-top:1.5px dashed var(--line);padding-top:9px;margin-top:8px}
+.ped{border-top:1px solid var(--line);padding:8px 0 4px}.ped:first-child{border-top:0}
+.conta,.blk,.xrow{background:var(--rt);border-radius:14px;padding:11px 12px;margin:8px 0}
+.xrow{display:flex;gap:8px;flex-wrap:wrap}.xrow>*{flex:1 1 120px}
+.mini{min-height:32px;min-width:32px;padding:0;border:0;background:none;color:#B42318}
+.lt{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font-weight:800;font-size:12px;border:0;padding:0;min-height:0}.l-p{background:var(--amber-soft);color:var(--amber-ink)}.l-f{background:#DBEAFE;color:#1E40AF}.l-e{background:var(--green-soft);color:var(--green-ink)}
+.crowh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border:0;background:none;padding:2px 0;min-height:48px;text-align:left;border-radius:0}
+.tm{font-weight:800;background:var(--rt);padding:3px 10px;border-radius:99px;font-size:12.5px;font-variant-numeric:tabular-nums}.tm.late{background:var(--red-soft);color:var(--red-ink)}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kpi-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi-lab{font-size:11.5px;font-weight:700;color:var(--mut)}
+.kpi-val{font-size:19px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi-note{font-size:11px;color:var(--mut);margin-top:2px}
+.chart-cols{display:grid;gap:4px;align-items:end;height:124px;padding-top:8px}
+.chart-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;border:0;background:transparent;font:inherit;cursor:pointer;min-width:0;padding:0;min-height:0}
+.chart-col.static{cursor:default}
+.chart-bar{width:100%;max-width:22px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--hero) 0%,var(--hero2) 100%);min-height:3px;transition:height .2s}
+.chart-col.active .chart-bar{background:var(--orange)}
+.chart-lab{font-size:10px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.hbar-row{display:grid;grid-template-columns:86px 1fr 82px;gap:8px;align-items:center;padding:6px 0}
+.hbar-track{height:8px;border-radius:999px;background:var(--rt);overflow:hidden}
+.hbar-fill{height:100%;border-radius:999px;background:var(--hero)}
+.stack-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;background:var(--rt)}
+.legend-dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex-shrink:0}
+.stock-row{padding:12px 0;border-top:1px solid var(--line)}.stock-row:first-child{border-top:0;padding-top:2px}.stock-row:last-child{padding-bottom:2px}
+.stock-qty{font-size:20px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;text-align:right;margin-bottom:4px}
+.stock-level{height:6px;border-radius:999px;background:var(--rt);overflow:hidden;margin-top:8px}
+.stock-level>i{display:block;height:100%;border-radius:999px}
+.gs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gs-cell{border-radius:14px;padding:10px 8px;min-height:60px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font:inherit}
+.gs-cell.livre{background:var(--card);border:1.5px solid #bbf7d0}.gs-cell.ocupado{background:var(--orange-soft);border:1.5px solid var(--orange)}
+.pb i{width:16px;height:16px;border-radius:50%;display:block}.pb.on{border-color:var(--ink)}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:13px;z-index:50;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(16,40,61,.25)}
+.big{font-size:26px;font-weight:800}
+.code-pill{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--rt);padding:3px 8px;border-radius:8px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.sidebar{display:none}
+.sb-brand{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sb-user{margin:12px 0;padding:10px 12px;border-radius:14px;background:var(--rt);display:flex;flex-direction:column;gap:4px}
+.sb-user-name{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-section{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 8px 6px}
+.sb-nav{display:flex;flex-direction:column;gap:4px}
+.sb-link{width:100%;justify-content:space-between;border:0;background:transparent;color:var(--ink);font-size:13.5px;font-weight:700;padding:0 12px;min-height:40px;border-radius:12px}
+.sb-link:hover{background:var(--rt)}
+.sb-link.on{background:var(--btn);color:#fff}
+.sb-link.on .badge{background:rgba(255,255,255,.22);color:#fff}
+.sb-link-l{display:inline-flex;align-items:center;gap:9px}
+.sb-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.sb-role-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+.sb-role-sw button{min-height:28px;font-size:11px;padding:0 4px;border-radius:8px}
+.web-grid-2,.web-split,.kds-grid{display:block}
+.desk-only{display:none}
+.desk-net{display:none}
+@media (min-width:960px){
+  body.desktop-app .web-shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+  body.desktop-app .sidebar{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;background:var(--card);border-right:1px solid var(--line);padding:18px 14px;overflow-y:auto;z-index:25}
+  body.desktop-app .tb{display:none}
+  body.desktop-app .bn{display:none}
+  body.desktop-app .mob-only{display:none !important}
+  body.desktop-app .desk-only{display:block}
+  body.desktop-app .desk-net{display:block;max-width:1200px;margin:14px auto 0;padding:0 30px}
+  body.desktop-app .desk-net:empty{display:none}
+  body.desktop-app main{max-width:1200px;width:100%;padding:24px 30px 90px}
+  body.desktop-app .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  body.desktop-app .web-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  body.desktop-app .web-split{display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px;align-items:start}
+  body.desktop-app .kds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+  body.desktop-app .sb{left:260px;bottom:0;padding-bottom:14px}
+  body.desktop-app .net-bar{max-width:none;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="web-shell">
+  <aside id="sidebar" class="sidebar" aria-label="Menu lateral"></aside>
+  <div class="web-main">
+    <header class="tb">
+      <div class="in">
+        <div class="top">
+          <div class="brand">
+            <span class="logo"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 12a11 9 0 0 1 22 0z" fill="currentColor"/><path d="M13 12v12" stroke="currentColor" stroke-width="2"/></svg></span>
+            <span>PraiaPedido<small id="nome">Comanda Digital</small></span>
+          </div>
+          <div class="top-right" id="top-right"></div>
+        </div>
+        <nav class="rl" id="role-nav" aria-label="Telas do aplicativo" hidden></nav>
+        <div id="net-slot"></div>
+      </div>
+    </header>
+    <div id="net-slot-desk" class="desk-net"></div>
+    <main id="app"></main>
+    <div id="bn"></div>
+  </div>
+</div>
+<div id="modal-review" class="rev-backdrop" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<!-- Bibliotecas 100% locais (sem depender de CDN externa no 4G da praia) -->
+<script src="js/qrcode.js"></script>
+<script src="js/supabase.min.js"></script>
+<script src="js/supabase-client.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // Registra Service Worker para PWA e tolerância a 4G fraco
+  if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  }
+
+  var memStore = {};
+  var LS = {
+    get: function (k) {
+      try {
+        var v = localStorage.getItem(k);
+        return v !== null ? JSON.parse(v) : (k in memStore ? memStore[k] : null);
+      } catch (e) {
+        return k in memStore ? memStore[k] : null;
+      }
+    },
+    set: function (k, v) {
+      memStore[k] = v;
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    }
+  };
+
+  function buildQrSvg(tok, sizePx) {
+    var size = sizePx || 180;
+    var payload = window.location.protocol === "file:"
+      ? String(tok || "praia-pedido")
+      : (window.location.origin + window.location.pathname + "?qr=" + encodeURIComponent(String(tok || "")));
+    if (window.PraiaQR && typeof window.PraiaQR.toSVG === "function") {
+      return window.PraiaQR.toSVG(payload, { size: size, fg: "#10283D", bg: "#ffffff", quiet: 3 });
+    }
+    return '<div class="s">QR: ' + String(tok || "") + "</div>";
+  }
+
+  // ---- Dados Demo (para o modo demonstração local) ----
+  var DEF_MENU = [
+    { id: "m-1", cat: "Bebidas", set: "bar", nome: "Água de Coco Natural", desc: "Geladinha no coco ou no copo 400ml à beira-mar", preco: 10.00, custo: 4.00, estoque: 48, minimo: 20 },
+    { id: "m-2", cat: "Bebidas", set: "bar", nome: "Cerveja Gelada 600ml", desc: "Trincando de gelada com copos americanos", preco: 18.00, custo: 9.50, estoque: 96, minimo: 36 },
+    { id: "m-3", cat: "Bebidas", set: "bar", nome: "Caipirinha de Limão", desc: "Limão taiti fresco, gelo e cachaça artesanal", preco: 22.00, custo: 6.00, estoque: 40, minimo: 15 },
+    { id: "m-4", cat: "Bebidas", set: "bar", nome: "Refrigerante Lata 350ml", desc: "Cola, guaraná ou limão bem gelados", preco: 7.50, custo: 3.20, estoque: 7, minimo: 24 },
+    { id: "m-5", cat: "Porções", set: "coz", nome: "Isca de Peixe Empanada", desc: "500g de filé de peixe crocante com molho tártaro e limão", preco: 64.00, custo: 24.00, estoque: 14, minimo: 6 },
+    { id: "m-6", cat: "Porções", set: "coz", nome: "Camarão ao Alho e Óleo", desc: "400g de camarões salteados no azeite e alho dourado", preco: 78.00, custo: 38.00, estoque: 3, minimo: 6 },
+    { id: "m-7", cat: "Porções", set: "coz", nome: "Batata Frita Crocante", desc: "Porção inteira de 500g sequinha feita na hora", preco: 36.00, custo: 9.00, estoque: 22, minimo: 8 },
+    { id: "m-8", cat: "Lanches", set: "coz", nome: "Pastel de Camarão", desc: "Massa crocante recheada com camarão temperado e catupiry", preco: 18.00, custo: 6.50, estoque: 0, minimo: 10 },
+    { id: "m-9", cat: "Lanches", set: "coz", nome: "Sanduíche Natural de Frango", desc: "Pão integral, frango desfiado, cenoura ralada e maionese leve", preco: 16.00, custo: 6.00, estoque: 18, minimo: 6 },
+    { id: "m-10", cat: "Sobremesas", set: "bar", nome: "Açaí na Tigela 300ml", desc: "Acompanha banana fatiada e granola crocante", preco: 19.00, custo: 7.50, estoque: 25, minimo: 10 },
+    { id: "m-11", cat: "Sobremesas", set: "bar", nome: "Picolé de Frutas", desc: "Sabores coco, limão, morango ou maracujá", preco: 7.00, custo: 2.80, estoque: 60, minimo: 20 },
+    { id: "m-12", cat: "Pratos", set: "coz", nome: "Moqueca de Peixe (Serve 2)", desc: "Postas de peixe no leite de coco, dendê suave, arroz e pirão", preco: 145.00, custo: 52.00, estoque: 8, minimo: 3 }
+  ];
+
+  var PAL_ORDER = [4, 2, 1, 3];
+  var PALN = { 4: "Azul Praia", 2: "Rosa Verão", 1: "Mar", 3: "Areia e oceano" };
+  var PALC = { 4: "#2563EB", 2: "#DB2777", 1: "#0F7C86", 3: "#0E3A5C" };
+  var PAG = {
+    pix: { label: "Pix", color: "#0d9488" },
+    cartao: { label: "Cartão", color: "#2563eb" },
+    dinheiro: { label: "Dinheiro", color: "#f59e0b" }
+  };
+
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function genHistorico() {
+    var r = rng(20261), out = [], now = Date.now(), n = 0;
+    var nomes = ["Rafael", "Camila", "Bruno", "Fernanda", "Diego", "Juliana", "Thiago", "Larissa", "Gustavo", "Patrícia", "Marcelo", "Aline"];
+    var pesos = DEF_MENU.map(function (m) { return m.cat === "Bebidas" ? 5 : (m.cat === "Porções" ? 3 : (m.cat === "Lanches" ? 2 : (m.cat === "Sobremesas" ? 2 : 1))); });
+    var pesoTotal = pesos.reduce(function (a, b) { return a + b; }, 0);
+    var horas = [9, 10, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 16, 16, 17, 18];
+    function pick() {
+      var x = r() * pesoTotal;
+      for (var i = 0; i < pesos.length; i++) { x -= pesos[i]; if (x <= 0) return DEF_MENU[i]; }
+      return DEF_MENU[0];
+    }
+    for (var d = 13; d >= 0; d--) {
+      var base = new Date();
+      base.setDate(base.getDate() - d);
+      var dow = base.getDay();
+      var cnt = (dow === 0 || dow === 6) ? 16 + Math.floor(r() * 7) : 8 + Math.floor(r() * 6);
+      for (var i = 0; i < cnt; i++) {
+        var dt = new Date(base);
+        dt.setHours(horas[Math.floor(r() * horas.length)], Math.floor(r() * 60), 0, 0);
+        var ts = dt.getTime();
+        if (ts > now) ts = now - (5 + Math.floor(r() * 120)) * 60000;
+        var k = 2 + Math.floor(r() * 4), map = {};
+        for (var j = 0; j < k; j++) {
+          var m = pick();
+          var q = m.cat === "Bebidas" ? 1 + Math.floor(r() * 4) : 1 + Math.floor(r() * 2);
+          map[m.id] = (map[m.id] || 0) + q;
+        }
+        var itens = [], sub = 0;
+        Object.keys(map).forEach(function (mid) {
+          var mm = DEF_MENU.filter(function (x) { return x.id === mid; })[0];
+          itens.push({ nome: mm.nome, cat: mm.cat, qtd: map[mid], preco: mm.preco, custo: mm.custo });
+          sub += mm.preco * map[mid];
+        });
+        var taxa = r() < 0.5 ? Math.round(sub * 10) / 100 : 0;
+        var p = r();
+        out.push({
+          id: "hist-" + (++n), gs: 1 + Math.floor(r() * 20), clienteNome: nomes[Math.floor(r() * nomes.length)],
+          subtotal: sub, taxa: taxa, total: sub + taxa, pagamento: p < 0.5 ? "pix" : (p < 0.85 ? "cartao" : "dinheiro"),
+          fechadaEm: ts, itens: itens
+        });
+      }
+    }
+    out.sort(function (a, b) { return b.fechadaEm - a.fechadaEm; });
+    return out;
+  }
+
+  function createSeedData() {
+    var now = Date.now(), t = function (m) { return now - m * 60000; };
+    function mById(id) { return DEF_MENU.filter(function (x) { return x.id === id; })[0]; }
+    function it(mid, q, d, s) {
+      var m = mById(mid);
+      return { mid: m.id, n: m.nome, p: m.preco, custo: m.custo, q: q, d: d ? 1 : 0, s: s || "novo", set: m.set };
+    }
+    function mv(id, mins, mid, tipo, qtd, saldo, obs) {
+      var m = mById(mid);
+      return { id: id, ts: t(mins), mid: mid, nome: m.nome, tipo: tipo, qtd: qtd, saldo: saldo, obs: obs };
+    }
+    var L = { id: "13998129912", nome: "Lucas", fone: "13998129912" };
+    var Ma = { id: "11987445510", nome: "Mariana", fone: "11987445510" };
+    var Pe = { id: "13988883333", nome: "Pedro", fone: "13988883333" };
+    return {
+      barraca_id: "demo-local",
+      slug: "sol-e-mar-demo",
+      cfg: { nome: "Barraca Sol & Mar", gs: 20, pin: "1234", pal: "4", menu: JSON.parse(JSON.stringify(DEF_MENU)) },
+      com: {
+        "com-15": { id: "com-15", gs: 15, aberta: true, abertaEm: t(42), tok: "gs15demo", pin: "8558", pess: { "13998129912": L, "13988883333": Pe }, pagos: [], ch: {} },
+        "com-04": { id: "com-04", gs: 4, aberta: true, abertaEm: t(18), tok: "gs04demo", pin: "3192", pess: { "11987445510": Ma }, pagos: [], ch: { garcom: { em: t(2), nome: "Mariana" } } }
+      },
+      ped: {
+        "ped-1": { id: "ped-1", com: "com-15", gs: 15, pid: L.id, pn: "Lucas", em: t(32), por: "cliente", obs: "", itens: [it("m-1", 2, 0, "entregue"), it("m-7", 1, 1, "entregue")] },
+        "ped-2": { id: "ped-2", com: "com-15", gs: 15, pid: Pe.id, pn: "Lucas", em: t(4), por: "garçom", obs: "Caipirinha com pouco açúcar e limão extra", itens: [it("m-3", 2, 0, "pronto"), it("m-5", 1, 1, "novo")] },
+        "ped-3": { id: "ped-3", com: "com-04", gs: 4, pid: Ma.id, pn: "Mariana", em: t(11), por: "cliente", obs: "Sem coentro, por favor", itens: [it("m-2", 2, 0, "entregue"), it("m-6", 1, 0, "novo")] }
+      },
+      historico: genHistorico(),
+      estLog: [
+        mv("mv-1", 95, "m-2", "entrada", 48, 96, "Compra do fornecedor"),
+        mv("mv-2", 140, "m-8", "perda", -4, 0, "Massa estragada"),
+        mv("mv-3", 300, "m-4", "perda", -2, 7, "Latas amassadas"),
+        mv("mv-4", 1500, "m-1", "entrada", 36, 48, "Compra do fornecedor"),
+        mv("mv-5", 1520, "m-11", "entrada", 40, 60, "Compra do fornecedor")
+      ],
+      myUserId: "demo-owner",
+      myNome: "Dono (Demo)",
+      myEmail: "dono@barraca.com.br",
+      myRole: "dono",
+      membros: [
+        { id: "mem-1", user_id: "demo-owner", role: "dono", nome: "Você (Dono)", email: "dono@barraca.com.br" },
+        { id: "mem-2", user_id: "demo-att", role: "atendente", nome: "Carlos (Garçom)", email: "carlos@barraca.com.br" },
+        { id: "mem-3", user_id: "demo-coz", role: "cozinha", nome: "Lúcia (Cozinha)", email: "lucia@barraca.com.br" }
+      ],
+      convites: []
+    };
+  }
+
+  var DEMO_KEY = "praia_pedido_unified_v4";
+  function loadDemoState() {
+    var d = LS.get(DEMO_KEY);
+    if (!d || !d.cfg || !Array.isArray(d.cfg.menu) || !Array.isArray(d.historico)) {
+      d = createSeedData();
+      LS.set(DEMO_KEY, d);
+    }
+    if (!Array.isArray(d.membros)) {
+      d.membros = [
+        { id: "mem-1", user_id: "demo-owner", role: "dono", nome: "Você (Dono)", email: "dono@barraca.com.br" },
+        { id: "mem-2", user_id: "demo-att", role: "atendente", nome: "Carlos (Garçom)", email: "carlos@barraca.com.br" },
+        { id: "mem-3", user_id: "demo-coz", role: "cozinha", nome: "Lúcia (Cozinha)", email: "lucia@barraca.com.br" }
+      ];
+    }
+    if (!Array.isArray(d.convites)) d.convites = [];
+    if (!d.myUserId) d.myUserId = "demo-owner";
+    return d;
+  }
+
+  // ---- Modos Reais de Execução ----
+  // appMode: "portal" | "invite" | "owner_cloud" | "client_cloud" | "demo"
+  var appMode = "portal";
+  var portalTab = "login"; // "login" | "signup" | "cliente_pin"
+  var inviteToken = null;
+  var inviteInfo = null;
+  var inviteMode = "signup"; // "signup" | "login"
+  var demoRole = "dono"; // "dono" | "atendente" | "cozinha" (para testar perfis no modo demo)
+  var busyMsg = "";
+  var portalErr = "";
+  var clientTok = null;
+  var clientCloudData = null; // { barraca, comanda, menu, pedidos }
+  var clientPollTimer = null;
+  var gestaoLocked = false; // Trava opcional por PIN quando o dono entrega o tablet à equipe
+  var draftGuestNome = "";
+  var draftGuestFone = "";
+  var customCats = LS.get("pp_custom_cats") || [];
+  var customSectors = LS.get("pp_custom_sectors") || [];
+  var adminCatFilter = "Todas";
+  var newCatOpen = false;
+  var newSecOpen = false;
+  var draftItemCat = "";
+  var draftItemSec = "";
+
+  var S = loadDemoState();
+
+  var NAV = "";
+  var view = "atendente"; // Em owner_cloud: atendente | cozinha | gestao; Em demo: cliente | atendente | cozinha | gestao
+  var activeComId = "com-15";
+  var garcom = false;
+  var lid = null;
+  var cart = {};
+  var divSet = {};
+  var reviewOpen = false;
+  var draftOrderObs = "";
+  var cat = "Bebidas";
+  var busca = "";
+  var tabC = "ini";
+  var tab = "com";
+  var ktab = "fila";
+  var kfil = "tudo";
+  var dtab = "fat";
+  var periodoDias = 7;
+  var diaSel = null;
+  var efil = "todos";
+  var estEdit = null;
+  var ocom = null;
+  var qrSel = null;
+  var canc = null;
+  var trans = null;
+  var pagar = null;
+  var pagMetodo = "pix";
+  var pagTaxa10 = true;
+  var pdv = 1;
+  var editId = null;
+  var zerarStep = 0;
+  var gsel = null;
+  var actx = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var cfg = function () { return S.cfg; };
+  var pal = function () {
+    if (appMode === "client_cloud" && clientCloudData && clientCloudData.barraca) {
+      return LS.get("bp-pal-client") || clientCloudData.barraca.pal || "4";
+    }
+    return LS.get("bp-pal") || (S && S.cfg ? S.cfg.pal : "4") || "4";
+  };
+  var ROLE_LABELS = { dono: "Dono", atendente: "Atendente", cozinha: "Cozinha" };
+  var getMyRole = function () {
+    if (appMode === "owner_cloud") return (S && S.myRole) || "dono";
+    if (appMode === "demo") return demoRole || "dono";
+    return "dono";
+  };
+  var allowedViews = function () {
+    var r = getMyRole();
+    if (appMode === "demo") {
+      if (r === "cozinha") return ["cozinha"];
+      if (r === "atendente") return ["atendente", "cozinha"];
+      return ["cliente", "atendente", "cozinha", "gestao"];
+    }
+    if (r === "cozinha") return ["cozinha"];
+    if (r === "atendente") return ["atendente", "cozinha"];
+    return ["atendente", "cozinha", "gestao"];
+  };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var brl = function (n) {
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    var p = Math.abs(v).toFixed(2).split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return (v < 0 ? "-" : "") + "R$ " + p[0] + "," + p[1];
+  };
+  var fmtPct = function (n) { return (Math.round((Number(n) || 0) * 10) / 10).toFixed(1).replace(".", ",") + "%"; };
+  var hora = function (t) { return new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
+  var uid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
+  var dig = function (s) { return String(s || "").replace(/\D/g, ""); };
+  var stripAccents = function (s) {
+    var map = {
+      "á": "a", "à": "a", "â": "a", "ã": "a", "ä": "a",
+      "é": "e", "ê": "e", "ë": "e",
+      "í": "i", "î": "i", "ï": "i",
+      "ó": "o", "ô": "o", "õ": "o", "ö": "o",
+      "ú": "u", "û": "u", "ü": "u", "ç": "c"
+    };
+    return String(s || "").toLowerCase().replace(/[áàâãäéêëíîïóôõöúûüç]/g, function (c) { return map[c] || c; });
+  };
+  var dateKey = function (t) {
+    var d = new Date(t);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  };
+  var dowLabel = function (ts) { return ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"][new Date(ts).getDay()]; };
+  var fmtWhen = function (ts) {
+    var k = dateKey(ts), hoje = new Date(), ontem = new Date();
+    ontem.setDate(ontem.getDate() - 1);
+    if (k === dateKey(hoje.getTime())) return "Hoje " + hora(ts);
+    if (k === dateKey(ontem.getTime())) return "Ontem " + hora(ts);
+    return new Date(ts).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " " + hora(ts);
+  };
+  var startOfDayAgo = function (daysAgo) {
+    var d = new Date();
+    d.setDate(d.getDate() - daysAgo);
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+  };
+
+  var totPed = function (p) { return (p.itens || []).reduce(function (a, i) { return i.x ? a : a + (Number(i.p) || 0) * i.q; }, 0); };
+  var ativ = function (p) { return (p.itens || []).some(function (i) { return !i.x; }); };
+  var pedsDe = function (cid) {
+    return Object.values(S.ped).filter(function (p) { return p.com === cid; }).sort(function (a, b) { return a.em - b.em; });
+  };
+  var totCom = function (cid) { return pedsDe(cid).reduce(function (a, p) { return a + totPed(p); }, 0); };
+  var aberta = function (n) { return Object.values(S.com).find(function (c) { return c.aberta && Number(c.gs) === Number(n); }); };
+  var sOf = function (i) { return i.set || "coz"; };
+  var isNovo = function (i) { return !i.x && (i.s || "novo") === "novo"; };
+  var sectorLabel = function (code) {
+    if (!code || code === "coz") return "Cozinha";
+    if (code === "bar") return "Bar";
+    return String(code);
+  };
+  var slugify = function (text) {
+    var base = stripAccents(String(text || "")).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return base.length >= 3 ? base.slice(0, 32) : "barraca";
+  };
+  var allCategories = function () {
+    var list = ["Bebidas", "Porções", "Lanches", "Sobremesas", "Pratos"];
+    (customCats || []).forEach(function (c) { if (c && list.indexOf(c) === -1) list.push(c); });
+    ((S && S.cfg && S.cfg.menu) || []).forEach(function (m) { if (m.cat && list.indexOf(m.cat) === -1) list.push(m.cat); });
+    return list;
+  };
+  var allSectors = function () {
+    var map = { bar: "Bar", coz: "Cozinha" };
+    var order = ["bar", "coz"];
+    (customSectors || []).forEach(function (s) {
+      if (s && !map[s]) { map[s] = sectorLabel(s); order.push(s); }
+    });
+    ((S && S.cfg && S.cfg.menu) || []).forEach(function (m) {
+      var code = sOf(m);
+      if (code && !map[code]) { map[code] = sectorLabel(code); order.push(code); }
+    });
+    return order.map(function (id) { return { id: id, label: map[id] }; });
+  };
+  var isUserTyping = function () {
+    var el = document.activeElement;
+    if (!el) return false;
+    var tag = el.tagName;
+    return (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") && !!el.closest("#app");
+  };
+
+  var activeMenuList = function () {
+    if (appMode === "client_cloud" && clientCloudData) return clientCloudData.menu || [];
+    return (S && S.cfg ? S.cfg.menu : []) || [];
+  };
+  var menuById = function (id) { return activeMenuList().find(function (x) { return x.id === id; }) || null; };
+  var estSt = function (i) {
+    if (typeof i.estoque !== "number") return "ok";
+    if (i.estoque <= 0) return "esgotado";
+    if (i.estoque <= (i.minimo || 0)) return "baixo";
+    return "ok";
+  };
+  var estAlerts = function () { return ((S && S.cfg ? S.cfg.menu : []) || []).filter(function (i) { return estSt(i) !== "ok"; }).length; };
+
+  function logEstLocal(item, tipo, qtd, obs) {
+    S.estLog = [{ id: uid(), ts: Date.now(), mid: item.id, nome: item.nome, tipo: tipo, qtd: qtd, saldo: item.estoque, obs: obs || "" }].concat(S.estLog || []).slice(0, 120);
+  }
+
+  function saveDemo() {
+    if (appMode === "demo") LS.set(DEMO_KEY, S);
+    render();
+  }
+
+  var IC = {
+    home: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",
+    menu: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h4",
+    list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
+    user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",
+    plus: "M12 5v14M5 12h14",
+    minus: "M5 12h14",
+    bellr: "M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0",
+    receipt: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
+    users: "M9 11a3 3 0 100-6 3 3 0 000 6zM3 20a6 6 0 0112 0M16 5a3 3 0 010 6M18 20a6 6 0 00-3-5",
+    search: "M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5",
+    check: "M5 12l5 5L20 7",
+    down: "M6 9l6 6 6-6",
+    up: "M6 15l6-6 6 6",
+    cash: "M3 7h18v10H3zM12 14a2 2 0 100-4 2 2 0 000 4z",
+    sl: "M4 7h16M4 17h16M9 4v6M15 14v6",
+    flame: "M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-9z",
+    ok: "M12 21a9 9 0 100-18 9 9 0 000 18zM8 12l3 3 5-6",
+    truck: "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z",
+    x: "M6 6l12 12M18 6L6 18",
+    box: "M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16zM3.27 6.96L12 12.01l8.73-5.05M12 22.08V12",
+    lock: "M7 11V7a5 5 0 0110 0v4M5 11h14v10H5z"
+  };
+  var ic = function (n, s) {
+    s = s || 20;
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (IC[n] || "") + '"/></svg>';
+  };
+
+  function bnav(items, cur, a) {
+    NAV = '<nav class="bn" aria-label="Navegação"><div class="in">' + items.map(function (it) {
+      return '<button type="button" class="' + (it[2] === cur ? "on" : "") + '" data-act="' + a + '" data-v="' + it[2] + '">' + ic(it[0]) + "<span>" + it[1] + "</span>" + (it[3] ? "<em>" + it[3] + "</em>" : "") + "</button>";
+    }).join("") + "</div></nav>";
+  }
+
+  function toast(m) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = m;
+    t.hidden = false;
+    clearTimeout(toast.k);
+    toast.k = setTimeout(function () { t.hidden = true; }, 2800);
+  }
+
+  var fmt = function (s) {
+    return s >= 3600
+      ? Math.floor(s / 3600) + "h " + String(Math.floor((s % 3600) / 60)).padStart(2, "0") + "m"
+      : Math.floor(s / 60) + "m " + String(s % 60).padStart(2, "0") + "s";
+  };
+  var tm = function (t) {
+    var s = Math.max(0, Math.floor((Date.now() - t) / 1000));
+    return '<span class="tm' + (s >= 600 ? " late" : "") + '" data-t="' + t + '">' + fmt(s) + "</span>";
+  };
+  var dur = function (ms) { return fmt(Math.max(0, Math.floor(ms / 1000))); };
+
+  function beep(force) {
+    if (!force && LS.get("bp-som") === false) return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      actx = actx || new Ctx();
+      if (actx.state === "suspended") actx.resume();
+      [0, 0.22].forEach(function (d, i) {
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.frequency.value = i % 2 ? 1175 : 880;
+        g.gain.value = 0.22;
+        o.connect(g); g.connect(actx.destination);
+        o.start(actx.currentTime + d); o.stop(actx.currentTime + d + 0.16);
+      });
+    } catch (e) {}
+  }
+
+  // ---- Refresh de Nuvem (Owner & Client) ----
+  var ownerRefreshTimer = null;
+  function scheduleOwnerReload() {
+    clearTimeout(ownerRefreshTimer);
+    ownerRefreshTimer = setTimeout(function () {
+      refreshOwnerCloud(true);
+    }, 220);
+  }
+
+  async function refreshOwnerCloud(silent) {
+    if (appMode !== "owner_cloud") return;
+    try {
+      S = await window.PraiaCloud.loadOwnerState();
+      if (silent && isUserTyping()) return;
+      render();
+    } catch (err) {
+      if (!silent) toast("Erro ao sincronizar: " + (err.message || err));
+    }
+  }
+
+  async function enterOwnerCloud(barracaNome, gsCount, invTok, memNome) {
+    busyMsg = "Conectando sua barraca na nuvem...";
+    render();
+    try {
+      var pendInv = LS.get("pp_pending_invite");
+      var useTok = invTok || (pendInv && pendInv.token) || null;
+      var useNome = memNome || (pendInv && pendInv.nome) || null;
+      S = await window.PraiaCloud.loadOwnerState(barracaNome, gsCount, useTok, useNome);
+      if (useTok) {
+        LS.set("pp_pending_invite", null);
+        inviteToken = null;
+        inviteInfo = null;
+        if (window.history && window.history.replaceState && window.location.search.indexOf("convite=") !== -1) {
+          window.history.replaceState({}, "", window.location.pathname);
+        }
+      }
+      appMode = "owner_cloud";
+      var roleNow = S.myRole || "dono";
+      if (roleNow === "cozinha") view = "cozinha";
+      else if (roleNow === "atendente") view = "atendente";
+      else view = window.innerWidth >= 960 ? "gestao" : "atendente";
+      busyMsg = "";
+      portalErr = "";
+      window.PraiaCloud.subscribeOwnerRealtime(
+        S.barraca_id,
+        function () { scheduleOwnerReload(); },
+        function () { beep(false); toast("Novo pedido recebido!"); }
+      );
+      render();
+    } catch (err) {
+      busyMsg = "";
+      var msg = String(err && err.message ? err.message : err);
+      if (msg.indexOf("relation") !== -1 || msg.indexOf("setup_owner_barraca") !== -1) {
+        portalErr = "Rode primeiro o arquivo supabase/schema.sql no SQL Editor do Supabase.";
+      } else {
+        portalErr = msg;
+      }
+      appMode = "portal";
+      render();
+    }
+  }
+
+  function stopClientPolling() {
+    if (clientPollTimer) clearInterval(clientPollTimer);
+    clientPollTimer = null;
+  }
+
+  async function refreshClientCloud(silent) {
+    if (!clientTok) return false;
+    try {
+      var res = await window.PraiaCloud.clientGetState(clientTok);
+      if (res && res.ok) {
+        var changed = JSON.stringify(res) !== JSON.stringify(clientCloudData);
+        clientCloudData = res;
+        LS.set("pp_client_cache_" + clientTok, res);
+        // Nunca limpa campos enquanto o cliente está digitando nome/telefone ou ainda não entrou
+        if (silent) {
+          var myPidNow = LS.get("bp-pid-" + clientTok);
+          var identified = !!(myPidNow && res.comanda && res.comanda.pess && res.comanda.pess[myPidNow]);
+          if (!changed || isUserTyping() || !identified) return true;
+        }
+        render();
+        return true;
+      } else if (!silent) {
+        portalErr = (res && res.error) || "Comanda não encontrada ou já encerrada.";
+      }
+      return false;
+    } catch (e) {
+      var cached = LS.get("pp_client_cache_" + clientTok);
+      if (cached) {
+        clientCloudData = cached;
+        if (!silent) render();
+        return true;
+      }
+      return false;
+    }
+  }
+
+  async function enterClientCloud(tok) {
+    clientTok = tok;
+    busyMsg = "Abrindo sua comanda...";
+    render();
+    var ok = await refreshClientCloud(false);
+    busyMsg = "";
+    if (ok) {
+      appMode = "client_cloud";
+      tabC = "ini";
+      stopClientPolling();
+      clientPollTimer = setInterval(function () {
+        if (appMode === "client_cloud" && navigator.onLine) {
+          window.PraiaCloud.flushOfflineQueue().then(function (sent) {
+            if (sent > 0) toast(sent + " envio(s) pendente(s) sincronizado(s)!");
+            refreshClientCloud(true);
+          });
+        }
+      }, 6000);
+    } else {
+      appMode = "portal";
+      portalTab = "cliente_pin";
+    }
+    render();
+  }
+
+  function calc(c) {
+    var o = {}, D = 0;
+    pedsDe(c.id).forEach(function (p) {
+      p.itens.forEach(function (i) {
+        if (i.x) return;
+        var v = (Number(i.p) || 0) * i.q;
+        if (i.d) D += v; else o[p.pid] = (o[p.pid] || 0) + v;
+      });
+    });
+    var pg = c.pagos || [], pago = {};
+    pg.forEach(function (x) { pago[x.pid] = x; });
+    var pend = Object.keys(c.pess || {}).filter(function (k) { return !pago[k]; });
+    var left = D - pg.reduce(function (a, x) { return a + (x.div || 0); }, 0);
+    var sh = pend.length ? Math.round((left / pend.length) * 100) / 100 : 0;
+    var dev = {};
+    pend.forEach(function (k) { dev[k] = { own: o[k] || 0, div: sh, tot: (o[k] || 0) + sh }; });
+    return { pend: pend, dev: dev, pago: pago, total: totCom(c.id) };
+  }
+
+  var iChip = function (i) {
+    return i.x ? '<span class="chip c-x">Cancelado</span>' : (i.s === "entregue" ? '<span class="chip c-e">Entregue</span>' : (i.s === "pronto" ? '<span class="chip c-b">Feito / Pronto</span>' : '<span class="chip c-p">Preparando</span>'));
+  };
+
+  var origPill = function (por) {
+    return por === "garçom"
+      ? '<span class="orig-chip orig-garcom">Garçom</span>'
+      : '<span class="orig-chip orig-cliente">Cliente</span>';
+  };
+
+  var greetHeader = function (nome) {
+    return (
+      '<div class="greet-bar">' +
+        '<div><div class="greet-sub">Olá, ' + esc(nome || "visitante") + '</div><div class="greet-title">Bem-vindo à praia</div></div>' +
+        '<button type="button" class="greet-btn" data-act="trocaP">' + ic("users", 15) + " Trocar pessoa</button>" +
+      "</div>"
+    );
+  };
+
+  var orderCardClient = function (p) {
+    return (
+      '<div class="card">' +
+        '<div class="orig-hd">' +
+          '<div class="orig-left">' + origPill(p.por) + '<b>' + esc(p.pn || "") + "</b></div>" +
+          '<span class="s">' + hora(p.em) + "</span>" +
+        "</div>" +
+        (p.itens || []).map(function (i) { return rowC(i, false); }).join("") +
+        (p.obs ? '<div class="obs-box"><b>Obs:</b> ' + esc(p.obs) + "</div>" : "") +
+      "</div>"
+    );
+  };
+
+  var rowC = function (i, sub) {
+    return '<div class="r"><div class="g"><div class="' + (i.x ? "cx" : "") + '"><b>' + i.q + "×</b> " + esc(i.n) + "</div>" + (sub ? '<div class="s" style="display:flex;align-items:center;gap:6px;margin-top:2px">' + origPill(i.por) + "<span>" + esc(i.pn || "") + " · " + hora(i.em) + "</span></div>" : "") + "</div>" + iChip(i) + "</div>";
+  };
+
+  function itemRow(i) {
+    var q = cart[i.id] || 0, st = estSt(i), esg = st === "esgotado";
+    return (
+      '<div class="it">' +
+        '<div class="ir">' +
+          '<div class="g"><b>' + esc(i.nome) + "</b>" + (i.desc ? '<div class="s">' + esc(i.desc) + "</div>" : "") + '<div class="pr">' + brl(i.preco) + (st === "baixo" ? ' <span class="chip c-p">Restam ' + i.estoque + "</span>" : "") + "</div></div>" +
+          (esg ? '<span class="chip c-d">Esgotado</span>' : '<div class="stp"><button type="button" data-act="menos" data-v="' + esc(i.id) + '" aria-label="Tirar ' + esc(i.nome) + '">' + ic("minus", 16) + "</button><b>" + q + '</b><button type="button" class="pl" data-act="mais" data-v="' + esc(i.id) + '" aria-label="Adicionar ' + esc(i.nome) + '">' + ic("plus", 16) + "</button></div>") +
+        "</div>" +
+        (q && !esg ? '<button type="button" class="tgl' + (divSet[i.id] ? " on" : "") + '" data-act="dvd" data-v="' + esc(i.id) + '">' + (divSet[i.id] ? ic("check", 14) + " " : "") + "Dividir com a mesa</button>" : "") +
+      "</div>"
+    );
+  }
+
+  function menuHTML() {
+    var listAll = activeMenuList(), cats = [];
+    listAll.forEach(function (i) { if (cats.indexOf(i.cat) === -1) cats.push(i.cat); });
+    if (cats.length && cats.indexOf(cat) === -1) cat = cats[0];
+    var sq = stripAccents(busca);
+    var list = listAll.filter(function (i) { return sq ? stripAccents(i.nome + " " + (i.desc || "")).indexOf(sq) !== -1 : i.cat === cat; });
+    return (
+      '<div class="srch">' + ic("search", 18) + '<input id="busca" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio" value="' + esc(busca) + '"></div>' +
+      '<div class="chips">' + cats.map(function (k) { return '<button type="button" class="' + (k === cat && !sq ? "on" : "") + '" data-act="cat" data-v="' + esc(k) + '">' + esc(k) + "</button>"; }).join("") + "</div>" +
+      '<div class="card" style="padding:2px 14px">' + (list.map(itemRow).join("") || '<p class="m">Nada encontrado.</p>') + "</div>"
+    );
+  }
+
+  function sendBar(g) {
+    var n = Object.values(cart).reduce(function (a, b) { return a + b; }, 0);
+    return n ? '<div class="sb' + (g ? " g" : "") + '"><div class="in"><button type="button" class="hot full" data-act="abrirRevisao">Revisar pedido · ' + n + (n > 1 ? " itens" : " item") + "</button></div></div>" : "";
+  }
+
+  function renderReviewModal() {
+    var modal = $("modal-review");
+    if (!modal) return;
+    var ids = Object.keys(cart).filter(function (id) { return cart[id] > 0; });
+    if (!reviewOpen || !ids.length) {
+      reviewOpen = false;
+      modal.hidden = true;
+      modal.innerHTML = "";
+      return;
+    }
+    var totalUn = ids.reduce(function (a, id) { return a + (cart[id] || 0); }, 0);
+    var rows = ids.map(function (id) {
+      var m = menuById(id);
+      if (!m) return "";
+      var q = cart[id] || 0;
+      return (
+        '<div class="it">' +
+          '<div class="ir">' +
+            '<div class="g"><b>' + esc(m.nome) + "</b>" +
+              (divSet[id] ? '<div class="s" style="color:var(--acc);font-weight:700">Dividido com a mesa</div>' : "") +
+            "</div>" +
+            '<div class="stp">' +
+              '<button type="button" data-act="menos" data-v="' + esc(id) + '" aria-label="Tirar ' + esc(m.nome) + '">' + ic("minus", 16) + "</button>" +
+              "<b>" + q + "</b>" +
+              '<button type="button" class="pl" data-act="mais" data-v="' + esc(id) + '" aria-label="Adicionar ' + esc(m.nome) + '">' + ic("plus", 16) + "</button>" +
+            "</div>" +
+          "</div>" +
+          '<button type="button" class="tgl' + (divSet[id] ? " on" : "") + '" data-act="dvd" data-v="' + esc(id) + '">' + (divSet[id] ? ic("check", 14) + " " : "") + "Dividir com a mesa</button>" +
+        "</div>"
+      );
+    }).join("");
+
+    modal.hidden = false;
+    modal.innerHTML =
+      '<div class="rev-sheet" role="dialog" aria-modal="true" aria-label="Revisar pedido">' +
+        '<div class="rev-hd">' +
+          '<div><h3>Revisar pedido</h3><div class="s">' + totalUn + (totalUn > 1 ? " itens selecionados" : " item selecionado") + " · ajuste quantidades se precisar</div></div>" +
+          '<button type="button" class="sm" data-act="fecharRevisao" aria-label="Fechar">✕</button>' +
+        "</div>" +
+        '<div class="rev-body">' +
+          rows +
+          '<label for="ped-obs">Observação do pedido (opcional)</label>' +
+          '<textarea id="ped-obs" maxlength="240" placeholder="Ex: Sem cebola, cerveja trincando, pouco gelo, ponto da carne...">' + esc(draftOrderObs) + "</textarea>" +
+        "</div>" +
+        '<div class="rev-foot">' +
+          '<div class="btns" style="margin-top:0">' +
+            '<button type="button" data-act="fecharRevisao">Voltar</button>' +
+            '<button type="button" class="hot" data-act="enviar">Confirmar e enviar (' + totalUn + ")</button>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+  }
+
+  // ---- PORTAL DE ENTRADA (Acesso separado: Dono/Equipe vs Cliente vs Demo) ----
+  function vPortal() {
+    if (busyMsg) {
+      return '<div class="card" style="text-align:center;padding:28px 16px"><h3>' + esc(busyMsg) + '</h3><p class="s" style="margin:6px 0 0">Aguarde um instante...</p></div>';
+    }
+    var cloudOk = window.PraiaCloud && window.PraiaCloud.isAvailable();
+    return (
+      '<div class="hero"><small>SISTEMA DE COMANDA DIGITAL</small><h1>PraiaPedido</h1><p style="margin:4px 0 0;opacity:.92;font-size:13px">Sincronização em tempo real entre cliente na areia, garçom, cozinha e dono em casa.</p></div>' +
+      '<div class="chips">' +
+        '<button type="button" class="' + (portalTab === "login" ? "on" : "") + '" data-act="ptab" data-v="login">Entrar (Dono/Equipe)</button>' +
+        '<button type="button" class="' + (portalTab === "signup" ? "on" : "") + '" data-act="ptab" data-v="signup">Criar Barraca</button>' +
+        '<button type="button" class="' + (portalTab === "cliente_pin" ? "on" : "") + '" data-act="ptab" data-v="cliente_pin">Sou Cliente</button>' +
+      "</div>" +
+      (portalTab === "login" ? (
+        '<div class="card"><h3>Acesso da Barraca</h3><p class="s" style="margin:4px 0 0">Entre com e-mail e senha para operar a barraca ou monitorar o faturamento de casa.</p>' +
+        '<label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="email" placeholder="dono@barraca.com.br">' +
+        '<label for="l-pass">Senha</label><input id="l-pass" type="password" autocomplete="current-password" placeholder="••••••••">' +
+        (portalErr ? '<div class="err">' + esc(portalErr) + "</div>" : "") +
+        '<button type="submit" class="pri full" style="margin-top:12px" data-act="doLogin"' + (!cloudOk ? " disabled" : "") + '>Entrar na Barraca</button>' +
+        (!cloudOk ? '<p class="err">Sem conexão com o Supabase no momento.</p>' : "") +
+        "</div>"
+      ) : "") +
+      (portalTab === "signup" ? (
+        '<div class="card"><h3>Cadastrar Nova Barraca</h3><p class="s" style="margin:4px 0 0">Cria sua conta, sua barraca isolada na nuvem e um cardápio inicial pronto para testar.</p>' +
+        '<label for="s-nome">Nome da Barraca / Quiosque</label><input id="s-nome" placeholder="Ex: Barraca Brisa do Mar">' +
+        '<label for="s-gs">Quantidade de Guarda-Sóis</label><input id="s-gs" type="number" min="1" max="100" value="20">' +
+        '<label for="s-email">Seu E-mail</label><input id="s-email" type="email" autocomplete="email" placeholder="dono@barraca.com.br">' +
+        '<label for="s-pass">Crie uma Senha (mín. 6 caracteres)</label><input id="s-pass" type="password" autocomplete="new-password" placeholder="••••••">' +
+        (portalErr ? '<div class="err">' + esc(portalErr) + "</div>" : "") +
+        '<button type="button" class="pri full" style="margin-top:12px" data-act="doSignup"' + (!cloudOk ? " disabled" : "") + '>Criar Conta e Barraca</button>' +
+        "</div>"
+      ) : "") +
+      (portalTab === "cliente_pin" ? (
+        '<div class="card"><h3>Acessar minha Comanda</h3><p class="s" style="margin:4px 0 0">Escaneie o QR Code da mesa com a câmera do celular ou informe os dados abaixo:</p>' +
+        '<label for="c-slug">Código da Barraca</label><input id="c-slug" placeholder="Ex: barraca-sol-e-mar-1a2b">' +
+        '<div class="row2"><div><label for="c-gs">Guarda-Sol</label><input id="c-gs" type="number" inputmode="numeric" placeholder="15"></div><div><label for="c-pin">PIN (4 dígitos)</label><input id="c-pin" inputmode="numeric" maxlength="4" placeholder="8558"></div></div>' +
+        (portalErr ? '<div class="err">' + esc(portalErr) + "</div>" : "") +
+        '<button type="button" class="hot full" style="margin-top:12px" data-act="doClientPin">Entrar na Comanda</button>' +
+        "</div>"
+      ) : "") +
+      '<div class="card" style="background:var(--rt)">' +
+        '<div class="hd"><div><b>Quer apenas testar sem cadastro?</b><div class="s">Abre a simulação local com as 4 telas juntas.</div></div></div>' +
+        '<button type="button" class="full" style="margin-top:10px" data-act="enterDemo">Abrir Modo Demo Offline</button>' +
+      "</div>" +
+      '<div style="text-align:center;margin-top:10px"><a class="ln" style="text-decoration:none;font-weight:700" href="./index.html">← Voltar para a página inicial do PraiaPedido</a></div>'
+    );
+  }
+
+  // ---- TELA DE CONVITE DA EQUIPE (?convite=TOKEN) ----
+  function vInvite() {
+    if (busyMsg) {
+      return '<div class="card" style="text-align:center;padding:28px 16px"><h3>' + esc(busyMsg) + '</h3><p class="s" style="margin:6px 0 0">Aguarde um instante...</p></div>';
+    }
+    if (!inviteInfo || !inviteInfo.ok) {
+      return (
+        '<div class="hero"><small>CONVITE DE EQUIPE</small><h1>PraiaPedido</h1></div>' +
+        '<div class="card"><h3>Convite indisponível</h3><p class="m" style="margin:6px 0 12px">' + esc((inviteInfo && inviteInfo.error) || "Este link de convite expirou, já foi usado ou não é válido.") + '</p><button type="button" class="pri full" data-act="exitDemo">Ir para o login</button></div>'
+      );
+    }
+    var roleLbl = ROLE_LABELS[inviteInfo.role] || inviteInfo.role;
+    var lockedEmail = inviteInfo.email ? String(inviteInfo.email) : "";
+    return (
+      '<div class="hero"><small>CONVITE PARA EQUIPE</small><h1>' + esc(inviteInfo.barraca_nome) + '</h1><div class="chs"><span>Perfil: ' + esc(roleLbl) + "</span>" + (inviteInfo.nome ? "<span>Para: " + esc(inviteInfo.nome) + "</span>" : "") + "</div></div>" +
+      '<div class="chips">' +
+        '<button type="button" class="' + (inviteMode === "signup" ? "on" : "") + '" data-act="invMode" data-v="signup">Criar minha conta</button>' +
+        '<button type="button" class="' + (inviteMode === "login" ? "on" : "") + '" data-act="invMode" data-v="login">Já tenho conta</button>' +
+      "</div>" +
+      '<div class="card">' +
+        "<h3>" + (inviteMode === "signup" ? "Ativar meu acesso" : "Entrar e aceitar convite") + "</h3>" +
+        '<p class="s" style="margin:4px 0 8px">' + (inviteMode === "signup" ? "Crie sua senha pessoal para acessar como " + esc(roleLbl) + "." : "Entre com sua conta já cadastrada para entrar na equipe como " + esc(roleLbl) + ".") + "</p>" +
+        (inviteMode === "signup" ? '<label for="inv-nome">Seu nome</label><input id="inv-nome" value="' + esc(inviteInfo.nome || "") + '" placeholder="Ex: Carlos">' : "") +
+        '<label for="inv-email">E-mail</label><input id="inv-email" type="email" autocomplete="email" value="' + esc(lockedEmail) + '"' + (lockedEmail ? " readonly" : "") + ' placeholder="seu@email.com">' +
+        '<label for="inv-pass">' + (inviteMode === "signup" ? "Crie sua senha (mín. 6 caracteres)" : "Sua senha") + '</label><input id="inv-pass" type="password" autocomplete="' + (inviteMode === "signup" ? "new-password" : "current-password") + '" placeholder="••••••">' +
+        (portalErr ? '<div class="err">' + esc(portalErr) + "</div>" : "") +
+        '<button type="button" class="pri full" style="margin-top:12px" data-act="doAcceptInvite">' + (inviteMode === "signup" ? "Criar conta e entrar na barraca" : "Entrar e aceitar convite") + "</button>" +
+        '<button type="button" class="full" style="margin-top:8px" data-act="exitDemo">Voltar ao início</button>' +
+      "</div>"
+    );
+  }
+
+  // ---- CLIENTE (Modo Nuvem Travado OU Modo Demo) ----
+  function vClienteCloud() {
+    var d = clientCloudData;
+    if (!d || !d.comanda) return vPortal();
+    var com = d.comanda, bar = d.barraca, peds = d.pedidos || [];
+    var myPid = LS.get("bp-pid-" + com.tok);
+    var eu = myPid && com.pess ? com.pess[myPid] : null;
+    var pagosIds = com.pagosIds || [];
+
+    if (!eu) {
+      return (
+        '<div class="hd2"><div><small>' + esc(bar.nome) + "</small><h1>Guarda-sol " + com.gs + "</h1></div></div>" +
+        '<div class="card"><h2>Bem-vindo!</h2><p class="m" style="margin:6px 0 0">Informe seu nome e celular para vincular seus pedidos nesta mesa.</p>' +
+        '<label for="pn">Nome ou apelido</label><input id="pn" placeholder="Ex: Lucas" value="' + esc(draftGuestNome) + '">' +
+        '<label for="fone">Celular com DDD</label><input id="fone" type="tel" inputmode="numeric" placeholder="(13) 99812-9912" value="' + esc(draftGuestFone) + '">' +
+        '<div class="err" id="e-fone"></div><button type="button" class="pri full" style="margin-top:12px" data-act="entrarP">Entrar na comanda</button></div>'
+      );
+    }
+
+    if (pagosIds.indexOf(eu.id) !== -1) {
+      return '<div class="card"><h2>Conta paga</h2><p class="m">Obrigado! Sua parte já foi recebida pelo garçom.</p><button type="button" class="pri full" data-act="sairMesa">Voltar ao início</button></div>';
+    }
+
+    bnav([["home", "Início", "ini"], ["menu", "Cardápio", "card"], ["list", "Comanda", "com"], ["user", "Perfil", "per"]], tabC, "goC");
+
+    var all = [];
+    peds.forEach(function (p) {
+      (p.itens || []).forEach(function (i) {
+        all.push(Object.assign({}, i, { em: p.em, pn: p.pn, por: p.por }));
+      });
+    });
+    all.sort(function (a, b) { return b.em - a.em; });
+    var ac = all.filter(function (i) { return !i.x; });
+    var ch = com.ch || {};
+
+    if (tabC === "card") return greetHeader(eu.nome) + '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Cardápio</h1></div></div>" + menuHTML() + sendBar(false);
+    if (tabC === "com") {
+      return (
+        greetHeader(eu.nome) +
+        '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Minha comanda</h1></div></div>" +
+        (peds.length ? peds.slice().reverse().map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">Nenhum pedido ainda.</p></div>') +
+        '<div class="btns"><button type="button" data-act="chama" data-v="garcom">' + (ch.garcom ? "Garçom chamado" : "Chamar garçom") + '</button><button type="button" data-act="chama" data-v="conta">' + (ch.conta ? "Conta pedida" : "Pedir a conta") + "</button></div>"
+      );
+    }
+    if (tabC === "per") {
+      return (
+        greetHeader(eu.nome) +
+        '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Perfil</h1></div></div>" +
+        '<div class="card"><h3>' + esc(eu.nome) + '</h3><p class="s" style="margin:2px 0 10px">' + (eu.fone ? "Celular final " + esc(eu.fone.slice(-4)) : "Sem celular") + "</p>" +
+        '<button type="button" class="full" data-act="trocaP">Trocar pessoa</button>' +
+        '<p class="xs" style="margin:10px 0 0">Precisa trocar de guarda-sol? Solicite diretamente ao atendente.</p></div>' +
+        '<div class="card"><h3>Pessoas da mesa</h3>' + Object.values(com.pess || {}).map(function (p) { return '<div class="r"><div class="g"><b>' + esc(p.nome) + '</b></div><span class="s">' + (p.fone ? "final " + esc(p.fone.slice(-4)) : "") + "</span></div>"; }).join("") + "</div>"
+      );
+    }
+
+    var pr = ac.filter(function (i) { return i.s !== "entregue"; }).reduce(function (a, i) { return a + i.q; }, 0);
+    var en = ac.filter(function (i) { return i.s === "entregue"; }).reduce(function (a, i) { return a + i.q; }, 0);
+    return (
+      greetHeader(eu.nome) +
+      '<div class="hero"><div class="hd"><div><small>COMANDA ATIVA · PIN ' + esc(com.pin) + "</small><h1>Guarda-Sol #" + String(com.gs).padStart(2, "0") + "</h1></div></div>" +
+      '<div class="chs"><span>' + Object.keys(com.pess || {}).length + " pessoa(s)</span><span>Aberta às " + hora(com.abertaEm) + "</span><span>Pedindo como: " + esc(eu.nome) + "</span></div>" +
+      '<div class="st"><div><small>Preparando</small><b>' + pr + "</b></div><div><small>Entregues</small><b>" + en + "</b></div></div></div>" +
+      '<div class="qa"><button type="button" class="q pd" data-act="goC" data-v="card"><span>' + ic("plus") + '</span>Pedir</button><button type="button" class="q" data-act="chama" data-v="garcom"><span>' + ic("bellr") + "</span>" + (ch.garcom ? "Chamado" : "Garçom") + '</button><button type="button" class="q" data-act="chama" data-v="conta"><span>' + ic("receipt") + "</span>" + (ch.conta ? "Pedida" : "Conta") + '</button><button type="button" class="q" data-act="goC" data-v="per"><span>' + ic("users") + '</span>Mesa</button></div>' +
+      '<div class="sec"><b>Minha comanda</b><button type="button" class="ln" data-act="goC" data-v="com">Ver tudo</button></div>' +
+      (peds.length ? peds.slice().reverse().slice(0, 3).map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">Nenhum pedido ainda.</p></div>')
+    );
+  }
+
+  function vLancar(com) {
+    var pg = com.pagos || [], un = Object.values(com.pess || {}).filter(function (p) { return !pg.some(function (x) { return x.pid === p.id; }); });
+    return (
+      '<div class="hd2"><div><small>Lançamento pelo garçom</small><h1>Guarda-sol ' + com.gs + '</h1></div><button type="button" data-nav="atendente">Voltar</button></div>' +
+      '<div class="card"><h3>Pedido de quem?</h3><select id="gpid" aria-label="Pessoa" style="margin-top:6px">' +
+      (un.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === gsel ? " selected" : "") + ">" + esc(p.nome) + "</option>"; }).join("") || '<option value="">Adicione uma pessoa</option>') +
+      '</select><div class="row2" style="margin-top:8px"><input id="gnome" placeholder="Novo apelido"><button type="button" data-act="addP" data-v="' + esc(com.id) + '">Adicionar</button></div></div>' +
+      menuHTML() + sendBar(true)
+    );
+  }
+
+  function vEntrarDemo() {
+    var totalGs = Number(cfg().gs) || 20, grid = "";
+    for (var i = 1; i <= totalGs; i++) {
+      var com = aberta(i);
+      grid += '<button type="button" class="gs-cell ' + (com ? "ocupado" : "livre") + '" data-act="' + (com ? "abreComCli" : "abreDiretoGs") + '" data-v="' + (com ? esc(com.id) : i) + '"><div class="hd"><b>#' + String(i).padStart(2, "0") + '</b><span class="chip ' + (com ? "c-p" : "c-e") + '" style="font-size:10px;padding:1px 6px">' + (com ? "Ativa" : "Livre") + "</span></div></button>";
+    }
+    return (
+      '<div class="hero"><small>AUTOATENDIMENTO DIGITAL · DEMO</small><h1>' + esc(cfg().nome) + '</h1><p style="margin:4px 0 0;opacity:.92;font-size:13px">Digite o guarda-sol e o PIN ou toque no número abaixo.</p></div>' +
+      '<div class="card"><h3>Entrar com Guarda-Sol e PIN</h3><div class="row2"><input id="egs" type="number" inputmode="numeric" placeholder="Guarda-sol (ex: 15)"><input id="epin" inputmode="numeric" maxlength="4" placeholder="PIN (ex: 8558)"></div><div class="err" id="e-pin"></div><button type="button" class="pri full" style="margin-top:10px" data-act="entrar">Acessar comanda</button></div>' +
+      '<div class="card"><h3 style="margin-bottom:8px">Mapa de guarda-sóis</h3><div class="gs-grid">' + grid + "</div></div>"
+    );
+  }
+
+  function vClienteDemo() {
+    var com = garcom ? S.com[lid] : S.com[activeComId];
+    if (!com || !com.aberta) return vEntrarDemo();
+    if (garcom) return vLancar(com);
+    var curPid = LS.get("bp-pid");
+    var eu = curPid ? (com.pess || {})[curPid] : null, pg = com.pagos || [];
+    if (!eu) {
+      return (
+        '<div class="hd2"><div><small>' + esc(cfg().nome) + "</small><h1>Guarda-Sol #" + String(com.gs).padStart(2, "0") + "</h1></div></div>" +
+        '<div class="card"><h2>Bem-vindo!</h2><p class="m" style="margin:6px 0 0">Informe seu nome e celular para vincular seus pedidos.</p>' +
+        '<label for="pn">Nome ou apelido</label><input id="pn" placeholder="Ex: Lucas" value="' + esc(draftGuestNome) + '">' +
+        '<label for="fone">Celular com DDD</label><input id="fone" type="tel" inputmode="numeric" placeholder="(13) 99812-9912" value="' + esc(draftGuestFone) + '">' +
+        '<div class="err" id="e-fone"></div><button type="button" class="pri full" style="margin-top:12px" data-act="entrarP">Entrar na comanda</button></div>'
+      );
+    }
+    if (pg.some(function (x) { return x.pid === eu.id; })) {
+      return '<div class="card"><h2>Conta paga</h2><p class="m">Obrigado! Sua parte já foi recebida.</p><button type="button" class="pri full" data-act="sairMesa">Voltar ao início</button></div>';
+    }
+    bnav([["home", "Início", "ini"], ["menu", "Cardápio", "card"], ["list", "Comanda", "com"], ["user", "Perfil", "per"]], tabC, "goC");
+    var deskCliTabs = '<div class="chips desk-only"><button type="button" class="' + (tabC === "ini" ? "on" : "") + '" data-act="goC" data-v="ini">Início</button><button type="button" class="' + (tabC === "card" ? "on" : "") + '" data-act="goC" data-v="card">Cardápio</button><button type="button" class="' + (tabC === "com" ? "on" : "") + '" data-act="goC" data-v="com">Comanda</button><button type="button" class="' + (tabC === "per" ? "on" : "") + '" data-act="goC" data-v="per">Perfil</button></div>';
+    var pedsCom = pedsDe(com.id);
+    var all = pedsCom.flatMap(function (p) { return p.itens.map(function (i) { return Object.assign({}, i, { em: p.em, pn: p.pn, por: p.por }); }); }).sort(function (a, b) { return b.em - a.em; });
+    var ac = all.filter(function (i) { return !i.x; }), ch = com.ch || {};
+    if (tabC === "card") return deskCliTabs + greetHeader(eu.nome) + '<div class="hd2"><div><small>Guarda-Sol #' + String(com.gs).padStart(2, "0") + "</small><h1>Cardápio</h1></div></div>" + menuHTML() + sendBar(false);
+    if (tabC === "com") {
+      return (
+        deskCliTabs +
+        greetHeader(eu.nome) +
+        '<div class="hd2"><div><small>Guarda-Sol #' + String(com.gs).padStart(2, "0") + "</small><h1>Minha comanda</h1></div></div>" +
+        (pedsCom.length ? pedsCom.slice().reverse().map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">Nenhum pedido ainda.</p></div>') +
+        '<div class="btns"><button type="button" data-act="chama" data-v="garcom">' + (ch.garcom ? "Garçom chamado" : "Chamar garçom") + '</button><button type="button" data-act="chama" data-v="conta">' + (ch.conta ? "Conta pedida" : "Pedir a conta") + "</button></div>"
+      );
+    }
+    if (tabC === "per") {
+      return (
+        deskCliTabs +
+        greetHeader(eu.nome) +
+        '<div class="hd2"><div><small>Guarda-Sol #' + String(com.gs).padStart(2, "0") + "</small><h1>Perfil</h1></div></div>" +
+        '<div class="card"><h3>' + esc(eu.nome) + '</h3><p class="s" style="margin:2px 0 10px">' + (eu.fone ? "Celular final " + esc(eu.fone.slice(-4)) : "Sem celular") + "</p>" +
+        '<button type="button" class="full" data-act="trocaP">Trocar pessoa</button>' +
+        '<p class="xs" style="margin:10px 0 0">A troca de guarda-sol só pode ser feita pelo atendente.</p></div>' +
+        '<div class="card"><h3>Pessoas da mesa</h3>' + Object.values(com.pess).map(function (p) { return '<div class="r"><div class="g"><b>' + esc(p.nome) + '</b></div><span class="s">' + (p.fone ? "final " + esc(p.fone.slice(-4)) : "") + "</span></div>"; }).join("") + "</div>"
+      );
+    }
+    var pr = ac.filter(function (i) { return i.s !== "entregue"; }).reduce(function (a, i) { return a + i.q; }, 0);
+    var en = ac.filter(function (i) { return i.s === "entregue"; }).reduce(function (a, i) { return a + i.q; }, 0);
+    return (
+      deskCliTabs +
+      greetHeader(eu.nome) +
+      '<div class="hero"><div class="hd"><div><small>COMANDA ATIVA · PIN ' + esc(com.pin) + "</small><h1>Guarda-Sol #" + String(com.gs).padStart(2, "0") + "</h1></div></div>" +
+      '<div class="chs"><span>' + Object.keys(com.pess).length + " pessoa(s)</span><span>Aberta às " + hora(com.abertaEm) + "</span><span>Pedindo como: " + esc(eu.nome) + "</span></div>" +
+      '<div class="st"><div><small>Preparando</small><b>' + pr + "</b></div><div><small>Entregues</small><b>" + en + "</b></div></div></div>" +
+      '<div class="qa"><button type="button" class="q pd" data-act="goC" data-v="card"><span>' + ic("plus") + '</span>Pedir</button><button type="button" class="q" data-act="chama" data-v="garcom"><span>' + ic("bellr") + "</span>" + (ch.garcom ? "Chamado" : "Garçom") + '</button><button type="button" class="q" data-act="chama" data-v="conta"><span>' + ic("receipt") + "</span>" + (ch.conta ? "Pedida" : "Conta") + '</button><button type="button" class="q" data-act="goC" data-v="per"><span>' + ic("users") + '</span>Mesa</button></div>' +
+      '<div class="sec"><b>Minha comanda</b><button type="button" class="ln" data-act="goC" data-v="com">Ver tudo</button></div>' +
+      (pedsCom.length ? pedsCom.slice().reverse().slice(0, 3).map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">Nenhum pedido ainda.</p></div>')
+    );
+  }
+
+  // ---- ATENDENTE, COZINHA E GESTÃO (Mesmos componentes p/ Nuvem e Demo) ----
+  function comandaS(cid) {
+    var ps = pedsDe(cid);
+    if (!ps.length) return '<p class="m">Nenhum pedido ainda.</p>';
+    function itRow(i, p, k) {
+      if (i.x) return '<div class="line cx"><span><s><b>' + i.q + "×</b> " + esc(i.n) + "</s><br><small>Cancelado · " + esc(i.xm || "") + '</small></span><span class="h"><s>' + brl(i.p * i.q) + "</s></span></div>";
+      var L = i.s === "entregue" ? "e" : (i.s === "pronto" ? "f" : "p");
+      var h = '<div class="line"><span><b>' + i.q + "×</b> " + esc(i.n) + (i.d ? " <small>(dividido)</small>" : "") + '</span><span class="rt"><button type="button" class="lt l-' + L + '" data-act="ciclaSt" data-v="' + esc(p.id) + "|" + k + '">' + L.toUpperCase() + '</button><span class="h">' + brl(i.p * i.q) + '</span><button type="button" class="mini" data-act="pedeX" data-v="' + esc(p.id) + "|" + k + '">' + ic("x", 16) + "</button></span></div>";
+      if (canc === p.id + "|" + k) {
+        h += '<div class="xrow"><select id="cmot"><option>Cliente desistiu</option><option>Erro no lançamento</option><option>Item em falta</option></select><button type="button" class="dng sm" data-act="okX">Confirmar</button><button type="button" class="sm" data-act="naoX">Voltar</button></div>';
+      }
+      return h;
+    }
+    var ped = ps.map(function (p) {
+      return '<div class="ped"><div class="orig-hd" style="border-bottom:0;padding-bottom:2px"><div class="orig-left">' + origPill(p.por) + "<b>" + esc(p.pn || "") + '</b></div><span class="s">' + hora(p.em) + "</span></div>" + (p.obs ? '<div class="obs-box" style="margin:0 0 6px"><b>Obs:</b> ' + esc(p.obs) + "</div>" : "") + p.itens.map(function (i, k) { return itRow(i, p, k); }).join("") + "</div>";
+    }).join("");
+    return ped + '<div class="tot"><span>Total até agora</span><span>' + brl(totCom(cid)) + "</span></div>";
+  }
+
+  function vAtendente() {
+    if (garcom && S.com[lid]) return vLancar(S.com[lid]);
+    var cs = Object.values(S.com).filter(function (c) { return c.aberta; }).sort(function (a, b) { return a.gs - b.gs; });
+    var prn = function (c) { return pedsDe(c.id).flatMap(function (p) { return p.itens.filter(function (i) { return !i.x && i.s === "pronto"; }); }); };
+    var pend = function (c) { return pedsDe(c.id).reduce(function (a, p) { return a + p.itens.filter(function (i) { return !i.x && i.s !== "entregue"; }).length; }, 0); };
+    var calls = [];
+    cs.forEach(function (c) { Object.entries(c.ch || {}).forEach(function (e) { calls.push({ c: c, t: e[0], x: e[1] }); }); });
+    var entr = cs.filter(function (c) { return prn(c).length; });
+    bnav([["truck", "Entregar", "par", entr.length], ["bellr", "Chamados", "cham", calls.length], ["list", "Comandas", "com", cs.length]], tab, "tab");
+
+    var pagPanel = function (c) {
+      if (!pagar || pagar.split("|")[0] !== c.id) return "";
+      var w = pagar.split("|")[1], r = calc(c);
+      var subVal = w === "all" ? Object.values(r.dev).reduce(function (a, d) { return a + d.tot; }, 0) : (r.dev[w] || { tot: 0 }).tot;
+      var taxaVal = pagTaxa10 ? Math.round(subVal * 10) / 100 : 0;
+      var totalVal = Math.round((subVal + taxaVal) * 100) / 100;
+      var np = pend(c), cents = Math.round(totalVal * 100);
+      return (
+        '<div class="conta"><h3>Receber ' + (w === "all" ? "a conta toda" : esc((c.pess[w] || {}).nome)) + '</h3>' +
+        '<div class="line"><span>Subtotal dos itens</span><b class="num">' + brl(subVal) + '</b></div>' +
+        '<div class="line"><span><b>Taxa de serviço (10%)</b><br><small>' + (pagTaxa10 ? "+ " + brl(taxaVal) : "Opcional — desativada") + '</small></span><button type="button" class="sm' + (pagTaxa10 ? " grn" : "") + '" data-act="toggleTaxa10">' + (pagTaxa10 ? "10% Ativo" : "Sem 10%") + '</button></div>' +
+        '<div class="line"><span><b>Dividir o valor</b><br><small>Pessoas pagando</small></span><span class="stp"><button type="button" data-act="pmenos">' + ic("minus", 16) + "</button><b>" + pdv + '</b><button type="button" class="pl" data-act="pmais">' + ic("plus", 16) + "</button></span></div>" +
+        (pdv > 1 ? '<div class="tot"><span>Cada pessoa paga</span><span class="num">' + brl(Math.ceil(cents / pdv) / 100) + "</span></div>" : "") +
+        '<div class="xs" style="font-weight:800;margin:8px 0 4px">Forma de pagamento</div>' +
+        '<div class="row3">' + Object.keys(PAG).map(function (k) { return '<button type="button" class="sm' + (pagMetodo === k ? " pri" : "") + '" data-act="setPagMetodo" data-v="' + k + '">' + PAG[k].label + "</button>"; }).join("") + "</div>" +
+        (np ? '<p class="err">Atenção: ' + np + " item(ns) ainda não entregue(s).</p>" : "") +
+        '<div class="btns"><button type="button" class="hot" data-act="paga">' + (np ? "Receber mesmo assim" : "Confirmar") + " · " + brl(totalVal) + '</button><button type="button" data-act="naoPag">Voltar</button></div></div>'
+      );
+    };
+
+    var body = "";
+    var isDesk = window.innerWidth >= 960 && (appMode === "owner_cloud" || appMode === "demo");
+    var deskTabs =
+      '<div class="chips desk-only">' +
+        '<button type="button" class="' + (tab === "com" ? "on" : "") + '" data-act="tab" data-v="com">Comandas (' + cs.length + ")</button>" +
+        '<button type="button" class="' + (tab === "par" ? "on" : "") + '" data-act="tab" data-v="par">Entregar (' + entr.length + ")</button>" +
+        '<button type="button" class="' + (tab === "cham" ? "on" : "") + '" data-act="tab" data-v="cham">Chamados (' + calls.length + ")</button>" +
+      "</div>";
+
+    function renderComandaDet(c) {
+      var r = calc(c), pe = Object.values(c.pess || {});
+      var podeEncerrarVazia = (pe.length === 0 || r.total === 0);
+      return (
+        '<p class="s" style="margin:2px 0 8px">Aberta às ' + hora(c.abertaEm) + "</p>" +
+        '<button type="button" class="full" data-act="qr" data-v="' + esc(c.id) + '">' + (qrSel === c.id ? "Esconder QR e PIN" : "Mostrar QR e PIN") + "</button>" +
+        (qrSel === c.id ? '<div class="conta" style="text-align:center"><div style="display:inline-block;background:#fff;padding:12px;border-radius:12px">' + buildQrSvg(c.tok, 170) + '</div><div class="big" style="letter-spacing:.15em;margin-top:6px">PIN ' + esc(c.pin) + '</div>' + (S.slug ? '<div class="s" style="margin-top:4px">Código da barraca: <span class="code-pill">' + esc(S.slug) + "</span></div>" : "") + '<div class="btns"><button type="button" class="sm" data-act="copyQrLink" data-v="' + esc(c.tok) + '">Copiar link QR</button><button type="button" class="pri sm" data-act="abreComCli" data-v="' + esc(c.id) + '">Testar como cliente</button></div></div>' : "") +
+        '<p class="s" style="margin:8px 0 2px">Toque na letra para mudar: <span class="lt l-p">P</span> preparando · <span class="lt l-f">F</span> feito · <span class="lt l-e">E</span> entregue</p>' +
+        comandaS(c.id) +
+        (pe.length ? '<div class="conta"><h3>Por pessoa</h3>' + pe.map(function (p) {
+          var d = r.dev[p.id], g = r.pago[p.id];
+          return '<div class="line"><span><b>' + esc(p.nome) + "</b><br><small>" + (g ? "Pago " + hora(g.em) : "Itens " + brl(d.own) + " + div " + brl(d.div)) + "</small></span>" + (g ? '<span class="chip c-e">' + brl(g.valor) + '</span>' : '<button type="button" class="sm" data-act="pedePag" data-v="' + esc(c.id) + "|" + esc(p.id) + '">Receber ' + brl(d.tot) + "</button>") + "</div>";
+        }).join("") + (r.pend.length > 1 ? '<button type="button" class="full" style="margin-top:6px" data-act="pedePag" data-v="' + esc(c.id) + '|all">Receber conta inteira</button>' : "") + "</div>" : "") +
+        pagPanel(c) +
+        (trans === c.id ? '<div class="xrow"><input id="tgs" type="number" placeholder="Novo GS"><button type="button" class="pri sm" data-act="transfere" data-v="' + esc(c.id) + '">Transferir</button><button type="button" class="sm" data-act="naoTrans">Voltar</button></div>' : "") +
+        '<div class="btns"><button type="button" data-act="lancarGarcom" data-v="' + esc(c.id) + '">Lançar itens</button><button type="button" data-act="pedeTrans" data-v="' + esc(c.id) + '">Trocar GS</button>' + (podeEncerrarVazia ? '<button type="button" class="dng-soft" data-act="fecharVazia" data-v="' + esc(c.id) + '">Cancelar mesa</button>' : "") + "</div>"
+      );
+    }
+
+    if (tab === "cham") {
+      body = calls.length ? '<div class="web-grid-2">' + calls.map(function (o) {
+        return '<div class="card order"><div class="hd"><b>Guarda-sol ' + o.c.gs + (o.t === "conta" ? " pede a conta" : " chama o garçom") + "</b><small>" + hora(o.x.em) + "</small></div><small>" + esc(o.x.nome || "") + '</small><button type="button" class="pri full" style="margin-top:8px" data-act="atendido" data-v="' + esc(o.c.id) + "|" + o.t + '">Atendido</button></div>';
+      }).join("") + "</div>" : '<div class="card"><p class="m" style="margin:0">Nenhum chamado pendente.</p></div>';
+    } else if (tab === "par") {
+      body = entr.length ? '<div class="web-grid-2">' + entr.map(function (c) {
+        var r = prn(c), ag = {};
+        r.forEach(function (i) { ag[i.n] = (ag[i.n] || 0) + i.q; });
+        return '<div class="card order pr2"><div class="hd"><span class="gsn">Guarda-sol ' + c.gs + "</span><small>Pronto para entrega</small></div>" + Object.entries(ag).map(function (e) { return '<div class="line"><span><b>' + e[1] + "×</b> " + esc(e[0]) + "</span></div>"; }).join("") + '<button type="button" class="grn full" style="margin-top:8px" data-act="entrega" data-v="' + esc(c.id) + '">Entregar prontos (E)</button></div>';
+      }).join("") + "</div>" : '<div class="card"><p class="m" style="margin:0">Nenhum item pronto aguardando entrega.</p></div>';
+    } else {
+      var opts = "";
+      for (var i = 1; i <= cfg().gs; i++) if (!aberta(i)) opts += '<option value="' + i + '">Guarda-sol ' + i + "</option>";
+      var abrirCard = '<div class="card"><h3>Abrir comanda</h3>' + (opts ? '<div class="row2" style="margin-top:8px"><select id="ags">' + opts + '</select><button type="button" class="hot" data-act="abre">Abrir e gerar QR</button></div>' : '<p class="s" style="margin:6px 0 0">Todos os guarda-sóis estão ocupados no momento.</p>') + "</div>";
+      if (isDesk) {
+        var selC = cs.find(function (x) { return x.id === ocom; }) || cs[0] || null;
+        if (selC && ocom !== selC.id) ocom = selC.id;
+        var listCol = abrirCard + (cs.length ? cs.map(function (c) {
+          var r = calc(c), pe = Object.values(c.pess || {}), np = prn(c).length, isSel = selC && selC.id === c.id;
+          return '<div class="card" style="padding:10px 14px;' + (isSel ? "border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc)" : "") + '"><button type="button" class="crowh" data-act="ocom" data-v="' + esc(c.id) + '"><span><b class="gsn">GS ' + c.gs + "</b><br><small>" + pe.length + " pessoa(s)" + (np ? " · " + np + " p/ entregar" : "") + "</small></span><b class=\"num\">" + brl(r.total) + "</b></button></div>";
+        }).join("") : '<div class="card"><p class="m" style="margin:0">Nenhuma comanda aberta no momento.</p></div>');
+        var detCol = selC
+          ? '<div class="card"><div class="hd" style="margin-bottom:4px"><div><span class="gsn">Guarda-sol ' + selC.gs + '</span></div><b class="num" style="font-size:18px">' + brl(totCom(selC.id)) + "</b></div>" + renderComandaDet(selC) + "</div>"
+          : '<div class="card"><p class="m" style="margin:0">Abra uma comanda ao lado para visualizar itens, QR Code e fechamento.</p></div>';
+        body = '<div class="web-split"><div>' + listCol + "</div><div>" + detCol + "</div></div>";
+      } else {
+        body = abrirCard +
+          cs.map(function (c) {
+            var r = calc(c), pe = Object.values(c.pess || {}), op = ocom === c.id, np = prn(c).length;
+            return '<div class="card"><button type="button" class="crowh" data-act="ocom" data-v="' + esc(c.id) + '"><span><b class="gsn">GS ' + c.gs + "</b><br><small>" + pe.length + " pessoa(s)" + (np ? " · " + np + " p/ entregar" : "") + "</small></span><b>" + brl(r.total) + " " + ic(op ? "up" : "down", 16) + "</b></button>" + (op ? renderComandaDet(c) : "") + "</div>";
+          }).join("");
+      }
+    }
+    return '<div class="hd2"><h1>Atendente</h1></div>' + deskTabs + body;
+  }
+
+  function vCozinha() {
+    var on = LS.get("bp-som") !== false, hj = new Date().toDateString(), all = Object.values(S.ped).filter(ativ);
+    var nk = all.reduce(function (a, p) { return a + p.itens.filter(isNovo).length; }, 0);
+    var sectors = allSectors();
+    if (kfil !== "tudo" && !sectors.some(function (s) { return s.id === kfil; })) kfil = "tudo";
+    bnav([["flame", "Em preparo", "fila", nk], ["ok", "Prontos hoje", "ok"]], ktab, "kt");
+    var filterBtns = [{ id: "tudo", label: "Tudo" }].concat(sectors);
+    var deskKdsTabs = '<div class="chips desk-only"><button type="button" class="' + (ktab === "fila" ? "on" : "") + '" data-act="kt" data-v="fila">Em preparo (' + nk + ')</button><button type="button" class="' + (ktab === "ok" ? "on" : "") + '" data-act="kt" data-v="ok">Prontos hoje</button></div>';
+    var hd = '<div class="hd2"><h1>Cozinha e bar</h1></div>' + deskKdsTabs + '<div class="card"><div class="btns" style="margin:0"><button type="button" class="sm" data-act="som">' + (on ? "Som ligado" : "Som desligado") + '</button><button type="button" class="sm" data-act="testaSom">Testar som</button></div><div class="chips" style="margin:10px 0 0">' + filterBtns.map(function (e) { return '<button type="button" class="' + (kfil === e.id ? "on" : "") + '" data-act="kf" data-v="' + esc(e.id) + '">' + esc(e.label) + "</button>"; }).join("") + "</div></div>";
+    if (ktab === "ok") {
+      var psOk = all.filter(function (p) { return new Date(p.em).toDateString() === hj && !p.itens.some(isNovo); }).sort(function (a, b) { return (b.ph || b.em) - (a.ph || a.em); });
+      return hd + (psOk.length ? '<div class="kds-grid">' + psOk.map(function (p) {
+        return '<div class="card"><div class="hd"><span class="gsn">Guarda-sol ' + p.gs + "</span><small>" + (p.ph ? "pronto às " + hora(p.ph) + " · " + dur(p.ph - p.em) : hora(p.em)) + "</small></div>" + (p.obs ? '<div class="obs-box" style="margin:6px 0"><b>Obs:</b> ' + esc(p.obs) + "</div>" : "") + p.itens.filter(function (i) { return !i.x; }).map(function (i) { return '<div class="line"><span><b>' + i.q + "×</b> " + esc(i.n) + "</span></div>"; }).join("") + "</div>";
+      }).join("") + "</div>" : '<div class="card"><p class="m" style="margin:0">Nada pronto ainda.</p></div>');
+    }
+    var ps = all.filter(function (p) { return p.itens.some(function (i) { return isNovo(i) && (kfil === "tudo" || sOf(i) === kfil); }); }).sort(function (a, b) { return a.em - b.em; });
+    return hd + (ps.length ? '<div class="kds-grid">' + ps.map(function (p) {
+      var orderSecIds = [];
+      p.itens.forEach(function (i) { var sc = sOf(i); if (isNovo(i) && orderSecIds.indexOf(sc) === -1) orderSecIds.push(sc); });
+      return '<div class="card order"><div class="hd"><span class="gsn">GS ' + p.gs + "</span>" + tm(p.em) + '</div><div class="orig-left" style="margin-top:4px">' + origPill(p.por) + "<small>" + esc(p.pn || "") + "</small></div>" + (p.obs ? '<div class="obs-kds">Obs: ' + esc(p.obs) + "</div>" : "") +
+        orderSecIds.filter(function (s) { return kfil === "tudo" || kfil === s; }).map(function (s) {
+          var it = p.itens.filter(function (i) { return isNovo(i) && sOf(i) === s; });
+          var lbl = sectorLabel(s);
+          return it.length ? '<div class="blk"><h3>' + esc(lbl) + "</h3>" + it.map(function (i) { return '<div style="font-size:15px;font-weight:800;padding:2px 0">' + i.q + "× " + esc(i.n) + "</div>"; }).join("") + '<button type="button" class="pri full" style="margin-top:8px" data-act="prontoB" data-v="' + esc(p.id) + "|" + esc(s) + '">' + esc(lbl) + " pronto</button></div>" : "";
+        }).join("") + "</div>";
+    }).join("") + "</div>" : '<div class="card"><p class="m" style="margin:0">Cozinha livre no momento.</p></div>');
+  }
+
+  function aggregate(list) {
+    var a = { fat: 0, sub: 0, taxa: 0, cmv: 0, n: list.length, itens: {}, cats: {}, pag: { pix: 0, cartao: 0, dinheiro: 0 } };
+    list.forEach(function (h) {
+      a.fat += h.total;
+      a.taxa += (h.taxa || 0);
+      var sub = 0;
+      (h.itens || []).forEach(function (it) {
+        var rec = (it.preco || 0) * it.qtd;
+        var cost = (it.custo || 0) * it.qtd;
+        sub += rec;
+        a.cmv += cost;
+        var r = a.itens[it.nome] || (a.itens[it.nome] = { nome: it.nome, qtd: 0, rec: 0, lucro: 0 });
+        r.qtd += it.qtd; r.rec += rec; r.lucro += rec - cost;
+        var c = it.cat || "Outros";
+        a.cats[c] = (a.cats[c] || 0) + rec;
+      });
+      a.sub += sub;
+      var pk = h.pagamento || "pix";
+      a.pag[pk] = (a.pag[pk] || 0) + h.total;
+    });
+    a.lucro = a.sub - a.cmv;
+    a.margem = a.sub > 0 ? (a.lucro / a.sub) * 100 : 0;
+    a.ticket = a.n ? a.fat / a.n : 0;
+    return a;
+  }
+
+  function renderFinanceiro() {
+    var P = periodoDias, now = Date.now(), start = startOfDayAgo(P - 1);
+    var prevStart = startOfDayAgo(2 * P - 1), prevEnd = P === 1 ? now - 86400000 : start;
+    var cur = (S.historico || []).filter(function (h) { return h.fechadaEm >= start; });
+    var prev = (S.historico || []).filter(function (h) { return h.fechadaEm >= prevStart && h.fechadaEm < prevEnd; });
+    var sel = diaSel, viewList = sel ? cur.filter(function (h) { return dateKey(h.fechadaEm) === sel; }) : cur;
+    var A = aggregate(viewList), B = aggregate(prev);
+
+    var cols = [], hourMode = P === 1;
+    if (hourMode) {
+      for (var hh = 8; hh <= 20; hh++) cols.push({ key: String(hh), label: String(hh), total: 0, n: 0 });
+      cur.forEach(function (h) { var hr = new Date(h.fechadaEm).getHours(); var c = cols.find(function (x) { return x.key === String(hr); }); if (c) { c.total += h.total; c.n++; } });
+    } else {
+      for (var d = P - 1; d >= 0; d--) { var dt = new Date(); dt.setDate(dt.getDate() - d); cols.push({ key: dateKey(dt.getTime()), label: String(dt.getDate()).padStart(2, "0"), ts: dt.getTime(), total: 0, n: 0 }); }
+      cur.forEach(function (h) { var k = dateKey(h.fechadaEm); var c = cols.find(function (x) { return x.key === k; }); if (c) { c.total += h.total; c.n++; } });
+    }
+    var maxCol = cols.reduce(function (m, c) { return Math.max(m, c.total); }, 1);
+    var selCol = sel ? cols.find(function (c) { return c.key === sel; }) : null;
+    var periodLabel = sel && selCol ? (dowLabel(selCol.ts) + " " + new Date(selCol.ts).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })) : (P === 1 ? "HOJE" : P + " DIAS");
+    var deltaHtml = (!sel && B.fat > 0) ? ((((A.fat - B.fat) / B.fat) * 100 >= 0 ? "▲ " : "▼ ") + fmtPct(Math.abs(((A.fat - B.fat) / B.fat) * 100)) + (P === 1 ? " vs. ontem" : " vs. período anterior")) : (A.n + (A.n === 1 ? " conta fechada" : " contas fechadas") + " no período");
+
+    var comandasAbertas = Object.values(S.com).filter(function (c) { return c.aberta; });
+    var emAberto = comandasAbertas.reduce(function (s, c) { return s + totCom(c.id); }, 0);
+    function kpi(lab, val, note, color) {
+      return '<div class="kpi-box"><div class="kpi-lab">' + lab + '</div><div class="kpi-val"' + (color ? ' style="color:' + color + '"' : "") + ">" + val + "</div>" + (note ? '<div class="kpi-note">' + note + "</div>" : "") + "</div>";
+    }
+
+    var catKeys = Object.keys(A.cats).sort(function (a, b) { return A.cats[b] - A.cats[a]; });
+    var catTotal = catKeys.reduce(function (s, k) { return s + A.cats[k]; }, 0) || 1;
+    var pagTotal = A.fat || 1;
+    var top = Object.values(A.itens).sort(function (a, b) { return b.lucro - a.lucro; }).slice(0, 5);
+    var ultimas = viewList.slice().sort(function (a, b) { return b.fechadaEm - a.fechadaEm; }).slice(0, 6);
+
+    return (
+      '<div class="chips">' +
+        '<button type="button" class="' + (P === 1 ? "on" : "") + '" data-act="per" data-v="1">Hoje</button>' +
+        '<button type="button" class="' + (P === 7 ? "on" : "") + '" data-act="per" data-v="7">7 dias</button>' +
+        '<button type="button" class="' + (P === 14 ? "on" : "") + '" data-act="per" data-v="14">14 dias</button>' +
+      "</div>" +
+      '<div class="hero"><small>FATURAMENTO · ' + esc(periodLabel) + '</small><h1 class="num" style="font-size:30px">' + brl(A.fat) + '</h1><div style="font-size:12.5px;opacity:.92">' + deltaHtml + "</div></div>" +
+      '<div class="kpi-grid">' +
+        kpi("Lucro bruto", brl(A.lucro), "Receita menos custo", "var(--green-ink)") +
+        kpi("Margem bruta", fmtPct(A.margem), "Custo " + brl(A.cmv)) +
+        kpi("Ticket médio", brl(A.ticket), A.n + " contas") +
+        kpi("Serviço (10%)", brl(A.taxa), "Repasse à equipe") +
+        kpi("Em aberto agora", brl(emAberto), comandasAbertas.length + " mesas abertas") +
+        kpi("Receita de itens", brl(A.sub), "Sem taxa de serviço") +
+      "</div>" +
+      '<div class="web-grid-2">' +
+        '<div class="card"><div class="hd" style="margin-bottom:4px"><h3 style="font-size:14.5px">' + (hourMode ? "Faturamento por hora" : "Faturamento por dia") + "</h3>" + (sel ? '<button type="button" class="sm" data-act="limparDia">Todos os dias</button>' : '<span class="s num">Pico ' + brl(maxCol > 1 ? maxCol : 0) + "</span>") + '</div><div class="chart-cols" style="grid-template-columns:repeat(' + cols.length + ',1fr)">' +
+          cols.map(function (c) {
+            var pc = c.total > 0 ? Math.max(4, Math.round((c.total / maxCol) * 100)) : 0;
+            var tag = hourMode ? "div" : "button";
+            var attrs = hourMode ? ' class="chart-col static"' : ' type="button" class="chart-col' + (sel === c.key ? " active" : "") + '" data-act="dia" data-v="' + c.key + '"';
+            return "<" + tag + attrs + '><div class="chart-bar" style="height:' + (pc * 0.82) + "px;" + (pc === 0 ? "opacity:.25;min-height:2px" : "") + '"></div><div class="chart-lab">' + c.label + "</div></" + tag + ">";
+          }).join("") +
+        '</div><div class="s" style="margin-top:8px">' + (selCol ? esc(dowLabel(selCol.ts)) + " · " + brl(selCol.total) + " em " + selCol.n + " contas" : (hourMode ? "Horas do dia, das 8h às 20h" : "Toque em uma coluna para filtrar o dia")) + "</div></div>" +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Receita por categoria</h3>' + (catKeys.length === 0 ? '<p class="m" style="margin:0">Sem vendas no período.</p>' : catKeys.map(function (k) { var pc = (A.cats[k] / catTotal) * 100; return '<div class="hbar-row"><span style="font-size:12.5px;font-weight:700">' + esc(k) + '</span><div class="hbar-track"><div class="hbar-fill" style="width:' + pc.toFixed(1) + '%"></div></div><span class="num" style="font-size:12.5px;font-weight:800;text-align:right">' + brl(A.cats[k]) + "</span></div>"; }).join("")) + "</div>" +
+      "</div>" +
+      '<div class="web-grid-2">' +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Formas de pagamento</h3><div class="stack-bar">' + Object.keys(PAG).map(function (k) { var w = (A.pag[k] / pagTotal) * 100; return w > 0 ? '<div style="width:' + w.toFixed(2) + "%;background:" + PAG[k].color + '"></div>' : ""; }).join("") + '</div><div style="margin-top:10px">' + Object.keys(PAG).map(function (k) { return '<div class="line"><span style="display:inline-flex;align-items:center;gap:7px;font-weight:700"><span class="legend-dot" style="background:' + PAG[k].color + '"></span>' + PAG[k].label + '</span><span class="num"><b>' + brl(A.pag[k]) + "</b> <small>" + fmtPct((A.pag[k] / pagTotal) * 100) + "</small></span></div>"; }).join("") + "</div></div>" +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Itens que mais dão lucro</h3>' + (top.length === 0 ? '<p class="m" style="margin:0">Sem vendas no período.</p>' : top.map(function (it) { return '<div class="line"><div><b>' + esc(it.nome) + '</b><br><small class="num">' + it.qtd + " un · receita " + brl(it.rec) + '</small></div><span class="chip c-e num">' + brl(it.lucro) + "</span></div>"; }).join("")) + "</div>" +
+      "</div>" +
+      '<div class="web-grid-2">' +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Últimas contas fechadas</h3>' + (ultimas.length === 0 ? '<p class="m" style="margin:0">Nenhuma conta fechada no período.</p>' : ultimas.map(function (h) { return '<div class="line"><div><b>GS ' + h.gs + " · " + esc(h.clienteNome) + "</b><br><small>" + fmtWhen(h.fechadaEm) + " · " + PAG[h.pagamento || "pix"].label + (h.taxa > 0 ? " · c/ 10%" : "") + '</small></div><b class="num">' + brl(h.total) + "</b></div>"; }).join("")) + "</div>" +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Encerrar comandas abertas</h3>' +
+          (zerarStep === 0
+            ? '<div class="row2"><button type="button" class="dng-soft" data-act="pedeZerar">Zerar comandas</button>' + (appMode === "demo" ? '<button type="button" data-act="demo2">Restaurar demo</button>' : '<button type="button" data-act="lockGestao">' + ic("lock", 15) + " Bloquear Gestão</button>") + "</div>"
+            : '<div class="row2"><button type="button" data-act="naoZerar">Cancelar</button><button type="button" class="dng" data-act="zerar">Confirmar limpeza</button></div>') +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  function renderEstoque() {
+    var itens = cfg().menu;
+    var esgot = itens.filter(function (m) { return estSt(m) === "esgotado"; }).length;
+    var baixo = itens.filter(function (m) { return estSt(m) === "baixo"; }).length;
+    var valor = itens.reduce(function (s, m) { return s + (typeof m.estoque === "number" ? m.estoque * (m.custo || 0) : 0); }, 0);
+    var lista = itens.filter(function (m) {
+      var st = estSt(m);
+      if (efil === "atencao") return st !== "ok";
+      if (efil === "esgotado") return st === "esgotado";
+      return true;
+    }).sort(function (a, b) {
+      var ord = { esgotado: 0, baixo: 1, ok: 2 };
+      return ord[estSt(a)] - ord[estSt(b)] || a.nome.localeCompare(b.nome);
+    });
+
+    var sugestao = itens.filter(function (m) { return estSt(m) !== "ok"; }).map(function (m) {
+      return { m: m, qtd: Math.max(1, Math.ceil((m.minimo || 0) * 2 - m.estoque)) };
+    });
+    var sugTotal = sugestao.reduce(function (s, x) { return s + x.qtd * (x.m.custo || 0); }, 0);
+
+    return (
+      '<div class="kpi-grid">' +
+        '<div class="kpi-box"><div class="kpi-lab">Itens controlados</div><div class="kpi-val">' + itens.length + "</div></div>" +
+        '<div class="kpi-box"><div class="kpi-lab">Valor em estoque</div><div class="kpi-val">' + brl(valor) + '</div><div class="kpi-note">A preço de custo</div></div>' +
+        '<div class="kpi-box"><div class="kpi-lab">Abaixo do mínimo</div><div class="kpi-val" style="color:var(--amber-ink)">' + baixo + "</div></div>" +
+        '<div class="kpi-box"><div class="kpi-lab">Esgotados</div><div class="kpi-val" style="color:var(--red-ink)">' + esgot + '</div><div class="kpi-note">Bloqueados no cardápio</div></div>' +
+      "</div>" +
+      '<div class="chips">' +
+        '<button type="button" class="' + (efil === "todos" ? "on" : "") + '" data-act="efil" data-v="todos">Todos (' + itens.length + ")</button>" +
+        '<button type="button" class="' + (efil === "atencao" ? "on" : "") + '" data-act="efil" data-v="atencao">Atenção (' + (baixo + esgot) + ")</button>" +
+        '<button type="button" class="' + (efil === "esgotado" ? "on" : "") + '" data-act="efil" data-v="esgotado">Esgotados (' + esgot + ")</button>" +
+      "</div>" +
+      '<div class="web-grid-2">' +
+        '<div class="card">' + (lista.length === 0 ? '<p class="m" style="margin:0">Nenhum item neste filtro.</p>' : lista.map(function (m) {
+          var st = estSt(m), cor = st === "esgotado" ? "var(--red)" : (st === "baixo" ? "var(--amber)" : "var(--green)");
+          var pc = Math.min(100, Math.round((m.estoque / Math.max((m.minimo || 1) * 3, 1)) * 100));
+          var aberto = estEdit === m.id;
+          return '<div class="stock-row"><div class="hd" style="align-items:flex-start"><div><b>' + esc(m.nome) + '</b><div class="s">' + esc(m.cat) + " · " + esc(sectorLabel(m.set)) + " · mínimo " + (m.minimo || 0) + '</div></div><div><div class="stock-qty">' + m.estoque + '</div><span class="chip ' + (st === "ok" ? "c-e" : (st === "baixo" ? "c-p" : "c-d")) + '">' + (st === "ok" ? "Em dia" : (st === "baixo" ? "Baixo" : "Esgotado")) + '</span></div></div><div class="stock-level"><i style="width:' + pc + "%;background:" + cor + '"></i></div><div class="hd" style="margin-top:8px"><span class="s num">Custo ' + brl(m.custo || 0) + " · em estoque " + brl((m.custo || 0) * m.estoque) + '</span><button type="button" class="sm" data-act="estOpen" data-v="' + esc(m.id) + '">' + (aberto ? "Fechar" : "Movimentar") + "</button></div>" + (aberto ? '<div class="conta" style="margin-top:10px"><div class="row2"><div><label for="etipo">Movimento</label><select id="etipo"><option value="entrada">Entrada de compra</option><option value="perda">Perda ou quebra</option><option value="ajuste">Ajustar contagem</option></select></div><div><label for="eqtd">Quantidade</label><input id="eqtd" type="number" inputmode="numeric" min="0" placeholder="Ex: 24"></div></div><div class="row2" style="margin-top:10px"><button type="button" data-act="estClose">Cancelar</button><button type="button" class="pri" data-act="estSalvar" data-v="' + esc(m.id) + '">Registrar</button></div></div>' : "") + "</div>";
+        }).join("")) + "</div>" +
+        '<div>' +
+          (sugestao.length === 0 ? '<div class="card"><h3 style="font-size:14.5px">Reposição sugerida</h3><p class="m" style="margin:4px 0 0">Todos os itens estão acima do mínimo.</p></div>' : '<div class="card"><h3 style="font-size:14.5px">Reposição sugerida</h3><p class="s" style="margin:2px 0 8px">Quantidade para chegar a 2× o mínimo.</p>' + sugestao.map(function (x) { return '<div class="line"><span><b>' + esc(x.m.nome) + '</b></span><span class="num"><b>+' + x.qtd + "</b> <small>" + brl(x.qtd * (x.m.custo || 0)) + "</small></span></div>"; }).join("") + '<div class="tot"><span>Custo estimado</span><span class="num">' + brl(sugTotal) + '</span></div><button type="button" class="pri full" style="margin-top:10px" data-act="reporSug">Registrar reposição</button></div>') +
+          '<div class="card"><h3 style="font-size:14.5px;margin-bottom:6px">Movimentações recentes</h3>' + ((S.estLog || []).length === 0 ? '<p class="m" style="margin:0">Nenhuma movimentação ainda.</p>' : (S.estLog || []).slice(0, 8).map(function (x) { var T = { entrada: "Entrada", venda: "Venda", perda: "Perda", ajuste: "Ajuste", estorno: "Estorno" }; return '<div class="line"><div><b>' + esc(x.nome) + "</b><br><small>" + fmtWhen(x.ts) + " · " + (T[x.tipo] || x.tipo) + (x.obs ? " · " + esc(x.obs) : "") + '</small></div><div style="text-align:right"><b class="num" style="color:' + (x.qtd < 0 ? "var(--red-ink)" : "var(--green-ink)") + '">' + (x.qtd > 0 ? "+" : "") + x.qtd + '</b><br><small class="num">saldo ' + x.saldo + "</small></div></div>"; }).join("")) + "</div>" +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  function renderCardapioAdmin() {
+    var c = cfg(), ed = editId ? menuById(editId) : null;
+    var cats = allCategories();
+    var secs = allSectors();
+    var curCatVal = ed ? ed.cat : (draftItemCat || cats[0]);
+    var curSecVal = ed ? sOf(ed) : (draftItemSec || "coz");
+    var usedCats = [];
+    c.menu.forEach(function (m) { if (m.cat && usedCats.indexOf(m.cat) === -1) usedCats.push(m.cat); });
+    if (adminCatFilter !== "Todas" && usedCats.indexOf(adminCatFilter) === -1) adminCatFilter = "Todas";
+    var shownCats = adminCatFilter === "Todas" ? usedCats : [adminCatFilter];
+    var groupedItemsHtml = shownCats.length === 0
+      ? '<p class="m" style="margin:0">Nenhum item cadastrado ainda.</p>'
+      : shownCats.map(function (catName) {
+          var groupItems = c.menu.filter(function (m) { return m.cat === catName; });
+          return (
+            '<div style="margin-top:10px">' +
+              '<div class="hd" style="padding:6px 10px;background:var(--rt);border-radius:10px;margin-bottom:4px">' +
+                '<b style="font-size:12px;text-transform:uppercase;letter-spacing:.04em">' + esc(catName) + "</b>" +
+                '<span class="s">' + groupItems.length + (groupItems.length === 1 ? " item" : " itens") + "</span>" +
+              "</div>" +
+              groupItems.map(function (m) {
+                var mg = m.preco > 0 ? ((m.preco - (m.custo || 0)) / m.preco) * 100 : 0;
+                return '<div class="line"><div><b>' + esc(m.nome) + ' · <span class="num">' + brl(m.preco) + '</span></b><br><small class="num">' + esc(sectorLabel(m.set)) + " · margem " + fmtPct(mg) + " · estoque " + m.estoque + '</small></div><div class="rt"><button type="button" class="sm" data-act="edita" data-v="' + esc(m.id) + '">Editar</button><button type="button" class="dng-soft sm" data-act="remove" data-v="' + esc(m.id) + '">✕</button></div></div>';
+              }).join("") +
+            "</div>"
+          );
+        }).join("");
+    return (
+      '<div class="web-grid-2">' +
+        '<div>' +
+          (S.slug ? '<div class="card"><h3 style="font-size:14.5px">Identificação da Barraca na Nuvem</h3><p class="s" style="margin:4px 0 8px">Código para clientes digitarem junto com Guarda-Sol + PIN:</p><div class="hd"><span class="code-pill">' + esc(S.slug) + '</span><button type="button" class="sm" data-act="copySlug">Copiar código</button></div></div>' : "") +
+          '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Cor padrão da barraca</h3><div class="btns" style="margin-top:0">' + PAL_ORDER.map(function (k) { return '<button type="button" class="pb' + (pal() == k ? " on" : "") + '" data-act="palDef" data-v="' + k + '"><i style="background:' + PALC[k] + '"></i>' + PALN[k] + "</button>"; }).join("") + "</div></div>" +
+          '<div class="card"><h3 style="font-size:14.5px">Configuração da barraca</h3>' +
+            '<div class="row2"><div><label for="cnome">Nome</label><input id="cnome" value="' + esc(c.nome) + '"></div><div><label for="cgs">Guarda-sóis</label><input id="cgs" type="number" value="' + c.gs + '"></div></div>' +
+            '<div class="row2"><div><label for="cslug">Código na nuvem</label><input id="cslug" value="' + esc(S.slug || slugify(c.nome)) + '" placeholder="ex: point-do-gordao"></div><div><label for="cpin">PIN da Gestão (4 díg.)</label><input id="cpin" inputmode="numeric" maxlength="4" value="' + esc(c.pin || "1234") + '"></div></div>' +
+            '<button type="button" class="pri full" style="margin-top:10px" data-act="salvaCfg">Salvar barraca</button>' +
+          "</div>" +
+          '<div class="card"><h3 style="font-size:14.5px">' + (ed ? "Editar item" : "Novo item do cardápio") + "</h3>" +
+            '<label for="inome">Título do produto</label><input id="inome" value="' + (ed ? esc(ed.nome) : "") + '" placeholder="Ex: Caipirinha de Morango">' +
+            '<label for="idesc">Descrição curta</label><input id="idesc" value="' + (ed ? esc(ed.desc) : "") + '" placeholder="Ex: Morangos frescos macerados, gelo e cachaça">' +
+            '<div class="row2">' +
+              '<div>' +
+                '<div class="hd"><label for="icat">Categoria</label><button type="button" class="ln" style="font-size:11.5px;min-height:24px" data-act="toggleNewCat">+ Nova</button></div>' +
+                '<select id="icat">' + cats.map(function (catOpt) { return '<option value="' + esc(catOpt) + '"' + (curCatVal === catOpt ? " selected" : "") + ">" + esc(catOpt) + "</option>"; }).join("") + '<option value="__new__">+ Nova categoria...</option></select>' +
+                '<div id="box-new-cat" class="row2" style="margin-top:6px" hidden><input id="icat-new" placeholder="Ex: Drinks"><button type="button" class="pri sm" data-act="addCustomCat">Criar</button></div>' +
+              "</div>" +
+              '<div>' +
+                '<div class="hd"><label for="iset">Setor</label><button type="button" class="ln" style="font-size:11.5px;min-height:24px" data-act="toggleNewSec">+ Novo</button></div>' +
+                '<select id="iset">' + secs.map(function (sOpt) { return '<option value="' + esc(sOpt.id) + '"' + (curSecVal === sOpt.id ? " selected" : "") + ">" + esc(sOpt.label) + "</option>"; }).join("") + '<option value="__new__">+ Novo setor...</option></select>' +
+                '<div id="box-new-sec" class="row2" style="margin-top:6px" hidden><input id="iset-new" placeholder="Ex: Churrasqueira"><button type="button" class="pri sm" data-act="addCustomSec">Criar</button></div>' +
+              "</div>" +
+            "</div>" +
+            '<div class="row2"><div><label for="ipreco">Preço venda (R$)</label><input id="ipreco" inputmode="decimal" value="' + (ed ? String(ed.preco).replace(".", ",") : "") + '" placeholder="24,00"></div><div><label for="icusto">Custo (R$)</label><input id="icusto" inputmode="decimal" value="' + (ed ? String(ed.custo || 0).replace(".", ",") : "") + '" placeholder="9,00"></div></div>' +
+            '<div class="row2"><div><label for="iest">Estoque atual</label><input id="iest" type="number" value="' + (ed ? ed.estoque : 20) + '"></div><div><label for="imin">Estoque mínimo</label><input id="imin" type="number" value="' + (ed ? (ed.minimo || 0) : 5) + '"></div></div>' +
+            '<div class="btns">' + (ed ? '<button type="button" data-act="cancelaEd">Cancelar</button>' : "") + '<button type="button" class="pri" data-act="salvaItem">' + (ed ? "Atualizar item" : "Adicionar item") + "</button></div>" +
+          "</div>" +
+        "</div>" +
+        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Itens cadastrados (' + c.menu.length + ")</h3>" +
+          '<div class="chips" style="padding-bottom:6px">' +
+            ["Todas"].concat(usedCats).map(function (ct) {
+              return '<button type="button" class="' + (adminCatFilter === ct ? "on" : "") + '" data-act="adminCat" data-v="' + esc(ct) + '">' + esc(ct) + "</button>";
+            }).join("") +
+          "</div>" +
+          groupedItemsHtml +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  function renderEquipe() {
+    var membros = S.membros || [];
+    var convites = S.convites || [];
+    var baseUrl = window.location.origin + window.location.pathname;
+    var roleChip = function (r) {
+      var cls = r === "dono" ? "c-b" : (r === "atendente" ? "c-e" : "c-p");
+      return '<span class="chip ' + cls + '">' + esc(ROLE_LABELS[r] || r) + "</span>";
+    };
+    var demoBanner = appMode === "demo"
+      ? '<div class="card" style="background:var(--rt)"><h3 style="font-size:14.5px">Simular visão de cada perfil (Demo)</h3><p class="s" style="margin:4px 0 8px">Teste na prática o que cada perfil enxerga no celular e no computador:</p><div class="row3">' +
+          ["dono", "atendente", "cozinha"].map(function (r) {
+            return '<button type="button" class="sm' + (demoRole === r ? " pri" : "") + '" data-act="setDemoRole" data-v="' + r + '">' + ROLE_LABELS[r] + "</button>";
+          }).join("") +
+        "</div></div>"
+      : "";
+
+    var formCard =
+      '<div class="card"><h3 style="font-size:14.5px">Convidar para a equipe</h3>' +
+        '<p class="s" style="margin:4px 0 8px">Gere um link de convite para enviar no WhatsApp. O funcionário cria a própria senha e entra com o perfil escolhido.</p>' +
+        '<label for="eq-nome">Nome da pessoa</label><input id="eq-nome" placeholder="Ex: Carlos (Garçom)">' +
+        '<label for="eq-role">Perfil de acesso</label>' +
+        '<select id="eq-role">' +
+          '<option value="atendente">Atendente — Mesas, Pedidos, Caixa e Cozinha</option>' +
+          '<option value="cozinha">Cozinha / Bar — Apenas fila de preparo (KDS)</option>' +
+          '<option value="dono">Dono / Sócio — Acesso total (inclui Financeiro e Equipe)</option>' +
+        "</select>" +
+        '<label for="eq-email">E-mail autorizado (opcional)</label><input id="eq-email" type="email" placeholder="Deixe vazio para qualquer e-mail com o link">' +
+        '<button type="button" class="pri full" style="margin-top:12px" data-act="createInvite">Gerar link de convite</button>' +
+      "</div>";
+
+    var convitesCard =
+      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Convites pendentes (' + convites.length + ")</h3>" +
+        (convites.length === 0
+          ? '<p class="m" style="margin:0">Nenhum convite pendente no momento.</p>'
+          : convites.map(function (inv) {
+              var link = baseUrl + "?convite=" + encodeURIComponent(inv.token);
+              var waText = encodeURIComponent("Olá" + (inv.nome ? " " + inv.nome : "") + "! Você foi convidado(a) para a equipe de " + cfg().nome + " no PraiaPedido como " + (ROLE_LABELS[inv.role] || inv.role) + ". Acesse o link para criar seu acesso: " + link);
+              return (
+                '<div class="line" style="flex-direction:column;align-items:stretch;gap:8px">' +
+                  '<div class="hd"><div><b>' + esc(inv.nome || "Convite sem nome") + "</b>" + (inv.email ? '<div class="s">' + esc(inv.email) + "</div>" : '<div class="s">Qualquer e-mail com o link</div>') + "</div>" + roleChip(inv.role) + "</div>" +
+                  '<div class="btns" style="margin-top:0">' +
+                    '<button type="button" class="sm" data-act="copyInviteLink" data-v="' + esc(inv.token) + '">Copiar link</button>' +
+                    '<a class="btn sm grn" href="https://wa.me/?text=' + waText + '" target="_blank" rel="noopener">WhatsApp</a>' +
+                    '<button type="button" class="sm dng-soft" data-act="deleteInvite" data-v="' + esc(inv.id) + '">Revogar</button>' +
+                  "</div>" +
+                "</div>"
+              );
+            }).join("")) +
+      "</div>";
+
+    var membrosCard =
+      '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Membros ativos (' + membros.length + ")</h3>" +
+        (membros.length === 0
+          ? '<p class="m" style="margin:0">Você é o único membro cadastrado.</p>'
+          : membros.map(function (m) {
+              var isMe = S.myUserId && m.user_id === S.myUserId;
+              return (
+                '<div class="line">' +
+                  '<div class="g"><b>' + esc(m.nome || m.email || "Membro") + (isMe ? " (você)" : "") + "</b>" + (m.email ? '<div class="s">' + esc(m.email) + "</div>" : "") + "</div>" +
+                  '<div class="rt">' +
+                    (isMe
+                      ? roleChip(m.role)
+                      : '<select class="sm" style="width:auto;min-height:34px;padding:0 8px;font-size:12px" data-member-role="' + esc(m.id) + '">' +
+                          ["dono", "atendente", "cozinha"].map(function (r) {
+                            return '<option value="' + r + '"' + (m.role === r ? " selected" : "") + ">" + ROLE_LABELS[r] + "</option>";
+                          }).join("") +
+                        '</select><button type="button" class="dng-soft sm" data-act="removeMember" data-v="' + esc(m.id) + '" aria-label="Remover membro">✕</button>') +
+                  "</div>" +
+                "</div>"
+              );
+            }).join("")) +
+      "</div>";
+
+    return demoBanner + '<div class="web-grid-2"><div>' + formCard + convitesCard + "</div><div>" + membrosCard + "</div></div>";
+  }
+
+  function vGestao() {
+    if (getMyRole() !== "dono") {
+      return '<div class="hd2"><h1>Acesso restrito</h1></div><div class="card"><p class="m" style="margin:0">Apenas usuários com perfil <b>Dono</b> podem acessar Gestão, Financeiro, Estoque, Cardápio e Equipe.</p></div>';
+    }
+    if (gestaoLocked) {
+      return (
+        '<div class="hd2"><h1>Gestão bloqueada</h1></div>' +
+        '<div class="card" style="text-align:center;padding:24px 16px">' +
+          '<div style="margin-bottom:8px;color:var(--acc)">' + ic("lock", 34) + "</div>" +
+          "<h3>Área exclusiva do Dono</h3>" +
+          '<p class="s" style="margin:6px 0 12px">Digite o PIN de 4 dígitos para liberar o Financeiro, Estoque, Cardápio e Equipe.</p>' +
+          '<input id="unlock-pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN (padrão 1234)" style="max-width:180px;margin:0 auto;text-align:center;letter-spacing:.2em;font-weight:800">' +
+          '<button type="button" class="pri full" style="margin-top:12px" data-act="unlockGestao">Desbloquear Gestão</button>' +
+        "</div>"
+      );
+    }
+    var alerts = estAlerts();
+    var subTabs =
+      '<div class="chips mob-only">' +
+        '<button type="button" class="' + (dtab === "fat" ? "on" : "") + '" data-act="dtab" data-v="fat">Financeiro</button>' +
+        '<button type="button" class="' + (dtab === "est" ? "on" : "") + '" data-act="dtab" data-v="est">Estoque' + (alerts > 0 ? " (" + alerts + ")" : "") + "</button>" +
+        '<button type="button" class="' + (dtab === "cad" ? "on" : "") + '" data-act="dtab" data-v="cad">Cardápio e mesas</button>' +
+        '<button type="button" class="' + (dtab === "eqp" ? "on" : "") + '" data-act="dtab" data-v="eqp">Equipe</button>' +
+      "</div>";
+    bnav([["cash", "Financeiro", "fat"], ["box", "Estoque", "est", alerts], ["sl", "Cardápio", "cad"], ["users", "Equipe", "eqp"]], dtab, "dtab");
+    var titleMap = { fat: "Financeiro", est: "Estoque", cad: "Cardápio e mesas", eqp: "Equipe e acessos" };
+    var inner = dtab === "est" ? renderEstoque() : (dtab === "cad" ? renderCardapioAdmin() : (dtab === "eqp" ? renderEquipe() : renderFinanceiro()));
+    return '<div class="hd2"><div><small class="desk-only">GESTÃO DA BARRACA</small><h1>' + (window.innerWidth >= 960 ? (titleMap[dtab] || "Gestão") : "Gestão") + "</h1></div></div>" + subTabs + inner;
+  }
+
+  function renderSidebar(counts) {
+    var sb = $("sidebar");
+    if (!sb) return;
+    if (appMode !== "owner_cloud" && appMode !== "demo") {
+      sb.innerHTML = "";
+      return;
+    }
+    var allowed = allowedViews();
+    var roleNow = getMyRole();
+    var roleLbl = ROLE_LABELS[roleNow] || roleNow;
+    var userDisplay = appMode === "owner_cloud" ? (S.myNome || S.myEmail || "Usuário") : "Modo Demo";
+    var palBtns = '<div class="pal" role="group" aria-label="Cor">' + PAL_ORDER.map(function (k) {
+      return '<button type="button" class="' + (pal() == k ? "on" : "") + '" data-act="pal" data-v="' + k + '" aria-label="Cor ' + PALN[k] + '"><i style="background:' + PALC[k] + '"></i></button>';
+    }).join("") + "</div>";
+
+    function sbBtn(iconName, label, vTarget, isActive, badge) {
+      return '<button type="button" class="sb-link' + (isActive ? " on" : "") + '" data-act="sideGo" data-v="' + vTarget + '"><span class="sb-link-l">' + ic(iconName, 17) + "<span>" + esc(label) + "</span></span>" + (badge > 0 ? '<span class="badge">' + badge + "</span>" : "") + "</button>";
+    }
+
+    var opLinks = "";
+    if (allowed.indexOf("cliente") !== -1) opLinks += sbBtn("home", "Cliente (Demo)", "cliente", view === "cliente", 0);
+    if (allowed.indexOf("atendente") !== -1) opLinks += sbBtn("list", "Atendente", "atendente", view === "atendente", counts.att);
+    if (allowed.indexOf("cozinha") !== -1) opLinks += sbBtn("flame", "Cozinha e bar", "cozinha", view === "cozinha", counts.coz);
+
+    var gestaoLinks = "";
+    if (allowed.indexOf("gestao") !== -1) {
+      gestaoLinks =
+        '<div class="sb-section">Gestão</div>' +
+        '<div class="sb-nav">' +
+          sbBtn("cash", "Financeiro", "gestao|fat", view === "gestao" && dtab === "fat", 0) +
+          sbBtn("box", "Estoque", "gestao|est", view === "gestao" && dtab === "est", counts.est) +
+          sbBtn("sl", "Cardápio e mesas", "gestao|cad", view === "gestao" && dtab === "cad", 0) +
+          sbBtn("users", "Equipe e acessos", "gestao|eqp", view === "gestao" && dtab === "eqp", 0) +
+        "</div>";
+    }
+
+    var demoSw = appMode === "demo"
+      ? '<div class="sb-role-sw">' +
+          ["dono", "atendente", "cozinha"].map(function (r) {
+            return '<button type="button" class="' + (demoRole === r ? "pri" : "") + '" data-act="setDemoRole" data-v="' + r + '">' + (r === "atendente" ? "Atend." : ROLE_LABELS[r]) + "</button>";
+          }).join("") +
+        "</div>"
+      : "";
+
+    sb.innerHTML =
+      '<div class="sb-brand">' +
+        '<span class="logo"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 12a11 9 0 0 1 22 0z" fill="currentColor"/><path d="M13 12v12" stroke="currentColor" stroke-width="2"/></svg></span>' +
+        '<div><div style="font-weight:800;font-size:15px;line-height:1.1">PraiaPedido</div><small>' + esc(cfg().nome) + "</small></div>" +
+      "</div>" +
+      '<div class="sb-user">' +
+        '<div class="hd"><span class="sb-user-name">' + esc(userDisplay) + '</span><span class="chip c-b">' + esc(roleLbl) + "</span></div>" +
+        (appMode === "owner_cloud" && S.myEmail ? '<div class="xs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(S.myEmail) + "</div>" : "") +
+        demoSw +
+      "</div>" +
+      '<div class="sb-section">Operação</div>' +
+      '<div class="sb-nav">' + opLinks + "</div>" +
+      gestaoLinks +
+      '<div class="sb-foot">' +
+        '<div class="hd"><span class="xs" style="font-weight:700">Cor do tema</span>' + palBtns + "</div>" +
+        (appMode === "owner_cloud"
+          ? '<button type="button" class="full sm" data-act="doLogout">Sair da conta</button>'
+          : '<button type="button" class="pri full sm" data-act="exitDemo">Entrar na Nuvem</button>') +
+      "</div>";
+  }
+
+  // ---- RENDER PRINCIPAL ----
+  function render() {
+    try {
+      NAV = "";
+      document.documentElement.dataset.pal = pal();
+      var isStaffApp = (appMode === "owner_cloud" || appMode === "demo");
+      document.body.classList.toggle("desktop-app", isStaffApp);
+
+      if (isStaffApp) {
+        var allowed = allowedViews();
+        if (allowed.indexOf(view) === -1) view = allowed[0];
+      }
+
+      var nomeEl = $("nome");
+      if (nomeEl) {
+        if (appMode === "client_cloud" && clientCloudData && clientCloudData.barraca) nomeEl.textContent = clientCloudData.barraca.nome;
+        else if (appMode === "invite" && inviteInfo && inviteInfo.barraca_nome) nomeEl.textContent = inviteInfo.barraca_nome;
+        else if (appMode === "portal" || appMode === "invite") nomeEl.textContent = "Comanda Digital";
+        else nomeEl.textContent = cfg().nome;
+      }
+
+      // Controles do canto superior direito (paleta visível também para o Cliente!)
+      var topRight = $("top-right");
+      if (topRight) {
+        var palBtns = '<div class="pal" role="group" aria-label="Cor">' + PAL_ORDER.map(function (k) {
+          return '<button type="button" class="' + (pal() == k ? "on" : "") + '" data-act="pal" data-v="' + k + '" aria-label="Cor ' + PALN[k] + '"><i style="background:' + PALC[k] + '"></i></button>';
+        }).join("") + "</div>";
+        if (appMode === "owner_cloud") {
+          topRight.innerHTML = palBtns + '<button type="button" class="sm" data-act="doLogout">Sair</button>';
+        } else if (appMode === "demo") {
+          topRight.innerHTML = palBtns + '<button type="button" class="sm" data-act="exitDemo">Login</button>';
+        } else if (appMode === "client_cloud") {
+          topRight.innerHTML = palBtns + '<span class="chip c-e" style="font-size:11px">Mesa ativa</span>';
+        } else {
+          topRight.innerHTML = palBtns;
+        }
+      }
+
+      // Contadores ao vivo (usados na barra mobile e na sidebar desktop)
+      var callsCount = 0, prontosCount = 0, prepCount = 0;
+      if (isStaffApp) {
+        Object.values(S.com).forEach(function (c) { if (c.aberta) callsCount += Object.keys(c.ch || {}).length; });
+        Object.values(S.ped).forEach(function (p) {
+          var c = S.com[p.com];
+          if (!c || !c.aberta) return;
+          (p.itens || []).forEach(function (i) {
+            if (i.x) return;
+            if (i.s === "pronto") prontosCount++;
+            if ((i.s || "novo") === "novo") prepCount++;
+          });
+        });
+      }
+      var estCount = isStaffApp && getMyRole() === "dono" ? estAlerts() : 0;
+      renderSidebar({ att: callsCount + prontosCount, coz: prepCount, est: estCount });
+
+      // Barra de Perfis Mobile: filtrada pelo perfil real (dono / atendente / cozinha)
+      var navEl = $("role-nav");
+      if (navEl) {
+        if (!isStaffApp) {
+          navEl.hidden = true;
+          navEl.innerHTML = "";
+        } else {
+          var allowedNow = allowedViews();
+          var allTabs = [
+            ["cliente", "Cliente", 0],
+            ["atendente", "Atendente", callsCount + prontosCount],
+            ["cozinha", "Cozinha", prepCount],
+            ["gestao", "Gestão", estCount]
+          ].filter(function (t) { return allowedNow.indexOf(t[0]) !== -1; });
+          if (allTabs.length <= 1) {
+            navEl.hidden = true;
+            navEl.innerHTML = "";
+          } else {
+            navEl.className = "rl" + (allTabs.length === 3 ? " cols3" : (allTabs.length === 2 ? " cols2" : ""));
+            navEl.hidden = false;
+            navEl.innerHTML = allTabs.map(function (t) {
+              var b = t[2] > 0 ? ' <span class="badge">' + t[2] + "</span>" : "";
+              return '<button type="button" class="' + (view === t[0] ? "on" : "") + '" data-nav="' + t[0] + '">' + t[1] + b + "</button>";
+            }).join("");
+          }
+        }
+      }
+
+      // Aviso de Conexão / Fila Offline 4G / Modo Demo (mobile + desktop)
+      var netHtml = "";
+      var qCount = window.PraiaCloud ? window.PraiaCloud.getPendingQueueCount() : 0;
+      if (!navigator.onLine || qCount > 0) {
+        netHtml = '<div class="net-bar net-off"><span>' + (!navigator.onLine ? "🟠 Sem sinal 4G" : "🔄 Sincronizando") + (qCount > 0 ? " · " + qCount + " pedido(s) na fila" : "") + '</span><button type="button" class="sm" data-act="retryQueue">Reenviar</button></div>';
+      } else if (appMode === "demo") {
+        netHtml = '<div class="net-bar net-demo"><span>🧪 Modo Demo (' + esc(ROLE_LABELS[demoRole] || "Dono") + ')</span><div class="rt">' + (demoRole !== "dono" ? '<button type="button" class="sm" data-act="setDemoRole" data-v="dono">Voltar p/ Dono</button>' : "") + '<button type="button" class="sm pri" data-act="exitDemo">Usar Nuvem</button></div></div>';
+      }
+      var netSlot = $("net-slot");
+      if (netSlot) netSlot.innerHTML = netHtml;
+      var netSlotDesk = $("net-slot-desk");
+      if (netSlotDesk) netSlotDesk.innerHTML = isStaffApp ? netHtml : "";
+
+      var appEl = $("app");
+      if (appEl) {
+        if (appMode === "portal") appEl.innerHTML = vPortal();
+        else if (appMode === "invite") appEl.innerHTML = vInvite();
+        else if (appMode === "client_cloud") appEl.innerHTML = vClienteCloud();
+        else if (view === "cliente") appEl.innerHTML = vClienteDemo();
+        else if (view === "atendente") appEl.innerHTML = vAtendente();
+        else if (view === "cozinha") appEl.innerHTML = vCozinha();
+        else if (view === "gestao") appEl.innerHTML = vGestao();
+      }
+      var bnEl = $("bn");
+      if (bnEl) bnEl.innerHTML = NAV;
+      renderReviewModal();
+    } catch (err) {
+      var appFallback = $("app");
+      if (appFallback) {
+        appFallback.innerHTML = '<div class="card"><h3>Erro ao renderizar</h3><p class="m">' + esc(err && err.message ? err.message : String(err)) + '</p><button type="button" class="pri full" data-act="exitDemo">Voltar ao início</button></div>';
+      }
+    }
+  }
+
+  // Sincronização entre abas no Modo Demo
+  window.addEventListener("storage", function (ev) {
+    if (appMode === "demo" && ev.key === DEMO_KEY && ev.newValue) {
+      try {
+        var prevCount = Object.keys(S.ped || {}).length;
+        var next = JSON.parse(ev.newValue);
+        if (next && next.cfg) {
+          S = next;
+          if (Object.keys(S.ped || {}).length > prevCount) beep(false);
+          render();
+        }
+      } catch (e) {}
+    }
+  });
+
+  // Retomada automática do 4G (esvazia fila offline!)
+  window.addEventListener("online", function () {
+    render();
+    if (window.PraiaCloud) {
+      window.PraiaCloud.flushOfflineQueue().then(function (sent) {
+        if (sent > 0) {
+          toast("Conexão voltou! " + sent + " pedido(s) enviado(s).");
+          if (appMode === "client_cloud") refreshClientCloud(true);
+        }
+      });
+    }
+  });
+  window.addEventListener("offline", function () { render(); });
+
+  setInterval(function () {
+    document.querySelectorAll("[data-t]").forEach(function (e) {
+      var s = Math.max(0, Math.floor((Date.now() - Number(e.dataset.t)) / 1000));
+      e.textContent = fmt(s);
+      e.classList.toggle("late", s >= 600);
+    });
+  }, 1000);
+
+  // ---- AÇÕES ----
+  var act = {
+    ptab: function (v) { portalTab = v; portalErr = ""; render(); },
+    enterDemo: function () {
+      stopClientPolling();
+      window.PraiaCloud.unsubscribeRealtime();
+      S = loadDemoState();
+      appMode = "demo";
+      demoRole = "dono";
+      view = window.innerWidth >= 960 ? "gestao" : "cliente";
+      activeComId = "com-15";
+      if (!LS.get("bp-pid")) LS.set("bp-pid", "13998129912");
+      toast("Modo Demo Offline ativado.");
+      render();
+    },
+    exitDemo: function () {
+      stopClientPolling();
+      window.PraiaCloud.unsubscribeRealtime();
+      inviteToken = null;
+      inviteInfo = null;
+      if (window.history && window.history.replaceState && window.location.search.indexOf("convite=") !== -1) {
+        window.history.replaceState({}, "", window.location.pathname);
+      }
+      appMode = "portal";
+      portalTab = "login";
+      portalErr = "";
+      render();
+    },
+    doLogin: async function () {
+      var email = String(($("l-email") || {}).value || "").trim();
+      var pass = String(($("l-pass") || {}).value || "");
+      if (!email || !pass) { portalErr = "Informe e-mail e senha."; render(); return; }
+      busyMsg = "Entrando..."; portalErr = ""; render();
+      try {
+        await window.PraiaCloud.signIn(email, pass);
+        await enterOwnerCloud();
+      } catch (err) {
+        busyMsg = "";
+        portalErr = "E-mail ou senha inválidos (" + (err.message || err) + ").";
+        render();
+      }
+    },
+    doSignup: async function () {
+      var nome = String(($("s-nome") || {}).value || "").trim();
+      var gs = parseInt(($("s-gs") || {}).value, 10) || 20;
+      var email = String(($("s-email") || {}).value || "").trim();
+      var pass = String(($("s-pass") || {}).value || "");
+      if (!nome || !email || pass.length < 6) {
+        portalErr = "Preencha nome da barraca, e-mail válido e senha com pelo menos 6 caracteres.";
+        render();
+        return;
+      }
+      busyMsg = "Criando conta e barraca na nuvem..."; portalErr = ""; render();
+      try {
+        var data = await window.PraiaCloud.signUp(email, pass, nome, gs);
+        if (data && data.session) {
+          toast("Barraca criada com sucesso!");
+          await enterOwnerCloud(nome, gs);
+        } else {
+          busyMsg = "";
+          portalTab = "login";
+          toast("Conta criada! Confirme o link no seu e-mail e faça login.");
+          render();
+        }
+      } catch (err) {
+        busyMsg = "";
+        portalErr = String(err && err.message ? err.message : err);
+        render();
+      }
+    },
+    doLogout: async function () {
+      await window.PraiaCloud.signOut();
+      gestaoLocked = false;
+      appMode = "portal";
+      portalTab = "login";
+      toast("Sessão encerrada.");
+      render();
+    },
+    doClientPin: async function () {
+      var slug = String(($("c-slug") || {}).value || "").trim();
+      var gs = parseInt(($("c-gs") || {}).value, 10);
+      var pin = String(($("c-pin") || {}).value || "").trim();
+      if (!slug || !gs || pin.length !== 4) {
+        portalErr = "Informe o código da barraca, número do guarda-sol e PIN de 4 dígitos.";
+        render();
+        return;
+      }
+      busyMsg = "Localizando sua comanda..."; portalErr = ""; render();
+      var res = await window.PraiaCloud.clientEnterByPin(slug, gs, pin);
+      busyMsg = "";
+      if (res && res.ok && res.tok) {
+        await enterClientCloud(res.tok);
+      } else {
+        portalErr = (res && res.error) || "Comanda não encontrada.";
+        render();
+      }
+    },
+    retryQueue: async function () {
+      var sent = await window.PraiaCloud.flushOfflineQueue();
+      toast(sent > 0 ? sent + " envio(s) sincronizado(s)!" : "Ainda sem sinal ou fila vazia.");
+      if (appMode === "client_cloud") refreshClientCloud(true);
+      render();
+    },
+    lockGestao: function () { gestaoLocked = true; view = "atendente"; toast("Gestão bloqueada por PIN."); render(); },
+    unlockGestao: function () {
+      var p = String(($("unlock-pin") || {}).value || "").trim();
+      if (p === String(cfg().pin || "1234")) { gestaoLocked = false; toast("Gestão liberada."); render(); }
+      else toast("PIN incorreto.");
+    },
+    copySlug: function () {
+      if (S.slug && navigator.clipboard) {
+        navigator.clipboard.writeText(S.slug).then(function () { toast("Código copiado: " + S.slug); }).catch(function () { toast("Código: " + S.slug); });
+      }
+    },
+    copyQrLink: function (tok) {
+      var url = window.location.origin + window.location.pathname + "?qr=" + encodeURIComponent(tok);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { toast("Link da mesa copiado!"); }).catch(function () { toast(url); });
+      }
+    },
+
+    pal: function (v) {
+      if (appMode === "client_cloud") LS.set("bp-pal-client", v);
+      else LS.set("bp-pal", v);
+      render();
+    },
+    sideGo: function (v) {
+      var parts = String(v || "").split("|");
+      var nextV = parts[0];
+      if (allowedViews().indexOf(nextV) === -1) return;
+      garcom = false;
+      view = nextV;
+      if (parts[1]) { dtab = parts[1]; estEdit = null; }
+      window.scrollTo(0, 0);
+      render();
+    },
+    setDemoRole: function (r) {
+      if (appMode !== "demo") return;
+      demoRole = r;
+      var al = allowedViews();
+      if (al.indexOf(view) === -1) view = al[0];
+      toast("Visualizando como: " + (ROLE_LABELS[r] || r));
+      render();
+    },
+    invMode: function (m) { inviteMode = m; portalErr = ""; render(); },
+    doAcceptInvite: async function () {
+      var nome = String(($("inv-nome") || {}).value || (inviteInfo && inviteInfo.nome) || "").trim();
+      var email = String(($("inv-email") || {}).value || "").trim();
+      var pass = String(($("inv-pass") || {}).value || "");
+      if (!email || pass.length < 6) {
+        portalErr = "Informe e-mail válido e senha com pelo menos 6 caracteres.";
+        render();
+        return;
+      }
+      busyMsg = inviteMode === "signup" ? "Criando seu acesso na equipe..." : "Validando convite...";
+      portalErr = "";
+      render();
+      try {
+        if (inviteMode === "signup") {
+          var data = await window.PraiaCloud.signUp(email, pass, null, null, nome);
+          if (data && data.session) {
+            await enterOwnerCloud(null, null, inviteToken, nome);
+            toast("Bem-vindo(a) à equipe!");
+          } else {
+            LS.set("pp_pending_invite", { token: inviteToken, nome: nome });
+            busyMsg = "";
+            appMode = "portal";
+            portalTab = "login";
+            toast("Conta criada! Confirme o e-mail e faça login para entrar na barraca.");
+            render();
+          }
+        } else {
+          await window.PraiaCloud.signIn(email, pass);
+          await enterOwnerCloud(null, null, inviteToken, nome);
+          toast("Convite aceito! Bem-vindo(a) à equipe.");
+        }
+      } catch (err) {
+        busyMsg = "";
+        portalErr = String(err && err.message ? err.message : err);
+        render();
+      }
+    },
+    createInvite: async function () {
+      var nome = String(($("eq-nome") || {}).value || "").trim();
+      var role = ($("eq-role") || {}).value || "atendente";
+      var email = String(($("eq-email") || {}).value || "").trim().toLowerCase();
+      if (!nome) { toast("Informe o nome da pessoa."); return; }
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.createInvite(S.barraca_id, { nome: nome, role: role, email: email || null });
+          toast("Convite criado! Copie ou envie no WhatsApp.");
+          await refreshOwnerCloud(false);
+        } catch (err) {
+          toast("Erro ao criar convite: " + (err.message || err));
+        }
+        return;
+      }
+      S.convites = [{ id: uid(), token: "demo" + uid(), nome: nome, role: role, email: email || null, created_at: new Date().toISOString() }].concat(S.convites || []);
+      toast("Convite criado (Demo)!");
+      saveDemo();
+    },
+    copyInviteLink: function (tok) {
+      var url = window.location.origin + window.location.pathname + "?convite=" + encodeURIComponent(tok);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { toast("Link de convite copiado!"); }).catch(function () { toast(url); });
+      } else {
+        toast(url);
+      }
+    },
+    deleteInvite: async function (id) {
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.deleteInvite(id);
+          toast("Convite revogado.");
+          await refreshOwnerCloud(false);
+        } catch (err) { toast("Erro: " + (err.message || err)); }
+        return;
+      }
+      S.convites = (S.convites || []).filter(function (c) { return c.id !== id; });
+      toast("Convite revogado.");
+      saveDemo();
+    },
+    removeMember: async function (id) {
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.removeMember(id);
+          toast("Acesso removido da equipe.");
+          await refreshOwnerCloud(false);
+        } catch (err) { toast("Erro: " + (err.message || err)); }
+        return;
+      }
+      S.membros = (S.membros || []).filter(function (m) { return m.id !== id; });
+      toast("Membro removido (Demo).");
+      saveDemo();
+    },
+    palDef: async function (v) {
+      LS.set("bp-pal", v);
+      cfg().pal = v;
+      if (appMode === "owner_cloud") {
+        try { await window.PraiaCloud.updateBarraca(S.barraca_id, { pal: v }); } catch (e) { toast("Erro: " + e.message); }
+      }
+      toast("Cor padrão: " + PALN[v]);
+      saveDemo();
+    },
+    goC: function (v) { tabC = v; window.scrollTo(0, 0); render(); },
+    tab: function (v) { tab = v; ocom = tab === "com" ? ocom : null; canc = null; trans = null; pagar = null; render(); },
+    kt: function (v) { ktab = v; render(); },
+    dtab: function (v) { dtab = v; estEdit = null; render(); },
+    per: function (v) { periodoDias = Number(v); diaSel = null; render(); },
+    dia: function (v) { diaSel = diaSel === v ? null : v; render(); },
+    limparDia: function () { diaSel = null; render(); },
+    efil: function (v) { efil = v; render(); },
+    estOpen: function (v) { estEdit = estEdit === v ? null : v; render(); },
+    estClose: function () { estEdit = null; render(); },
+    estSalvar: async function (v) {
+      var it = menuById(v);
+      var tipo = ($("etipo") || {}).value || "entrada";
+      var q = parseInt(($("eqtd") || {}).value, 10);
+      if (!it || isNaN(q) || q < 0 || (tipo !== "ajuste" && q === 0)) { toast("Informe uma quantidade válida."); return; }
+      var antes = it.estoque || 0, novoEst = antes, delta = 0, obs = "Ajuste";
+      if (tipo === "entrada") { novoEst = antes + q; delta = q; obs = "Compra"; }
+      else if (tipo === "perda") { var perda = Math.min(q, antes); novoEst = antes - perda; delta = -perda; obs = "Perda/quebra"; }
+      else { novoEst = q; delta = q - antes; obs = "Contagem"; }
+      it.estoque = novoEst;
+      estEdit = null;
+      if (appMode === "owner_cloud") {
+        try { await window.PraiaCloud.updateMenuItemStock(S.barraca_id, it, novoEst, tipo, delta, obs); await refreshOwnerCloud(true); }
+        catch (e) { toast("Erro ao salvar estoque: " + e.message); return; }
+      } else {
+        logEstLocal(it, tipo, delta, obs);
+      }
+      toast("Estoque de " + it.nome + ": " + novoEst);
+      saveDemo();
+    },
+    reporSug: async function () {
+      var n = 0;
+      for (var i = 0; i < cfg().menu.length; i++) {
+        var m = cfg().menu[i];
+        if (estSt(m) !== "ok") {
+          var q = Math.max(1, Math.ceil((m.minimo || 0) * 2 - m.estoque));
+          m.estoque += q;
+          if (appMode === "owner_cloud") await window.PraiaCloud.updateMenuItemStock(S.barraca_id, m, m.estoque, "entrada", q, "Reposição sugerida");
+          else logEstLocal(m, "entrada", q, "Reposição sugerida");
+          n++;
+        }
+      }
+      if (appMode === "owner_cloud") await refreshOwnerCloud(true);
+      toast(n + " item(ns) repostos.");
+      saveDemo();
+    },
+    cat: function (v) { cat = v; busca = ""; render(); },
+    mais: function (v) {
+      var it = menuById(v), q = cart[v] || 0;
+      if (it && typeof it.estoque === "number" && q >= it.estoque) { toast("Só restam " + it.estoque + " de " + it.nome); return; }
+      cart[v] = q + 1; render();
+    },
+    menos: function (v) { if (cart[v]) { cart[v]--; if (!cart[v]) { delete cart[v]; delete divSet[v]; } } render(); },
+    dvd: function (v) { divSet[v] = !divSet[v]; render(); },
+    abrirRevisao: function () {
+      var n = Object.values(cart).reduce(function (a, b) { return a + b; }, 0);
+      if (!n) return;
+      reviewOpen = true;
+      render();
+    },
+    fecharRevisao: function () { reviewOpen = false; render(); },
+    sairMesa: function () {
+      cart = {}; divSet = {};
+      if (appMode === "client_cloud") {
+        stopClientPolling();
+        clientTok = null; clientCloudData = null;
+        if (window.history && window.history.replaceState) window.history.replaceState({}, "", window.location.pathname);
+        appMode = "portal"; portalTab = "cliente_pin";
+        render();
+      } else {
+        activeComId = null; render();
+      }
+    },
+    abreComCli: function (cid) {
+      if (appMode === "owner_cloud") {
+        var c = S.com[cid];
+        if (c && c.tok) {
+          var url = window.location.origin + window.location.pathname + "?qr=" + encodeURIComponent(c.tok);
+          window.open(url, "_blank");
+        }
+      } else {
+        activeComId = cid; view = "cliente"; tabC = "ini"; render();
+      }
+    },
+    abreDiretoGs: function (n) {
+      var num = Number(n);
+      if (!num || aberta(num)) return;
+      var id = uid();
+      S.com[id] = { id: id, gs: num, aberta: true, abertaEm: Date.now(), tok: uid(), pin: String(1000 + Math.floor(Math.random() * 9000)), pess: {}, pagos: [], ch: {} };
+      activeComId = id; view = "cliente"; toast("Comanda GS " + num + " aberta!"); saveDemo();
+    },
+    entrar: function () {
+      var g = Number(($("egs") || {}).value), p = String(($("epin") || {}).value || "").trim();
+      var c = Object.values(S.com).find(function (x) { return x.aberta && Number(x.gs) === g && x.pin === p; });
+      if (!c) { var err = $("e-pin"); if (err) err.textContent = "Guarda-sol ou PIN incorreto."; return; }
+      activeComId = c.id; view = "cliente"; tabC = "ini"; render();
+    },
+    entrarP: async function () {
+      var n = String(($("pn") || {}).value || draftGuestNome || "").trim(), f = dig(($("fone") || {}).value || draftGuestFone);
+      var err = $("e-fone");
+      if (!n) { if (err) err.textContent = "Digite seu nome ou apelido."; return; }
+      if (f.length < 10 || f.length > 11) { if (err) err.textContent = "Digite o celular com DDD (10 ou 11 dígitos)."; return; }
+      if (appMode === "client_cloud") {
+        var res = await window.PraiaCloud.clientRegisterGuest(clientTok, n, f);
+        if (res && res.ok) {
+          draftGuestNome = "";
+          draftGuestFone = "";
+          LS.set("bp-pid-" + clientTok, res.pid);
+          await refreshClientCloud(false);
+          toast("Bem-vindo(a), " + n + "!");
+        } else if (err) {
+          err.textContent = (res && res.error) || "Erro ao registrar.";
+        }
+        return;
+      }
+      var com = S.com[activeComId];
+      if (!com) return;
+      draftGuestNome = "";
+      draftGuestFone = "";
+      LS.set("bp-pid", f);
+      com.pess = com.pess || {};
+      com.pess[f] = com.pess[f] || { id: f, nome: n, fone: f };
+      saveDemo();
+    },
+    trocaP: function () {
+      draftGuestNome = "";
+      draftGuestFone = "";
+      if (appMode === "client_cloud") LS.set("bp-pid-" + clientTok, null);
+      else LS.set("bp-pid", "");
+      render();
+    },
+    addP: async function (v) {
+      var c = S.com[v], n = String(($("gnome") || {}).value || "").trim();
+      if (!c || !n) { toast("Digite o apelido"); return; }
+      var id = "g" + uid(); gsel = id;
+      c.pess = c.pess || {}; c.pess[id] = { id: id, nome: n, fone: "" };
+      if (appMode === "owner_cloud") {
+        await window.PraiaCloud.updateComanda(c.id, { pess: c.pess });
+        await refreshOwnerCloud(true);
+      } else saveDemo();
+    },
+    enviar: async function () {
+      var obsVal = String(($("ped-obs") || {}).value != null ? ($("ped-obs") || {}).value : draftOrderObs || "").trim().slice(0, 240);
+      if (appMode === "client_cloud") {
+        var comC = clientCloudData && clientCloudData.comanda;
+        var pidC = LS.get("bp-pid-" + clientTok);
+        if (!comC || !pidC) return;
+        var payloadItems = [];
+        for (var idC in cart) {
+          if (cart[idC] > 0) payloadItems.push({ mid: idC, q: cart[idC], d: divSet[idC] ? 1 : 0 });
+        }
+        if (!payloadItems.length) return;
+        var res = await window.PraiaCloud.clientPlaceOrder(clientTok, pidC, payloadItems, obsVal);
+        if (res && res.ok) {
+          cart = {}; divSet = {}; reviewOpen = false; draftOrderObs = ""; tabC = "com";
+          if (res.queued) toast("Sem sinal 4G: pedido salvo na fila e será enviado ao reconectar!");
+          else { toast("Pedido enviado para a barraca!"); await refreshClientCloud(true); }
+          render();
+        } else {
+          toast((res && res.error) || "Erro ao enviar pedido.");
+        }
+        return;
+      }
+
+      var com = garcom ? S.com[lid] : S.com[activeComId];
+      if (!com || !com.aberta) return;
+      var pid = garcom ? ($("gpid") || {}).value : LS.get("bp-pid");
+      var pe = (com.pess || {})[pid];
+      if (!pe) { toast("Informe ou selecione a pessoa do pedido."); return; }
+      var itens = [];
+      for (var id in cart) {
+        var q = cart[id], m = menuById(id);
+        if (!m || !q) continue;
+        if (typeof m.estoque === "number" && q > m.estoque) { toast("Estoque insuficiente: " + m.nome); return; }
+        itens.push({ mid: m.id, n: m.nome, p: m.preco, custo: m.custo || 0, q: q, d: divSet[id] ? 1 : 0, s: "novo", set: m.set });
+      }
+      if (!itens.length) return;
+
+      if (appMode === "owner_cloud") {
+        try {
+          for (var j = 0; j < itens.length; j++) {
+            var mObj = menuById(itens[j].mid);
+            if (mObj) {
+              mObj.estoque = Math.max(0, mObj.estoque - itens[j].q);
+              await window.PraiaCloud.updateMenuItemStock(S.barraca_id, mObj, mObj.estoque, "venda", -itens[j].q, "GS " + com.gs);
+            }
+          }
+          await window.PraiaCloud.createWaiterOrder(S.barraca_id, com, pid, pe.nome, itens, obsVal);
+          cart = {}; divSet = {}; reviewOpen = false; draftOrderObs = ""; garcom = false; view = "atendente"; tab = "com"; ocom = com.id;
+          beep(false);
+          toast("Pedido lançado na nuvem!");
+          await refreshOwnerCloud(true);
+        } catch (err) { toast("Erro ao lançar pedido: " + err.message); }
+        return;
+      }
+
+      itens.forEach(function (it) {
+        var m = menuById(it.mid);
+        if (m && typeof m.estoque === "number") {
+          m.estoque = Math.max(0, m.estoque - it.q);
+          logEstLocal(m, "venda", -it.q, "GS " + com.gs);
+        }
+      });
+      var pidNew = uid();
+      S.ped[pidNew] = { id: pidNew, com: com.id, gs: com.gs, pid: pid, pn: pe.nome, obs: obsVal, itens: itens, em: Date.now(), por: garcom ? "garçom" : "cliente" };
+      cart = {}; divSet = {}; reviewOpen = false; draftOrderObs = "";
+      beep(false);
+      toast("Pedido enviado para a barraca!");
+      if (garcom) { garcom = false; view = "atendente"; tab = "com"; ocom = com.id; }
+      else { tabC = "com"; }
+      saveDemo();
+    },
+    chama: async function (t) {
+      if (appMode === "client_cloud") {
+        var pidC = LS.get("bp-pid-" + clientTok);
+        var res = await window.PraiaCloud.clientCallService(clientTok, pidC, t);
+        if (res && res.ok) {
+          toast(res.queued ? "Sem sinal: chamado salvo e será enviado ao reconectar!" : (t === "conta" ? "Conta pedida ao garçom!" : "Garçom chamado!"));
+          if (!res.queued) await refreshClientCloud(true);
+          render();
+        }
+        return;
+      }
+      var com = S.com[activeComId];
+      if (!com) return;
+      com.ch = com.ch || {};
+      var pe = (com.pess || {})[LS.get("bp-pid")];
+      com.ch[t] = { em: Date.now(), nome: pe ? pe.nome : "" };
+      toast(t === "conta" ? "Conta pedida ao garçom!" : "Garçom chamado!");
+      saveDemo();
+    },
+    atendido: async function (v) {
+      var parts = v.split("|"), c = S.com[parts[0]];
+      if (c && c.ch) {
+        delete c.ch[parts[1]];
+        if (appMode === "owner_cloud") { await window.PraiaCloud.updateComanda(c.id, { ch: c.ch }); await refreshOwnerCloud(true); }
+        toast("Chamado atendido.");
+        saveDemo();
+      }
+    },
+    ocom: function (v) { ocom = ocom === v ? null : v; pagar = null; trans = null; canc = null; render(); },
+    abre: async function () {
+      var n = Number(($("ags") || {}).value);
+      if (!n || aberta(n)) { toast("Guarda-sol ocupado"); return; }
+      var pin = String(1000 + Math.floor(Math.random() * 9000));
+      if (appMode === "owner_cloud") {
+        try {
+          var created = await window.PraiaCloud.openComanda(S.barraca_id, n, pin);
+          qrSel = created.id; ocom = created.id;
+          toast("Comanda GS " + n + " aberta! PIN " + pin);
+          await refreshOwnerCloud(true);
+        } catch (err) { toast("Erro ao abrir comanda: " + err.message); }
+        return;
+      }
+      var id = uid();
+      S.com[id] = { id: id, gs: n, aberta: true, abertaEm: Date.now(), tok: uid(), pin: pin, pess: {}, pagos: [], ch: {} };
+      qrSel = id; ocom = id; toast("Comanda GS " + n + " aberta!"); saveDemo();
+    },
+    fecharVazia: async function (cid) {
+      var c = S.com[cid];
+      if (!c) return;
+      c.aberta = false;
+      if (appMode === "owner_cloud") {
+        await window.PraiaCloud.updateComanda(cid, { aberta: false, fechada_em: new Date().toISOString() });
+        ocom = null; qrSel = null;
+        toast("Mesa GS " + c.gs + " liberada.");
+        await refreshOwnerCloud(true);
+        return;
+      }
+      if (activeComId === cid) activeComId = null;
+      if (ocom === cid) ocom = null;
+      if (qrSel === cid) qrSel = null;
+      toast("Comanda do GS " + c.gs + " encerrada e guarda-sol liberado.");
+      saveDemo();
+    },
+    qr: function (v) { qrSel = qrSel === v ? null : v; render(); },
+    entrega: async function (v) {
+      var peds = pedsDe(v);
+      for (var i = 0; i < peds.length; i++) {
+        var changed = false;
+        peds[i].itens.forEach(function (it) { if (!it.x && it.s === "pronto") { it.s = "entregue"; changed = true; } });
+        if (changed && appMode === "owner_cloud") await window.PraiaCloud.updatePedido(peds[i].id, { itens: peds[i].itens });
+      }
+      if (appMode === "owner_cloud") await refreshOwnerCloud(true);
+      toast("Itens entregues (E)");
+      saveDemo();
+    },
+    ciclaSt: async function (v) {
+      var parts = v.split("|"), p = S.ped[parts[0]], it = p && p.itens[Number(parts[1])];
+      if (!it || it.x) return;
+      if ((it.s || "novo") === "novo") it.s = "pronto";
+      else if (it.s === "pronto") it.s = "entregue";
+      else it.s = "novo";
+      if (appMode === "owner_cloud") { await window.PraiaCloud.updatePedido(p.id, { itens: p.itens }); await refreshOwnerCloud(true); }
+      else saveDemo();
+    },
+    prontoB: async function (v) {
+      var parts = v.split("|"), p = S.ped[parts[0]], s = parts[1];
+      if (!p) return;
+      p.ph = Date.now();
+      p.itens.forEach(function (i) { if (isNovo(i) && sOf(i) === s) i.s = "pronto"; });
+      if (appMode === "owner_cloud") {
+        await window.PraiaCloud.updatePedido(p.id, { itens: p.itens, pronto_em: new Date().toISOString() });
+        await refreshOwnerCloud(true);
+      }
+      toast(sectorLabel(s) + " marcado como pronto!");
+      saveDemo();
+    },
+    pedeX: function (v) { canc = v; render(); },
+    naoX: function () { canc = null; render(); },
+    okX: async function () {
+      var parts = canc.split("|"), p = S.ped[parts[0]], it = p && p.itens[Number(parts[1])];
+      var m = ($("cmot") || {}).value || "Cancelado";
+      if (it && !it.x) {
+        it.x = 1; it.xm = m;
+        if (appMode === "owner_cloud") {
+          await window.PraiaCloud.updatePedido(p.id, { itens: p.itens });
+          if (m !== "Item em falta") {
+            var mm = menuById(it.mid);
+            if (mm) await window.PraiaCloud.updateMenuItemStock(S.barraca_id, mm, mm.estoque + it.q, "estorno", it.q, "Cancelamento");
+          }
+          canc = null; toast("Item cancelado."); await refreshOwnerCloud(true); return;
+        }
+        if (m !== "Item em falta") {
+          var mm2 = menuById(it.mid);
+          if (mm2 && typeof mm2.estoque === "number") { mm2.estoque += it.q; logEstLocal(mm2, "estorno", it.q, "Cancelamento"); }
+        }
+        toast("Item cancelado.");
+      }
+      canc = null; saveDemo();
+    },
+    pedeTrans: function (v) { trans = v; render(); },
+    naoTrans: function () { trans = null; render(); },
+    transfere: async function (v) {
+      var c = S.com[v], n = Number(($("tgs") || {}).value);
+      if (!c || !n || aberta(n)) { toast("Guarda-sol inválido ou ocupado"); return; }
+      c.gs = n;
+      var ps = pedsDe(v);
+      ps.forEach(function (p) { p.gs = n; });
+      if (appMode === "owner_cloud") {
+        await window.PraiaCloud.updateComanda(c.id, { gs: n });
+        for (var i = 0; i < ps.length; i++) await window.PraiaCloud.updatePedido(ps[i].id, { gs: n });
+        trans = null; toast("Transferido para GS " + n); await refreshOwnerCloud(true); return;
+      }
+      trans = null; toast("Transferido para GS " + n); saveDemo();
+    },
+    lancarGarcom: function (cid) { garcom = true; lid = cid; cart = {}; divSet = {}; view = "atendente"; render(); },
+    pmais: function () { pdv = Math.min(pdv + 1, 20); render(); },
+    pmenos: function () { pdv = Math.max(pdv - 1, 1); render(); },
+    pedePag: function (v) { pagar = v; pdv = 1; pagMetodo = "pix"; pagTaxa10 = true; render(); },
+    naoPag: function () { pagar = null; render(); },
+    setPagMetodo: function (v) { pagMetodo = v; render(); },
+    toggleTaxa10: function () { pagTaxa10 = !pagTaxa10; render(); },
+    paga: async function () {
+      var parts = pagar.split("|"), cid = parts[0], w = parts[1], c = S.com[cid];
+      if (!c) return;
+      var r = calc(c), ids = w === "all" ? r.pend : [w], em = Date.now(), valorPago = 0;
+      c.pagos = c.pagos || [];
+      ids.forEach(function (k) {
+        var d = r.dev[k];
+        if (d) {
+          var base = Math.round(d.tot * 100) / 100;
+          var tx = pagTaxa10 ? Math.round(base * 10) / 100 : 0;
+          var v = Math.round((base + tx) * 100) / 100;
+          valorPago += v;
+          c.pagos.push({ pid: k, nome: c.pess[k].nome, valor: v, own: d.own, div: d.div, taxa: tx, em: em, nd: pdv });
+        }
+      });
+      var fim = Object.keys(c.pess || {}).every(function (k) { return c.pagos.some(function (x) { return x.pid === k; }); });
+      var itensHist = [];
+      pedsDe(cid).forEach(function (p) {
+        p.itens.forEach(function (i) {
+          if (i.x) return;
+          var mm = menuById(i.mid);
+          itensHist.push({ nome: i.n, cat: mm ? mm.cat : "Outros", qtd: i.q, preco: i.p, custo: i.custo || 0 });
+        });
+      });
+      var sub = totCom(cid);
+      var taxaTotal = Math.round((c.pagos || []).reduce(function (a, x) { return a + (x.taxa || 0); }, 0) * 100) / 100;
+
+      if (appMode === "owner_cloud") {
+        await window.PraiaCloud.updateComanda(c.id, {
+          pagos: c.pagos,
+          aberta: !fim,
+          fechada_em: fim ? new Date().toISOString() : null
+        });
+        if (fim && sub > 0) {
+          await window.PraiaCloud.insertSaleHistory(S.barraca_id, {
+            comandaId: c.id, gs: c.gs, clienteNome: (Object.values(c.pess)[0] || {}).nome || "Cliente",
+            subtotal: sub, taxa: taxaTotal, total: Math.round((sub + taxaTotal) * 100) / 100,
+            pagamento: pagMetodo, itens: itensHist
+          });
+        }
+        pagar = null; pdv = 1;
+        toast(fim ? "Conta fechada · " + brl(valorPago) : "Pagamento parcial registrado.");
+        await refreshOwnerCloud(true);
+        return;
+      }
+
+      if (fim) {
+        c.aberta = false; c.fechadaEm = em;
+        if (sub > 0) {
+          S.historico = [{ id: uid(), gs: c.gs, clienteNome: (Object.values(c.pess)[0] || {}).nome || "Cliente", subtotal: sub, taxa: taxaTotal, total: Math.round((sub + taxaTotal) * 100) / 100, pagamento: pagMetodo, fechadaEm: em, itens: itensHist }].concat(S.historico || []);
+        }
+      }
+      pagar = null; pdv = 1;
+      toast(fim ? "Conta fechada · " + brl(valorPago) : "Pagamento parcial registrado.");
+      saveDemo();
+    },
+    som: function () { LS.set("bp-som", LS.get("bp-som") === false); render(); },
+    testaSom: function () { beep(true); toast("Alerta sonoro disparado!"); },
+    kf: function (v) { kfil = v; render(); },
+    salvaCfg: async function () {
+      var oldNome = cfg().nome;
+      var oldSlug = S.slug || "";
+      var nome = String(($("cnome") || {}).value || "").trim() || "Barraca Sol & Mar";
+      var gs = Math.max(1, Math.min(100, parseInt(($("cgs") || {}).value, 10) || 20));
+      var pin = dig(($("cpin") || {}).value).slice(0, 4) || "1234";
+      var rawSlug = String(($("cslug") || {}).value || "").trim();
+      var nextSlug = (!rawSlug || (nome !== oldNome && rawSlug === oldSlug)) ? slugify(nome) : slugify(rawSlug);
+      cfg().nome = nome; cfg().gs = gs; cfg().pin = pin.padStart(4, "0");
+      S.slug = nextSlug;
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.updateBarraca(S.barraca_id, { nome: nome, slug: nextSlug, gs_count: gs, staff_pin: cfg().pin });
+        } catch (err) {
+          nextSlug = nextSlug.slice(0, 24) + "-" + Math.random().toString(36).slice(2, 6);
+          S.slug = nextSlug;
+          await window.PraiaCloud.updateBarraca(S.barraca_id, { nome: nome, slug: nextSlug, gs_count: gs, staff_pin: cfg().pin });
+        }
+        await refreshOwnerCloud(false);
+      }
+      toast("Barraca salva! Código: " + nextSlug);
+      saveDemo();
+    },
+    adminCat: function (v) { adminCatFilter = v || "Todas"; render(); },
+    toggleNewCat: function () {
+      var box = $("box-new-cat");
+      if (!box) return;
+      box.hidden = !box.hidden;
+      if (!box.hidden) { var el = $("icat-new"); if (el) el.focus(); }
+    },
+    toggleNewSec: function () {
+      var box = $("box-new-sec");
+      if (!box) return;
+      box.hidden = !box.hidden;
+      if (!box.hidden) { var el = $("iset-new"); if (el) el.focus(); }
+    },
+    addCustomCat: function () {
+      var inp = $("icat-new"), val = String((inp || {}).value || "").trim();
+      if (!val) { toast("Digite o nome da nova categoria."); return; }
+      if (customCats.indexOf(val) === -1) { customCats.push(val); LS.set("pp_custom_cats", customCats); }
+      draftItemCat = val;
+      var sel = $("icat");
+      if (sel) {
+        var exists = Array.from(sel.options).some(function (o) { return o.value === val; });
+        if (!exists) {
+          var opt = document.createElement("option");
+          opt.value = val; opt.textContent = val;
+          sel.insertBefore(opt, sel.options[sel.options.length - 1]);
+        }
+        sel.value = val;
+      }
+      if (inp) inp.value = "";
+      var box = $("box-new-cat"); if (box) box.hidden = true;
+      toast("Categoria criada: " + val);
+    },
+    addCustomSec: function () {
+      var inp = $("iset-new"), val = String((inp || {}).value || "").trim();
+      if (!val) { toast("Digite o nome do novo setor."); return; }
+      if (customSectors.indexOf(val) === -1) { customSectors.push(val); LS.set("pp_custom_sectors", customSectors); }
+      draftItemSec = val;
+      var sel = $("iset");
+      if (sel) {
+        var exists = Array.from(sel.options).some(function (o) { return o.value === val; });
+        if (!exists) {
+          var opt = document.createElement("option");
+          opt.value = val; opt.textContent = val;
+          sel.insertBefore(opt, sel.options[sel.options.length - 1]);
+        }
+        sel.value = val;
+      }
+      if (inp) inp.value = "";
+      var box = $("box-new-sec"); if (box) box.hidden = true;
+      toast("Setor criado: " + val);
+    },
+    edita: function (v) { editId = v; newCatOpen = false; newSecOpen = false; render(); },
+    cancelaEd: function () { editId = null; newCatOpen = false; newSecOpen = false; render(); },
+    salvaItem: async function () {
+      var n = String(($("inome") || {}).value || "").trim();
+      var ds = String(($("idesc") || {}).value || "").trim();
+      var k = ($("icat") || {}).value || "Bebidas";
+      if (k === "__new__") {
+        k = String(($("icat-new") || {}).value || "").trim();
+        if (!k) { toast("Digite o nome da nova categoria."); return; }
+      }
+      if (allCategories().indexOf(k) === -1) { customCats.push(k); LS.set("pp_custom_cats", customCats); }
+      var st = ($("iset") || {}).value || "coz";
+      if (st === "__new__") {
+        st = String(($("iset-new") || {}).value || "").trim();
+        if (!st) { toast("Digite o nome do novo setor."); return; }
+      }
+      if (st !== "bar" && st !== "coz" && customSectors.indexOf(st) === -1) { customSectors.push(st); LS.set("pp_custom_sectors", customSectors); }
+      var p = parseFloat(String(($("ipreco") || {}).value || "").replace(",", "."));
+      var cu = parseFloat(String(($("icusto") || {}).value || "").replace(",", ".")) || 0;
+      var es = Math.max(0, parseInt(($("iest") || {}).value, 10) || 0);
+      var mn = Math.max(0, parseInt(($("imin") || {}).value, 10) || 0);
+      if (!n || !(p > 0)) { toast("Preencha nome e preço válido."); return; }
+
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.saveMenuItem(S.barraca_id, { id: editId, nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn }, !!editId);
+          editId = null; newCatOpen = false; newSecOpen = false; draftItemCat = k; draftItemSec = st;
+          toast("Cardápio atualizado!"); await refreshOwnerCloud(false);
+        } catch (err) { toast("Erro: " + err.message); }
+        return;
+      }
+
+      if (editId) {
+        var ant = menuById(editId), antes = ant ? ant.estoque : es;
+        cfg().menu = cfg().menu.map(function (i) { return i.id === editId ? { id: i.id, nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn } : i; });
+        if (es !== antes) logEstLocal({ id: editId, nome: n, estoque: es }, "ajuste", es - antes, "Edição do item");
+        editId = null;
+      } else {
+        var novo = { id: uid(), nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn };
+        cfg().menu.push(novo);
+        if (es > 0) logEstLocal(novo, "entrada", es, "Estoque inicial");
+      }
+      newCatOpen = false; newSecOpen = false; draftItemCat = k; draftItemSec = st;
+      toast("Cardápio atualizado!"); saveDemo();
+    },
+    remove: async function (v) {
+      if (appMode === "owner_cloud") {
+        await window.PraiaCloud.softDeleteMenuItem(v);
+        if (editId === v) editId = null;
+        toast("Item removido."); await refreshOwnerCloud(true); return;
+      }
+      cfg().menu = cfg().menu.filter(function (i) { return i.id !== v; });
+      if (editId === v) editId = null;
+      toast("Item removido."); saveDemo();
+    },
+    pedeZerar: function () { zerarStep = 1; render(); },
+    naoZerar: function () { zerarStep = 0; render(); },
+    zerar: async function () {
+      if (appMode === "owner_cloud") {
+        await window.PraiaCloud.closeAllOpenComandas(S.barraca_id);
+        zerarStep = 0; toast("Comandas encerradas!"); await refreshOwnerCloud(true); return;
+      }
+      S.com = {}; S.ped = {}; zerarStep = 0; activeComId = null; toast("Comandas zeradas!"); saveDemo();
+    },
+    demo2: function () { S = createSeedData(); activeComId = "com-15"; LS.set("bp-pid", "13998129912"); diaSel = null; estEdit = null; toast("Demonstração restaurada!"); saveDemo(); }
+  };
+
+  document.addEventListener("click", function (e) {
+    if (e.target && e.target.id === "modal-review") {
+      reviewOpen = false;
+      render();
+      return;
+    }
+    var navBtn = e.target.closest("[data-nav]");
+    if (navBtn) {
+      e.preventDefault();
+      var targetV = navBtn.getAttribute("data-nav");
+      if (allowedViews().indexOf(targetV) === -1) return;
+      garcom = false;
+      view = targetV;
+      window.scrollTo(0, 0);
+      render();
+      return;
+    }
+    var actBtn = e.target.closest("[data-act]");
+    if (actBtn) {
+      e.preventDefault();
+      var fn = act[actBtn.getAttribute("data-act")];
+      if (fn) fn(actBtn.getAttribute("data-v"));
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    if (!e.target) return;
+    if (e.target.id === "pn") { draftGuestNome = e.target.value; return; }
+    if (e.target.id === "fone") { draftGuestFone = e.target.value; return; }
+    if (e.target.id === "ped-obs") { draftOrderObs = e.target.value; return; }
+    if (e.target.id === "busca") {
+      var posStart = e.target.selectionStart, posEnd = e.target.selectionEnd;
+      busca = e.target.value;
+      render();
+      var nextInput = $("busca");
+      if (nextInput) { nextInput.focus(); try { nextInput.setSelectionRange(posStart, posEnd); } catch (err) {} }
+    }
+  });
+
+  document.addEventListener("change", function (e) {
+    if (!e.target) return;
+    if (e.target.id === "icat" && e.target.value === "__new__") {
+      var bC = $("box-new-cat"); if (bC) bC.hidden = false;
+      var elC = $("icat-new"); if (elC) elC.focus();
+    } else if (e.target.id === "iset" && e.target.value === "__new__") {
+      var bS = $("box-new-sec"); if (bS) bS.hidden = false;
+      var elS = $("iset-new"); if (elS) elS.focus();
+    } else if (e.target.hasAttribute("data-member-role")) {
+      var memId = e.target.getAttribute("data-member-role");
+      var nextRole = e.target.value;
+      if (appMode === "owner_cloud") {
+        window.PraiaCloud.updateMemberRole(memId, nextRole).then(function () {
+          toast("Perfil atualizado para " + (ROLE_LABELS[nextRole] || nextRole));
+          refreshOwnerCloud(false);
+        }).catch(function (err) { toast("Erro: " + (err.message || err)); });
+      } else {
+        (S.membros || []).forEach(function (m) { if (m.id === memId) m.role = nextRole; });
+        toast("Perfil atualizado (Demo): " + (ROLE_LABELS[nextRole] || nextRole));
+        saveDemo();
+      }
+    }
+  });
+
+  var lastIsDesk = window.innerWidth >= 960;
+  window.addEventListener("resize", function () {
+    var nowDesk = window.innerWidth >= 960;
+    if (nowDesk !== lastIsDesk) {
+      lastIsDesk = nowDesk;
+      if (appMode === "owner_cloud" || appMode === "demo") render();
+    }
+  });
+
+  // ---- BOOTSTRAP: Decide rota automaticamente (Convite vs QR Cliente vs Sessão Equipe vs Portal) ----
+  async function boot() {
+    var params = new URLSearchParams(window.location.search);
+    var invTok = params.get("convite");
+    var qrTok = params.get("qr");
+
+    // 0. Link de convite da equipe (?convite=TOKEN)
+    if (invTok) {
+      inviteToken = invTok;
+      var cloudReady = window.PraiaCloud && window.PraiaCloud.isAvailable();
+      if (cloudReady) {
+        try {
+          var existingSess = await window.PraiaCloud.getSession();
+          if (existingSess) {
+            await enterOwnerCloud(null, null, invTok);
+            return;
+          }
+        } catch (e) {}
+        busyMsg = "Validando convite da equipe...";
+        appMode = "invite";
+        render();
+        inviteInfo = await window.PraiaCloud.getInvitePreview(invTok);
+        busyMsg = "";
+        inviteMode = "signup";
+        render();
+        return;
+      }
+      inviteInfo = { ok: false, error: "Sem conexão com o servidor para validar o convite." };
+      appMode = "invite";
+      render();
+      return;
+    }
+
+    // 1. Link de QR Code da mesa -> Abre travado no modo Cliente!
+    if (qrTok) {
+      // Se for token da demo local (gs15demo / gs04demo), abre demo se nuvem não encontrar
+      var okCloud = window.PraiaCloud && window.PraiaCloud.isAvailable();
+      if (okCloud) {
+        clientTok = qrTok;
+        busyMsg = "Carregando sua mesa...";
+        render();
+        var loaded = await refreshClientCloud(true);
+        busyMsg = "";
+        if (loaded) {
+          await enterClientCloud(qrTok);
+          return;
+        }
+      }
+      // Fallback para tokens da demo local
+      var demoS = loadDemoState();
+      var demoFound = Object.values(demoS.com || {}).find(function (c) { return c.aberta && c.tok === qrTok; });
+      if (demoFound) {
+        S = demoS; appMode = "demo"; view = "cliente"; activeComId = demoFound.id; LS.set("bp-pid", "");
+        render();
+        return;
+      }
+      appMode = "portal"; portalTab = "cliente_pin"; portalErr = "QR Code não encontrado ou comanda já encerrada.";
+      render();
+      return;
+    }
+
+    // 2. Verifica ação direta vinda da Landing Page (?acao=demo | cadastro | login | cliente)
+    var acao = params.get("acao");
+    if (acao === "demo") {
+      act.enterDemo();
+      return;
+    }
+
+    // 3. Verifica se já existe sessão ativa do Dono/Equipe no Supabase
+    if (window.PraiaCloud && window.PraiaCloud.isAvailable()) {
+      try {
+        var session = await window.PraiaCloud.getSession();
+        if (session) {
+          await enterOwnerCloud();
+          return;
+        }
+      } catch (e) {}
+    }
+
+    // 4. Caso contrário, exibe o Portal (Login Dono / Criar Barraca / Sou Cliente / Demo)
+    if (acao === "cadastro") portalTab = "signup";
+    else if (acao === "cliente") portalTab = "cliente_pin";
+    else portalTab = "login";
+    appMode = "portal";
+    render();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
