@@ -803,7 +803,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     return (
       '<div class="greet-bar">' +
         '<div><div class="greet-sub">Olá, ' + esc(nome || "visitante") + '</div><div class="greet-title">Bem-vindo à praia</div></div>' +
-        '<button type="button" class="greet-btn" data-act="trocaP">' + ic("users", 15) + " Trocar pessoa</button>" +
+        '<span class="chip c-e">Comanda ativa</span>' +
       "</div>"
     );
   };
@@ -1038,8 +1038,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         greetHeader(eu.nome) +
         '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Perfil</h1></div></div>" +
         '<div class="card"><h3>' + esc(eu.nome) + '</h3><p class="s" style="margin:2px 0 10px">' + (eu.fone ? "Celular final " + esc(eu.fone.slice(-4)) : "Sem celular") + "</p>" +
-        '<button type="button" class="full" data-act="trocaP">Trocar pessoa</button>' +
-        '<p class="xs" style="margin:10px 0 0">Precisa trocar de guarda-sol? Solicite diretamente ao atendente.</p></div>' +
+        '<p class="xs" style="margin:0">Seu acesso está vinculado ao seu celular para segurança da comanda. Outras pessoas da mesa entram pelo QR Code com o próprio celular. Para trocar de guarda-sol, solicite ao atendente.</p></div>' +
         '<div class="card"><h3>Pessoas da mesa</h3>' + Object.values(com.pess || {}).map(function (p) { return '<div class="r"><div class="g"><b>' + esc(p.nome) + '</b></div><span class="s">' + (p.fone ? "final " + esc(p.fone.slice(-4)) : "") + "</span></div>"; }).join("") + "</div>"
       );
     }
@@ -1120,8 +1119,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         greetHeader(eu.nome) +
         '<div class="hd2"><div><small>Guarda-Sol #' + String(com.gs).padStart(2, "0") + "</small><h1>Perfil</h1></div></div>" +
         '<div class="card"><h3>' + esc(eu.nome) + '</h3><p class="s" style="margin:2px 0 10px">' + (eu.fone ? "Celular final " + esc(eu.fone.slice(-4)) : "Sem celular") + "</p>" +
-        '<button type="button" class="full" data-act="trocaP">Trocar pessoa</button>' +
-        '<p class="xs" style="margin:10px 0 0">A troca de guarda-sol só pode ser feita pelo atendente.</p></div>' +
+        '<p class="xs" style="margin:0">Seu acesso está vinculado ao seu celular para segurança da comanda. Outras pessoas da mesa entram pelo QR Code com o próprio celular. A troca de guarda-sol só pode ser feita pelo atendente.</p></div>' +
         '<div class="card"><h3>Pessoas da mesa</h3>' + Object.values(com.pess).map(function (p) { return '<div class="r"><div class="g"><b>' + esc(p.nome) + '</b></div><span class="s">' + (p.fone ? "final " + esc(p.fone.slice(-4)) : "") + "</span></div>"; }).join("") + "</div>"
       );
     }
@@ -2182,11 +2180,29 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       }
       var com = S.com[activeComId];
       if (!com) return;
+      var myDevId = (window.PraiaCloud && typeof window.PraiaCloud.getDeviceId === "function") ? window.PraiaCloud.getDeviceId() : "demo-dev";
+      // Regra 1: bloqueia mesmo número em outro guarda-sol aberto
+      var otherOpen = Object.values(S.com || {}).find(function (c) {
+        return c.aberta && c.id !== com.id && c.pess && c.pess[f];
+      });
+      if (otherOpen) {
+        if (err) err.textContent = "Este celular já está ativo no Guarda-Sol #" + String(otherOpen.gs).padStart(2, "0") + ". Se trocou de mesa, solicite a transferência ao atendente.";
+        return;
+      }
+      // Regra 2: bloqueia mesmo número no mesmo guarda-sol se for outro aparelho
+      com.pess = com.pess || {};
+      if (com.pess[f]) {
+        var existingDev = com.pess[f].device_id || "";
+        if (!existingDev || existingDev !== myDevId) {
+          if (err) err.textContent = "Este celular já está cadastrado neste guarda-sol. Cada pessoa deve se cadastrar com seu próprio número.";
+          return;
+        }
+      }
       draftGuestNome = "";
       draftGuestFone = "";
       LS.set("bp-pid", f);
-      com.pess = com.pess || {};
-      com.pess[f] = com.pess[f] || { id: f, nome: n, fone: f };
+      com.pess[f] = com.pess[f] || { id: f, nome: n, fone: f, device_id: myDevId };
+      toast("Bem-vindo(a), " + n + "!");
       saveDemo();
     },
     trocaP: function () {
