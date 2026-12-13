@@ -260,6 +260,7 @@
           pid: p.pid,
           pn: p.pn,
           por: p.por,
+          obs: p.obs || "",
           em: new Date(p.em).getTime(),
           ph: p.pronto_em ? new Date(p.pronto_em).getTime() : null,
           itens: Array.isArray(p.itens) ? p.itens : []
@@ -321,7 +322,7 @@
         nome: bar.nome,
         gs: Number(bar.gs_count || 20),
         pin: String(bar.staff_pin || "1234").trim(),
-        pal: bar.pal || "3",
+        pal: bar.pal || "4",
         menu: menu
       },
       com: comMap,
@@ -335,14 +336,17 @@
 
   // ---- Gestão de Equipe (somente Dono) ----
 
-  async function createInvite(barracaId, nome, email, role) {
+  async function createInvite(barracaId, nomeOrOpts, emailArg, roleArg) {
     var client = initClient();
     var session = await getSession();
+    var nome = (nomeOrOpts && typeof nomeOrOpts === "object") ? nomeOrOpts.nome : nomeOrOpts;
+    var email = (nomeOrOpts && typeof nomeOrOpts === "object") ? nomeOrOpts.email : emailArg;
+    var role = (nomeOrOpts && typeof nomeOrOpts === "object") ? nomeOrOpts.role : roleArg;
     var res = await client.from("barraca_convites").insert({
       barraca_id: barracaId,
       nome: String(nome || "").trim(),
       email: String(email || "").trim().toLowerCase(),
-      role: role,
+      role: role || "atendente",
       created_by: session && session.user ? session.user.id : null
     }).select().single();
     if (res.error) throw res.error;
@@ -468,18 +472,25 @@
     if (res.error) throw res.error;
   }
 
-  async function createWaiterOrder(barracaId, comanda, pid, pn, itens) {
+  async function createWaiterOrder(barracaId, comanda, pid, pn, itens, obs) {
     var client = initClient();
-    var res = await client.from("pedidos").insert({
+    var cleanObs = String(obs || "").trim().slice(0, 240);
+    var row = {
       barraca_id: barracaId,
       comanda_id: comanda.id,
       gs: comanda.gs,
       pid: pid,
       pn: pn,
       por: "garçom",
+      obs: cleanObs,
       idempotency_key: genIdempotencyKey(),
       itens: itens
-    }).select().single();
+    };
+    var res = await client.from("pedidos").insert(row).select().single();
+    if (res.error && String(res.error.message || "").indexOf("obs") !== -1) {
+      delete row.obs;
+      res = await client.from("pedidos").insert(row).select().single();
+    }
     if (res.error) throw res.error;
     return res.data;
   }
@@ -542,9 +553,29 @@
     return res.data;
   }
 
-  async function clientPlaceOrder(tok, pid, items) {
+  async function rpcPlaceOrderSafe(client, params) {
+    var res = await client.rpc("client_place_order", {
+      p_tok: params.tok,
+      p_pid: params.pid,
+      p_items: params.items,
+      p_idempotency_key: params.idempotencyKey,
+      p_obs: params.obs || ""
+    });
+    if (res.error && String(res.error.message || "").indexOf("client_place_order") !== -1) {
+      res = await client.rpc("client_place_order", {
+        p_tok: params.tok,
+        p_pid: params.pid,
+        p_items: params.items,
+        p_idempotency_key: params.idempotencyKey
+      });
+    }
+    return res;
+  }
+
+  async function clientPlaceOrder(tok, pid, items, obs) {
     var key = genIdempotencyKey();
-    var payload = { type: "order", tok: tok, pid: pid, items: items, idempotencyKey: key, createdAt: Date.now() };
+    var cleanObs = String(obs || "").trim().slice(0, 240);
+    var payload = { type: "order", tok: tok, pid: pid, items: items, obs: cleanObs, idempotencyKey: key, createdAt: Date.now() };
     var client = initClient();
 
     if (!client || !navigator.onLine) {
@@ -555,12 +586,7 @@
     }
 
     try {
-      var res = await client.rpc("client_place_order", {
-        p_tok: tok,
-        p_pid: pid,
-        p_items: items,
-        p_idempotency_key: key
-      });
+      var res = await rpcPlaceOrderSafe(client, payload);
       if (res.error) {
         if (isNetworkError(res.error)) {
           var q2 = loadQueue();
@@ -629,12 +655,7 @@
       var job = queue[i];
       try {
         if (job.type === "order") {
-          var r1 = await client.rpc("client_place_order", {
-            p_tok: job.tok,
-            p_pid: job.pid,
-            p_items: job.items,
-            p_idempotency_key: job.idempotencyKey
-          });
+          var r1 = await rpcPlaceOrderSafe(client, job);
           if (r1.error && isNetworkError(r1.error)) remaining.push(job);
           else sentCount++;
         } else if (job.type === "call") {
