@@ -70,6 +70,14 @@ textarea{min-height:76px;padding:10px 12px;resize:vertical}
 .rev-hd{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rev-body{padding:14px 18px;overflow-y:auto;flex:1}
 .rev-foot{padding:12px 18px 16px;border-top:1px solid var(--line);background:var(--card)}
+.upsell-card{margin:12px 0 6px;padding:12px 13px;border-radius:16px;background:linear-gradient(135deg,#EFF6FF 0%,#F0F9FF 100%);border:1.5px solid #93C5FD}
+.upsell-card.applied{background:var(--green-soft);border-color:#86EFAC}
+.upsell-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.upsell-tag{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--btn);color:#fff}
+.upsell-card.applied .upsell-tag{background:var(--green)}
+.upsell-price{font-size:13px;font-weight:800;color:var(--acc);margin-top:3px}
+.upsell-price s{color:var(--mut);font-weight:600;margin-right:5px}
+.rec-card{background:var(--green-soft);border:1.5px solid #86EFAC;border-radius:18px;padding:14px 15px;margin-bottom:12px}
 @media (min-width:640px){.rev-backdrop{align-items:center}}
 label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
 .err{color:#B42318;font-size:13px;font-weight:700;margin-top:6px}
@@ -242,11 +250,11 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
   var DEF_MENU = [
     { id: "m-1", cat: "Bebidas", set: "bar", nome: "Água de Coco Natural", desc: "Geladinha no coco ou no copo 400ml à beira-mar", preco: 10.00, custo: 4.00, estoque: 48, minimo: 20 },
     { id: "m-2", cat: "Bebidas", set: "bar", nome: "Cerveja Gelada 600ml", desc: "Trincando de gelada com copos americanos", preco: 18.00, custo: 9.50, estoque: 96, minimo: 36 },
-    { id: "m-3", cat: "Bebidas", set: "bar", nome: "Caipirinha de Limão", desc: "Limão taiti fresco, gelo e cachaça artesanal", preco: 22.00, custo: 6.00, estoque: 40, minimo: 15 },
+    { id: "m-3", cat: "Bebidas", set: "bar", nome: "Caipirinha de Limão", desc: "Limão taiti fresco, gelo e cachaça artesanal", preco: 22.00, custo: 6.00, estoque: 40, minimo: 15, doubleAtivo: true, doublePct: 35 },
     { id: "m-4", cat: "Bebidas", set: "bar", nome: "Refrigerante Lata 350ml", desc: "Cola, guaraná ou limão bem gelados", preco: 7.50, custo: 3.20, estoque: 7, minimo: 24 },
     { id: "m-5", cat: "Porções", set: "coz", nome: "Isca de Peixe Empanada", desc: "500g de filé de peixe crocante com molho tártaro e limão", preco: 64.00, custo: 24.00, estoque: 14, minimo: 6 },
     { id: "m-6", cat: "Porções", set: "coz", nome: "Camarão ao Alho e Óleo", desc: "400g de camarões salteados no azeite e alho dourado", preco: 78.00, custo: 38.00, estoque: 3, minimo: 6 },
-    { id: "m-7", cat: "Porções", set: "coz", nome: "Batata Frita Crocante", desc: "Porção inteira de 500g sequinha feita na hora", preco: 36.00, custo: 9.00, estoque: 22, minimo: 8 },
+    { id: "m-7", cat: "Porções", set: "coz", nome: "Batata Frita Crocante", desc: "Porção inteira de 500g sequinha feita na hora", preco: 36.00, custo: 9.00, estoque: 22, minimo: 8, bumpAtivo: true, bumpPct: 15 },
     { id: "m-8", cat: "Lanches", set: "coz", nome: "Pastel de Camarão", desc: "Massa crocante recheada com camarão temperado e catupiry", preco: 18.00, custo: 6.50, estoque: 0, minimo: 10 },
     { id: "m-9", cat: "Lanches", set: "coz", nome: "Sanduíche Natural de Frango", desc: "Pão integral, frango desfiado, cenoura ralada e maionese leve", preco: 16.00, custo: 6.00, estoque: 18, minimo: 6 },
     { id: "m-10", cat: "Sobremesas", set: "bar", nome: "Açaí na Tigela 300ml", desc: "Acompanha banana fatiada e granola crocante", preco: 19.00, custo: 7.50, estoque: 25, minimo: 10 },
@@ -366,7 +374,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     };
   }
 
-  var DEMO_KEY = "praia_pedido_unified_v4";
+  var DEMO_KEY = "praia_pedido_unified_v5";
   function loadDemoState() {
     var d = LS.get(DEMO_KEY);
     if (!d || !d.cfg || !Array.isArray(d.cfg.menu) || !Array.isArray(d.historico)) {
@@ -418,6 +426,8 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
   var lid = null;
   var cart = {};
   var divSet = {};
+  var activePromo = null; // { type: "double" | "bump", mid: id }
+  var lastReceipt = null;
   var reviewOpen = false;
   var draftOrderObs = "";
   var cat = "Bebidas";
@@ -860,25 +870,128 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     return n ? '<div class="sb' + (g ? " g" : "") + '"><div class="in"><button type="button" class="hot full" data-act="abrirRevisao">Revisar pedido · ' + n + (n > 1 ? " itens" : " item") + "</button></div></div>" : "";
   }
 
+  var isBarSector = function (m) {
+    var st = stripAccents(String(sOf(m) || ""));
+    return st === "bar" || st === "bebidas";
+  };
+
+  function calcPromoPrice(preco, pct) {
+    return Math.round(Number(preco || 0) * (100 - Number(pct || 0))) / 100;
+  }
+
+  function syncActivePromo() {
+    if (!activePromo || garcom) { activePromo = null; return; }
+    var m = menuById(activePromo.mid);
+    var q = cart[activePromo.mid] || 0;
+    if (!m) { activePromo = null; return; }
+    if (activePromo.type === "double") {
+      if (!m.doubleAtivo || q < 2) activePromo = null;
+      return;
+    }
+    if (activePromo.type === "bump") {
+      if (!m.bumpAtivo || q < 1) { activePromo = null; return; }
+      var ids = Object.keys(cart).filter(function (id) { return cart[id] > 0; });
+      var hasBar = false, hasOtherNonBar = false;
+      ids.forEach(function (id) {
+        var mm = menuById(id);
+        if (!mm) return;
+        if (isBarSector(mm)) hasBar = true;
+        else if (id !== activePromo.mid) hasOtherNonBar = true;
+      });
+      if (!hasBar || hasOtherNonBar) activePromo = null;
+      return;
+    }
+    activePromo = null;
+  }
+
+  function getUpsellOffer() {
+    if (garcom) return null;
+    syncActivePromo();
+    if (activePromo) {
+      var ma = menuById(activePromo.mid);
+      if (ma) {
+        var pctA = activePromo.type === "double" ? Number(ma.doublePct || 35) : Number(ma.bumpPct || 15);
+        return {
+          applied: true,
+          type: activePromo.type,
+          item: ma,
+          pct: pctA,
+          origPrice: Number(ma.preco),
+          promoPrice: calcPromoPrice(ma.preco, pctA)
+        };
+      }
+    }
+    var ids = Object.keys(cart).filter(function (id) { return cart[id] > 0; });
+    if (!ids.length) return null;
+
+    // Regra 1 (Maior prioridade): Dose Dupla (1 unidade no carrinho de item com doubleAtivo)
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i], m = menuById(id);
+      if (m && m.doubleAtivo && (cart[id] || 0) === 1 && (typeof m.estoque !== "number" || m.estoque >= 2)) {
+        var dPct = Number(m.doublePct || 35);
+        return {
+          applied: false,
+          type: "double",
+          item: m,
+          pct: dPct,
+          origPrice: Number(m.preco),
+          promoPrice: calcPromoPrice(m.preco, dPct)
+        };
+      }
+    }
+
+    // Regra 2 (Venda Cruzada Bebida -> Comida): apenas bebidas no carrinho, nenhum item de cozinha
+    var hasBar = false, hasKitchen = false;
+    ids.forEach(function (k) {
+      var mm = menuById(k);
+      if (!mm) return;
+      if (isBarSector(mm)) hasBar = true;
+      else hasKitchen = true;
+    });
+    if (hasBar && !hasKitchen) {
+      var list = activeMenuList();
+      for (var j = 0; j < list.length; j++) {
+        var b = list[j];
+        if (b && b.bumpAtivo && !(cart[b.id] > 0) && (typeof b.estoque !== "number" || b.estoque >= 1)) {
+          var bPct = Number(b.bumpPct || 15);
+          return {
+            applied: false,
+            type: "bump",
+            item: b,
+            pct: bPct,
+            origPrice: Number(b.preco),
+            promoPrice: calcPromoPrice(b.preco, bPct)
+          };
+        }
+      }
+    }
+    return null;
+  }
+
   function renderReviewModal() {
     var modal = $("modal-review");
     if (!modal) return;
     var ids = Object.keys(cart).filter(function (id) { return cart[id] > 0; });
     if (!reviewOpen || !ids.length) {
       reviewOpen = false;
+      activePromo = null;
       modal.hidden = true;
       modal.innerHTML = "";
       return;
     }
+    var offer = getUpsellOffer();
     var totalUn = ids.reduce(function (a, id) { return a + (cart[id] || 0); }, 0);
     var rows = ids.map(function (id) {
       var m = menuById(id);
       if (!m) return "";
       var q = cart[id] || 0;
+      var hasOffer = offer && offer.applied && offer.item && offer.item.id === id;
+      var badgeTxt = hasOffer ? (offer.type === "double" ? " · 2ª dose -" + offer.pct + "% aplicada" : " · Oferta -" + offer.pct + "% aplicada") : "";
       return (
         '<div class="it">' +
           '<div class="ir">' +
             '<div class="g"><b>' + esc(m.nome) + "</b>" +
+              (hasOffer ? '<div class="s" style="color:var(--green-ink);font-weight:700">' + esc(badgeTxt.replace(" · ", "")) + "</div>" : "") +
               (divSet[id] ? '<div class="s" style="color:var(--acc);font-weight:700">Dividido com a mesa</div>' : "") +
             "</div>" +
             '<div class="stp">' +
@@ -892,6 +1005,35 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       );
     }).join("");
 
+    var offerHtml = "";
+    if (offer) {
+      var mOf = offer.item;
+      if (offer.applied) {
+        offerHtml =
+          '<div class="upsell-card applied">' +
+            '<div class="upsell-hd"><span class="upsell-tag">✓ Oferta aplicada</span><span class="chip c-e">-' + offer.pct + '% OFF</span></div>' +
+            '<div><b>' + esc(mOf.nome) + '</b>' +
+              '<div class="upsell-price"><s>' + brl(offer.origPrice) + "</s> " + (offer.type === "double" ? "2ª por " : "Por ") + brl(offer.promoPrice) + "</div>" +
+              '<div class="xs" style="margin-top:3px">' + (offer.type === "double" ? "Se remover a 1ª unidade, o desconto da 2ª cai automaticamente." : "Válida somente neste pedido enquanto houver bebidas.") + "</div>" +
+            "</div>" +
+          "</div>";
+      } else {
+        var titleTxt = offer.type === "double" ? "Dose Dupla Relâmpago" : "Para acompanhar sua bebida";
+        var descTxt = offer.type === "double"
+          ? "Leve a 2ª unidade de " + esc(mOf.nome) + " agora com " + offer.pct + "% de desconto!"
+          : "Adicione " + esc(mOf.nome) + " agora com " + offer.pct + "% OFF só neste envio!";
+        var btnTxt = offer.type === "double"
+          ? "Adicionar 2ª dose · " + brl(offer.promoPrice)
+          : "Adicionar com " + offer.pct + "% OFF · " + brl(offer.promoPrice);
+        offerHtml =
+          '<div class="upsell-card">' +
+            '<div class="upsell-hd"><span class="upsell-tag">' + titleTxt + '</span><span class="chip c-b">-' + offer.pct + '% OFF</span></div>' +
+            '<div style="font-size:13.5px;margin-bottom:8px"><b>' + descTxt + '</b><div class="upsell-price"><s>' + brl(offer.origPrice) + "</s> " + (offer.type === "double" ? "2ª por " : "Por ") + brl(offer.promoPrice) + "</div></div>" +
+            '<button type="button" class="pri full sm" data-act="aceitarUpsell" data-v="' + offer.type + "|" + esc(mOf.id) + '">' + btnTxt + "</button>" +
+          "</div>";
+      }
+    }
+
     modal.hidden = false;
     modal.innerHTML =
       '<div class="rev-sheet" role="dialog" aria-modal="true" aria-label="Revisar pedido">' +
@@ -901,6 +1043,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         "</div>" +
         '<div class="rev-body">' +
           rows +
+          offerHtml +
           '<label for="ped-obs">Observação do pedido (opcional)</label>' +
           '<textarea id="ped-obs" maxlength="240" placeholder="Ex: Sem cebola, cerveja trincando, pouco gelo, ponto da carne...">' + esc(draftOrderObs) + "</textarea>" +
         "</div>" +
@@ -1162,6 +1305,27 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     return ped + '<div class="tot"><span>Total até agora</span><span>' + brl(totCom(cid)) + "</span></div>";
   }
 
+  function buildWhatsappReceiptUrl(rec) {
+    if (!rec) return "#";
+    var lines = [
+      "🧾 *Comprovante - " + rec.barracaNome + "*",
+      "Guarda-Sol #" + String(rec.gs).padStart(2, "0") + " · " + rec.clienteNome,
+      ""
+    ];
+    (rec.itens || []).forEach(function (it) {
+      lines.push("• " + it.q + "× " + it.n + (it.d ? " (dividido)" : "") + " — " + brl(it.v));
+    });
+    lines.push("");
+    lines.push("Subtotal: " + brl(rec.subtotal));
+    if (rec.taxa > 0) lines.push("Taxa de serviço (10%): " + brl(rec.taxa));
+    lines.push("*Total pago (" + rec.metodoLabel + "): " + brl(rec.total) + "*");
+    lines.push("Obrigado pela preferência e volte sempre! 🏖️");
+    var msg = encodeURIComponent(lines.join("\n"));
+    var fone = dig(rec.fone || "");
+    if (fone.length >= 10 && fone.length <= 11) return "https://wa.me/55" + fone + "?text=" + msg;
+    return "https://wa.me/?text=" + msg;
+  }
+
   function vAtendente() {
     if (garcom && S.com[lid]) return vLancar(S.com[lid]);
     var cs = Object.values(S.com).filter(function (c) { return c.aberta; }).sort(function (a, b) { return a.gs - b.gs; });
@@ -1253,7 +1417,13 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
           }).join("");
       }
     }
-    return '<div class="hd2"><h1>Atendente</h1></div>' + deskTabs + body;
+    var receiptBanner = lastReceipt
+      ? '<div class="rec-card">' +
+          '<div class="hd" style="margin-bottom:6px"><div><b>✓ Pagamento confirmado · GS #' + String(lastReceipt.gs).padStart(2, "0") + '</b><div class="s">' + esc(lastReceipt.clienteNome) + " · " + brl(lastReceipt.total) + " (" + esc(lastReceipt.metodoLabel) + ')</div></div><button type="button" class="sm" data-act="fecharRecibo" aria-label="Fechar recibo">✕</button></div>' +
+          '<a class="btn grn full" href="' + buildWhatsappReceiptUrl(lastReceipt) + '" target="_blank" rel="noopener">Enviar Recibo no WhatsApp</a>' +
+        "</div>"
+      : "";
+    return '<div class="hd2"><h1>Atendente</h1></div>' + receiptBanner + deskTabs + body;
   }
 
   function vCozinha() {
@@ -1453,7 +1623,8 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
               "</div>" +
               groupItems.map(function (m) {
                 var mg = m.preco > 0 ? ((m.preco - (m.custo || 0)) / m.preco) * 100 : 0;
-                return '<div class="line"><div><b>' + esc(m.nome) + ' · <span class="num">' + brl(m.preco) + '</span></b><br><small class="num">' + esc(sectorLabel(m.set)) + " · margem " + fmtPct(mg) + " · estoque " + m.estoque + '</small></div><div class="rt"><button type="button" class="sm" data-act="edita" data-v="' + esc(m.id) + '">Editar</button><button type="button" class="dng-soft sm" data-act="remove" data-v="' + esc(m.id) + '">✕</button></div></div>';
+                var promoTags = (m.doubleAtivo ? ' <span class="chip c-b">Double -' + (m.doublePct || 35) + "%</span>" : "") + (m.bumpAtivo ? ' <span class="chip c-p">Oferta -' + (m.bumpPct || 15) + "%</span>" : "");
+                return '<div class="line"><div><b>' + esc(m.nome) + ' · <span class="num">' + brl(m.preco) + "</span></b>" + promoTags + '<br><small class="num">' + esc(sectorLabel(m.set)) + " · margem " + fmtPct(mg) + " · estoque " + m.estoque + '</small></div><div class="rt"><button type="button" class="sm" data-act="edita" data-v="' + esc(m.id) + '">Editar</button><button type="button" class="dng-soft sm" data-act="remove" data-v="' + esc(m.id) + '">✕</button></div></div>';
               }).join("") +
             "</div>"
           );
@@ -1485,6 +1656,17 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
             "</div>" +
             '<div class="row2"><div><label for="ipreco">Preço venda (R$)</label><input id="ipreco" inputmode="decimal" value="' + (ed ? String(ed.preco).replace(".", ",") : "") + '" placeholder="24,00"></div><div><label for="icusto">Custo (R$)</label><input id="icusto" inputmode="decimal" value="' + (ed ? String(ed.custo || 0).replace(".", ",") : "") + '" placeholder="9,00"></div></div>' +
             '<div class="row2"><div><label for="iest">Estoque atual</label><input id="iest" type="number" value="' + (ed ? ed.estoque : 20) + '"></div><div><label for="imin">Estoque mínimo</label><input id="imin" type="number" value="' + (ed ? (ed.minimo || 0) : 5) + '"></div></div>' +
+            '<div class="conta" style="margin-top:10px">' +
+              '<div style="font-size:12.5px;font-weight:800;margin-bottom:6px">Oferta na Revisão (Order Bump)</div>' +
+              '<div class="row2" style="align-items:center">' +
+                '<label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer"><input id="idouble" type="checkbox" style="width:18px;height:18px;min-height:0"' + (ed && ed.doubleAtivo ? " checked" : "") + '><span>Dose Dupla % OFF</span></label>' +
+                '<input id="idouble-pct" type="number" min="5" max="70" value="' + (ed ? (ed.doublePct || 35) : 35) + '" aria-label="Desconto Dose Dupla %">' +
+              "</div>" +
+              '<div class="row2" style="align-items:center;margin-top:8px">' +
+                '<label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer"><input id="ibump" type="checkbox" style="width:18px;height:18px;min-height:0"' + (ed && ed.bumpAtivo ? " checked" : "") + '><span>Combo Bebida → Comida</span></label>' +
+                '<input id="ibump-pct" type="number" min="5" max="50" value="' + (ed ? (ed.bumpPct || 15) : 15) + '" aria-label="Desconto Combo %">' +
+              "</div>" +
+            "</div>" +
             '<div class="btns">' + (ed ? '<button type="button" data-act="cancelaEd">Cancelar</button>' : "") + '<button type="button" class="pri" data-act="salvaItem">' + (ed ? "Atualizar item" : "Adicionar item") + "</button></div>" +
           "</div>" +
         "</div>" +
@@ -2119,17 +2301,30 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     mais: function (v) {
       var it = menuById(v), q = cart[v] || 0;
       if (it && typeof it.estoque === "number" && q >= it.estoque) { toast("Só restam " + it.estoque + " de " + it.nome); return; }
-      cart[v] = q + 1; render();
+      cart[v] = q + 1; syncActivePromo(); render();
     },
-    menos: function (v) { if (cart[v]) { cart[v]--; if (!cart[v]) { delete cart[v]; delete divSet[v]; } } render(); },
+    menos: function (v) { if (cart[v]) { cart[v]--; if (!cart[v]) { delete cart[v]; delete divSet[v]; } } syncActivePromo(); render(); },
     dvd: function (v) { divSet[v] = !divSet[v]; render(); },
     abrirRevisao: function () {
       var n = Object.values(cart).reduce(function (a, b) { return a + b; }, 0);
       if (!n) return;
+      syncActivePromo();
       reviewOpen = true;
       render();
     },
     fecharRevisao: function () { reviewOpen = false; render(); },
+    aceitarUpsell: function (v) {
+      var parts = String(v || "").split("|"), tp = parts[0], mid = parts[1], it = menuById(mid);
+      if (!it) return;
+      var q = cart[mid] || 0;
+      if (typeof it.estoque === "number" && q + 1 > it.estoque) { toast("Só restam " + it.estoque + " de " + it.nome); return; }
+      cart[mid] = q + 1;
+      activePromo = { type: tp, mid: mid };
+      syncActivePromo();
+      toast("Oferta aplicada neste pedido!");
+      render();
+    },
+    fecharRecibo: function () { lastReceipt = null; render(); },
     sairMesa: function () {
       cart = {}; divSet = {}; reviewOpen = false; draftOrderObs = "";
       if (appMode === "client_cloud") {
@@ -2231,18 +2426,23 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     },
     enviar: async function () {
       var obsVal = String(($("ped-obs") || {}).value != null ? ($("ped-obs") || {}).value : draftOrderObs || "").trim().slice(0, 240);
+      syncActivePromo();
       if (appMode === "client_cloud") {
         var comC = clientCloudData && clientCloudData.comanda;
         var pidC = LS.get("bp-pid-" + clientTok);
         if (!comC || !pidC) return;
         var payloadItems = [];
         for (var idC in cart) {
-          if (cart[idC] > 0) payloadItems.push({ mid: idC, q: cart[idC], d: divSet[idC] ? 1 : 0 });
+          if (cart[idC] > 0) {
+            var itemObj = { mid: idC, q: cart[idC], d: divSet[idC] ? 1 : 0 };
+            if (activePromo && activePromo.mid === idC) itemObj.promo = activePromo.type;
+            payloadItems.push(itemObj);
+          }
         }
         if (!payloadItems.length) return;
         var res = await window.PraiaCloud.clientPlaceOrder(clientTok, pidC, payloadItems, obsVal);
         if (res && res.ok) {
-          cart = {}; divSet = {}; reviewOpen = false; draftOrderObs = ""; tabC = "com";
+          cart = {}; divSet = {}; activePromo = null; reviewOpen = false; draftOrderObs = ""; tabC = "com";
           if (res.queued) toast("Sem sinal 4G: pedido salvo na fila e será enviado ao reconectar!");
           else { toast("Pedido enviado para a barraca!"); await refreshClientCloud(true); }
           render();
@@ -2257,26 +2457,38 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       var pid = garcom ? ($("gpid") || {}).value : LS.get("bp-pid");
       var pe = (com.pess || {})[pid];
       if (!pe) { toast("Informe ou selecione a pessoa do pedido."); return; }
-      var itens = [];
+      var itens = [], stockConsume = [];
       for (var id in cart) {
         var q = cart[id], m = menuById(id);
         if (!m || !q) continue;
         if (typeof m.estoque === "number" && q > m.estoque) { toast("Estoque insuficiente: " + m.nome); return; }
-        itens.push({ mid: m.id, n: m.nome, p: m.preco, custo: m.custo || 0, q: q, d: divSet[id] ? 1 : 0, s: "novo", set: m.set });
+        stockConsume.push({ mid: m.id, q: q });
+        var divFlag = divSet[id] ? 1 : 0;
+        if (!garcom && activePromo && activePromo.mid === id && activePromo.type === "double" && m.doubleAtivo && q >= 2) {
+          var dPct = Number(m.doublePct || 35);
+          itens.push({ mid: m.id, n: m.nome, p: m.preco, custo: m.custo || 0, q: q - 1, d: divFlag, s: "novo", set: m.set });
+          itens.push({ mid: m.id, n: m.nome + " (2ª Dose -" + dPct + "%)", p: calcPromoPrice(m.preco, dPct), custo: m.custo || 0, q: 1, d: divFlag, s: "novo", set: m.set, promo: "double" });
+        } else if (!garcom && activePromo && activePromo.mid === id && activePromo.type === "bump" && m.bumpAtivo && q >= 1) {
+          var bPct = Number(m.bumpPct || 15);
+          itens.push({ mid: m.id, n: m.nome + " (Oferta -" + bPct + "%)", p: calcPromoPrice(m.preco, bPct), custo: m.custo || 0, q: 1, d: divFlag, s: "novo", set: m.set, promo: "bump" });
+          if (q > 1) itens.push({ mid: m.id, n: m.nome, p: m.preco, custo: m.custo || 0, q: q - 1, d: divFlag, s: "novo", set: m.set });
+        } else {
+          itens.push({ mid: m.id, n: m.nome, p: m.preco, custo: m.custo || 0, q: q, d: divFlag, s: "novo", set: m.set });
+        }
       }
       if (!itens.length) return;
 
       if (appMode === "owner_cloud") {
         try {
-          for (var j = 0; j < itens.length; j++) {
-            var mObj = menuById(itens[j].mid);
+          for (var j = 0; j < stockConsume.length; j++) {
+            var mObj = menuById(stockConsume[j].mid);
             if (mObj) {
-              mObj.estoque = Math.max(0, mObj.estoque - itens[j].q);
-              await window.PraiaCloud.updateMenuItemStock(S.barraca_id, mObj, mObj.estoque, "venda", -itens[j].q, "GS " + com.gs);
+              mObj.estoque = Math.max(0, mObj.estoque - stockConsume[j].q);
+              await window.PraiaCloud.updateMenuItemStock(S.barraca_id, mObj, mObj.estoque, "venda", -stockConsume[j].q, "GS " + com.gs);
             }
           }
           await window.PraiaCloud.createWaiterOrder(S.barraca_id, com, pid, pe.nome, itens, obsVal);
-          cart = {}; divSet = {}; reviewOpen = false; draftOrderObs = ""; garcom = false; view = "atendente"; tab = "com"; ocom = com.id;
+          cart = {}; divSet = {}; activePromo = null; reviewOpen = false; draftOrderObs = ""; garcom = false; view = "atendente"; tab = "com"; ocom = com.id;
           beep(false);
           toast("Pedido lançado na nuvem!");
           await refreshOwnerCloud(true);
@@ -2284,16 +2496,16 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         return;
       }
 
-      itens.forEach(function (it) {
-        var m = menuById(it.mid);
+      stockConsume.forEach(function (sc) {
+        var m = menuById(sc.mid);
         if (m && typeof m.estoque === "number") {
-          m.estoque = Math.max(0, m.estoque - it.q);
-          logEstLocal(m, "venda", -it.q, "GS " + com.gs);
+          m.estoque = Math.max(0, m.estoque - sc.q);
+          logEstLocal(m, "venda", -sc.q, "GS " + com.gs);
         }
       });
       var pidNew = uid();
       S.ped[pidNew] = { id: pidNew, com: com.id, gs: com.gs, pid: pid, pn: pe.nome, obs: obsVal, itens: itens, em: Date.now(), por: garcom ? "garçom" : "cliente" };
-      cart = {}; divSet = {}; reviewOpen = false; draftOrderObs = "";
+      cart = {}; divSet = {}; activePromo = null; reviewOpen = false; draftOrderObs = "";
       beep(false);
       toast("Pedido enviado para a barraca!");
       if (garcom) { garcom = false; view = "atendente"; tab = "com"; ocom = com.id; }
@@ -2444,7 +2656,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     paga: async function () {
       var parts = pagar.split("|"), cid = parts[0], w = parts[1], c = S.com[cid];
       if (!c) return;
-      var r = calc(c), ids = w === "all" ? r.pend : [w], em = Date.now(), valorPago = 0;
+      var r = calc(c), ids = w === "all" ? r.pend : [w], em = Date.now(), valorPago = 0, taxaPago = 0, subPago = 0;
       c.pagos = c.pagos || [];
       ids.forEach(function (k) {
         var d = r.dev[k];
@@ -2452,10 +2664,33 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
           var base = Math.round(d.tot * 100) / 100;
           var tx = pagTaxa10 ? Math.round(base * 10) / 100 : 0;
           var v = Math.round((base + tx) * 100) / 100;
+          subPago += base;
+          taxaPago += tx;
           valorPago += v;
           c.pagos.push({ pid: k, nome: c.pess[k].nome, valor: v, own: d.own, div: d.div, taxa: tx, em: em, nd: pdv });
         }
       });
+      var recItens = [];
+      pedsDe(cid).forEach(function (p) {
+        p.itens.forEach(function (i) {
+          if (i.x) return;
+          if (w === "all" || p.pid === w || i.d) {
+            recItens.push({ n: i.n, q: i.q, d: !!i.d, v: (Number(i.p) || 0) * i.q });
+          }
+        });
+      });
+      var targetGuest = w === "all" ? (Object.values(c.pess || {}).find(function (p) { return dig(p.fone || "").length >= 10; }) || Object.values(c.pess || {})[0] || {}) : (c.pess[w] || {});
+      var receiptObj = {
+        barracaNome: cfg().nome,
+        gs: c.gs,
+        clienteNome: w === "all" ? "Mesa completa" : (targetGuest.nome || "Cliente"),
+        fone: targetGuest.fone || "",
+        itens: recItens,
+        subtotal: Math.round(subPago * 100) / 100,
+        taxa: Math.round(taxaPago * 100) / 100,
+        total: Math.round(valorPago * 100) / 100,
+        metodoLabel: (PAG[pagMetodo] && PAG[pagMetodo].label) || "Pix"
+      };
       var fim = Object.keys(c.pess || {}).every(function (k) { return c.pagos.some(function (x) { return x.pid === k; }); });
       var itensHist = [];
       pedsDe(cid).forEach(function (p) {
@@ -2481,6 +2716,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
             pagamento: pagMetodo, itens: itensHist
           });
         }
+        lastReceipt = receiptObj;
         pagar = null; pdv = 1;
         toast(fim ? "Conta fechada · " + brl(valorPago) : "Pagamento parcial registrado.");
         await refreshOwnerCloud(true);
@@ -2493,6 +2729,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
           S.historico = [{ id: uid(), gs: c.gs, clienteNome: (Object.values(c.pess)[0] || {}).nome || "Cliente", subtotal: sub, taxa: taxaTotal, total: Math.round((sub + taxaTotal) * 100) / 100, pagamento: pagMetodo, fechadaEm: em, itens: itensHist }].concat(S.historico || []);
         }
       }
+      lastReceipt = receiptObj;
       pagar = null; pdv = 1;
       toast(fim ? "Conta fechada · " + brl(valorPago) : "Pagamento parcial registrado.");
       saveDemo();
@@ -2595,11 +2832,15 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       var cu = parseFloat(String(($("icusto") || {}).value || "").replace(",", ".")) || 0;
       var es = Math.max(0, parseInt(($("iest") || {}).value, 10) || 0);
       var mn = Math.max(0, parseInt(($("imin") || {}).value, 10) || 0);
+      var dAtivo = !!(($("idouble") || {}).checked);
+      var dPct = Math.max(5, Math.min(70, parseInt(($("idouble-pct") || {}).value, 10) || 35));
+      var bAtivo = !!(($("ibump") || {}).checked);
+      var bPct = Math.max(5, Math.min(50, parseInt(($("ibump-pct") || {}).value, 10) || 15));
       if (!n || !(p > 0)) { toast("Preencha nome e preço válido."); return; }
 
       if (appMode === "owner_cloud") {
         try {
-          await window.PraiaCloud.saveMenuItem(S.barraca_id, { id: editId, nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn }, !!editId);
+          await window.PraiaCloud.saveMenuItem(S.barraca_id, { id: editId, nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn, doubleAtivo: dAtivo, doublePct: dPct, bumpAtivo: bAtivo, bumpPct: bPct }, !!editId);
           editId = null; newCatOpen = false; newSecOpen = false; draftItemCat = k; draftItemSec = st;
           toast("Cardápio atualizado!"); await refreshOwnerCloud(false);
         } catch (err) { toast("Erro: " + err.message); }
@@ -2608,11 +2849,11 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
 
       if (editId) {
         var ant = menuById(editId), antes = ant ? ant.estoque : es;
-        cfg().menu = cfg().menu.map(function (i) { return i.id === editId ? { id: i.id, nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn } : i; });
+        cfg().menu = cfg().menu.map(function (i) { return i.id === editId ? { id: i.id, nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn, doubleAtivo: dAtivo, doublePct: dPct, bumpAtivo: bAtivo, bumpPct: bPct } : i; });
         if (es !== antes) logEstLocal({ id: editId, nome: n, estoque: es }, "ajuste", es - antes, "Edição do item");
         editId = null;
       } else {
-        var novo = { id: uid(), nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn };
+        var novo = { id: uid(), nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn, doubleAtivo: dAtivo, doublePct: dPct, bumpAtivo: bAtivo, bumpPct: bPct };
         cfg().menu.push(novo);
         if (es > 0) logEstLocal(novo, "entrada", es, "Estoque inicial");
       }
