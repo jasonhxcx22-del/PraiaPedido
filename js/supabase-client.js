@@ -230,7 +230,11 @@
         preco: Number(m.preco),
         custo: Number(m.custo || 0),
         estoque: Number(m.estoque || 0),
-        minimo: Number(m.minimo || 0)
+        minimo: Number(m.minimo || 0),
+        doubleAtivo: !!m.double_ativo,
+        doublePct: Number(m.double_desc_pct || 35),
+        bumpAtivo: !!m.bump_ativo,
+        bumpPct: Number(m.bump_desc_pct || 15)
       };
     });
 
@@ -422,17 +426,29 @@
       custo: item.custo || 0,
       estoque: item.estoque,
       minimo: item.minimo || 0,
+      double_ativo: !!item.doubleAtivo,
+      double_desc_pct: Number(item.doublePct || 35),
+      bump_ativo: !!item.bumpAtivo,
+      bump_desc_pct: Number(item.bumpPct || 15),
       ativo: true
     };
-    if (isEdit) {
-      var u = await client.from("menu_items").update(payload).eq("id", item.id).select().single();
-      if (u.error) throw u.error;
-      return u.data;
-    } else {
-      var ins = await client.from("menu_items").insert(payload).select().single();
-      if (ins.error) throw ins.error;
-      return ins.data;
+    async function execSave(dataPayload) {
+      if (isEdit) {
+        return await client.from("menu_items").update(dataPayload).eq("id", item.id).select().single();
+      }
+      return await client.from("menu_items").insert(dataPayload).select().single();
     }
+    var res = await execSave(payload);
+    if (res.error && (String(res.error.message || "").indexOf("double_") !== -1 || String(res.error.message || "").indexOf("bump_") !== -1)) {
+      var fallbackPayload = Object.assign({}, payload);
+      delete fallbackPayload.double_ativo;
+      delete fallbackPayload.double_desc_pct;
+      delete fallbackPayload.bump_ativo;
+      delete fallbackPayload.bump_desc_pct;
+      res = await execSave(fallbackPayload);
+    }
+    if (res.error) throw res.error;
+    return res.data;
   }
 
   async function softDeleteMenuItem(itemId) {
