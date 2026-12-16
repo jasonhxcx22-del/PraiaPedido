@@ -32,8 +32,12 @@ small,.s{font-size:12.5px;color:var(--mut)}.xs{font-size:12px;color:var(--mut)}.
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;line-height:1.1}.brand small{display:block;font-weight:500;margin-top:2px}
 .logo{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--line);padding:3px;overflow:hidden;display:grid;place-items:center;flex-shrink:0}
 .top-right{display:flex;align-items:center;gap:6px}
-.pal{display:flex;gap:2px}.pal button{width:30px;height:30px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:50%;cursor:pointer}
-.pal i{width:18px;height:18px;border-radius:50%;display:block;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.pal .on i{box-shadow:0 0 0 2.5px var(--ink)}
+.pal{display:flex;gap:2px}.pal button{width:28px;height:28px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:50%;cursor:pointer}
+.pal i{width:17px;height:17px;border-radius:50%;display:block;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.pal .on i{box-shadow:0 0 0 2.5px var(--ink)}
+.lang-sw{display:inline-flex;align-items:center;gap:2px;background:var(--rt);padding:2px;border-radius:999px;border:1px solid var(--line)}
+.lang-sw button{min-height:26px;height:26px;padding:0 7px;border:0;background:transparent;color:var(--mut);font-size:11px;font-weight:800;border-radius:999px;letter-spacing:.03em}
+.lang-sw button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(16,40,61,.12)}
+.obs-orig{margin-top:3px;font-size:11.5px;font-weight:600;opacity:.85}
 .rl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;background:var(--rt);padding:3px;border-radius:12px}
 .rl.cols3{grid-template-columns:repeat(3,1fr)}
 .rl.cols2{grid-template-columns:repeat(2,1fr)}
@@ -248,18 +252,18 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
 
   // ---- Dados Demo (para o modo demonstração local) ----
   var DEF_MENU = [
-    { id: "m-1", cat: "Bebidas", set: "bar", nome: "Água de Coco Natural", desc: "Geladinha no coco ou no copo 400ml à beira-mar", preco: 10.00, custo: 4.00, estoque: 48, minimo: 20 },
-    { id: "m-2", cat: "Bebidas", set: "bar", nome: "Cerveja Gelada 600ml", desc: "Trincando de gelada com copos americanos", preco: 18.00, custo: 9.50, estoque: 96, minimo: 36 },
-    { id: "m-3", cat: "Bebidas", set: "bar", nome: "Caipirinha de Limão", desc: "Limão taiti fresco, gelo e cachaça artesanal", preco: 22.00, custo: 6.00, estoque: 40, minimo: 15, doubleAtivo: true, doublePct: 35 },
-    { id: "m-4", cat: "Bebidas", set: "bar", nome: "Refrigerante Lata 350ml", desc: "Cola, guaraná ou limão bem gelados", preco: 7.50, custo: 3.20, estoque: 7, minimo: 24 },
-    { id: "m-5", cat: "Porções", set: "coz", nome: "Isca de Peixe Empanada", desc: "500g de filé de peixe crocante com molho tártaro e limão", preco: 64.00, custo: 24.00, estoque: 14, minimo: 6 },
-    { id: "m-6", cat: "Porções", set: "coz", nome: "Camarão ao Alho e Óleo", desc: "400g de camarões salteados no azeite e alho dourado", preco: 78.00, custo: 38.00, estoque: 3, minimo: 6 },
-    { id: "m-7", cat: "Porções", set: "coz", nome: "Batata Frita Crocante", desc: "Porção inteira de 500g sequinha feita na hora", preco: 36.00, custo: 9.00, estoque: 22, minimo: 8, bumpAtivo: true, bumpPct: 15 },
-    { id: "m-8", cat: "Lanches", set: "coz", nome: "Pastel de Camarão", desc: "Massa crocante recheada com camarão temperado e catupiry", preco: 18.00, custo: 6.50, estoque: 0, minimo: 10 },
-    { id: "m-9", cat: "Lanches", set: "coz", nome: "Sanduíche Natural de Frango", desc: "Pão integral, frango desfiado, cenoura ralada e maionese leve", preco: 16.00, custo: 6.00, estoque: 18, minimo: 6 },
-    { id: "m-10", cat: "Sobremesas", set: "bar", nome: "Açaí na Tigela 300ml", desc: "Acompanha banana fatiada e granola crocante", preco: 19.00, custo: 7.50, estoque: 25, minimo: 10 },
-    { id: "m-11", cat: "Sobremesas", set: "bar", nome: "Picolé de Frutas", desc: "Sabores coco, limão, morango ou maracujá", preco: 7.00, custo: 2.80, estoque: 60, minimo: 20 },
-    { id: "m-12", cat: "Pratos", set: "coz", nome: "Moqueca de Peixe (Serve 2)", desc: "Postas de peixe no leite de coco, dendê suave, arroz e pirão", preco: 145.00, custo: 52.00, estoque: 8, minimo: 3 }
+    { id: "m-1", cat: "Bebidas", set: "bar", nome: "Água de Coco Natural", desc: "Geladinha no coco ou no copo 400ml à beira-mar", nomeEn: "Fresh Coconut Water", descEn: "Chilled green coconut or 400ml cup served on the beach", nomeEs: "Agua de Coco Natural", descEs: "Bien fría en el coco o en vaso de 400ml frente al mar", preco: 10.00, custo: 4.00, estoque: 48, minimo: 20 },
+    { id: "m-2", cat: "Bebidas", set: "bar", nome: "Cerveja Gelada 600ml", desc: "Trincando de gelada com copos americanos", nomeEn: "Ice-Cold Beer 600ml", descEn: "Served ice-cold with sharing glasses", nomeEs: "Cerveza Bien Fría 600ml", descEs: "Servida helada con vasos para compartir", preco: 18.00, custo: 9.50, estoque: 96, minimo: 36 },
+    { id: "m-3", cat: "Bebidas", set: "bar", nome: "Caipirinha de Limão", desc: "Limão taiti fresco, gelo e cachaça artesanal", nomeEn: "Lime Caipirinha", descEn: "Fresh Tahiti lime, ice, sugar and artisanal cachaça", nomeEs: "Caipiriña de Lima", descEs: "Lima fresca, hielo, azúcar y cachaça artesanal", preco: 22.00, custo: 6.00, estoque: 40, minimo: 15, doubleAtivo: true, doublePct: 35 },
+    { id: "m-4", cat: "Bebidas", set: "bar", nome: "Refrigerante Lata 350ml", desc: "Cola, guaraná ou limão bem gelados", nomeEn: "Chilled Soda Can 350ml", descEn: "Cola, guaraná or lemon-lime served cold", nomeEs: "Refresco en Lata 350ml", descEs: "Cola, guaraná o lima-limón bien fríos", preco: 7.50, custo: 3.20, estoque: 7, minimo: 24 },
+    { id: "m-5", cat: "Porções", set: "coz", nome: "Isca de Peixe Empanada", desc: "500g de filé de peixe crocante com molho tártaro e limão", nomeEn: "Crispy Breaded Fish Strips", descEn: "500g crispy fish fillet strips with tartar sauce and lime", nomeEs: "Tiras de Pescado Empanizado", descEs: "500g de filete crujiente con salsa tártara y limón", preco: 64.00, custo: 24.00, estoque: 14, minimo: 6 },
+    { id: "m-6", cat: "Porções", set: "coz", nome: "Camarão ao Alho e Óleo", desc: "400g de camarões salteados no azeite e alho dourado", nomeEn: "Garlic Sautéed Shrimp", descEn: "400g shrimp sautéed in olive oil and golden garlic", nomeEs: "Camarones al Ajillo", descEs: "400g de camarones salteados en aceite de oliva y ajo dorado", preco: 78.00, custo: 38.00, estoque: 3, minimo: 6 },
+    { id: "m-7", cat: "Porções", set: "coz", nome: "Batata Frita Crocante", desc: "Porção inteira de 500g sequinha feita na hora", nomeEn: "Crispy French Fries", descEn: "500g freshly fried golden crispy portion", nomeEs: "Papas Fritas Crujientes", descEs: "Porción entera de 500g recién hecha y bien crujiente", preco: 36.00, custo: 9.00, estoque: 22, minimo: 8, bumpAtivo: true, bumpPct: 15 },
+    { id: "m-8", cat: "Lanches", set: "coz", nome: "Pastel de Camarão", desc: "Massa crocante recheada com camarão temperado e catupiry", nomeEn: "Crispy Shrimp Pastry", descEn: "Golden crispy pastry filled with seasoned shrimp and cream cheese", nomeEs: "Empanada Crujiente de Camarón", descEs: "Masa crujiente rellena de camarón sazonado y queso crema", preco: 18.00, custo: 6.50, estoque: 0, minimo: 10 },
+    { id: "m-9", cat: "Lanches", set: "coz", nome: "Sanduíche Natural de Frango", desc: "Pão integral, frango desfiado, cenoura ralada e maionese leve", nomeEn: "Fresh Chicken Sandwich", descEn: "Whole wheat bread, shredded chicken, grated carrot and light mayo", nomeEs: "Sándwich Natural de Pollo", descEs: "Pan integral, pollo desmenuzado, zanahoria rallada y mayonesa ligera", preco: 16.00, custo: 6.00, estoque: 18, minimo: 6 },
+    { id: "m-10", cat: "Sobremesas", set: "bar", nome: "Açaí na Tigela 300ml", desc: "Acompanha banana fatiada e granola crocante", nomeEn: "Açaí Bowl 300ml", descEn: "Served with sliced banana and crunchy granola", nomeEs: "Bowl de Açaí 300ml", descEs: "Acompañado de plátano en rodajas y granola crujiente", preco: 19.00, custo: 7.50, estoque: 25, minimo: 10 },
+    { id: "m-11", cat: "Sobremesas", set: "bar", nome: "Picolé de Frutas", desc: "Sabores coco, limão, morango ou maracujá", nomeEn: "Tropical Fruit Popsicle", descEn: "Coconut, lime, strawberry or passion fruit flavors", nomeEs: "Paleta de Frutas Tropicales", descEs: "Sabores de coco, limón, fresa o maracuyá", preco: 7.00, custo: 2.80, estoque: 60, minimo: 20 },
+    { id: "m-12", cat: "Pratos", set: "coz", nome: "Moqueca de Peixe (Serve 2)", desc: "Postas de peixe no leite de coco, dendê suave, arroz e pirão", nomeEn: "Brazilian Fish Moqueca (Serves 2)", descEn: "Fish stew in coconut milk & mild palm oil, served with rice and pirão", nomeEs: "Moqueca de Pescado (Para 2)", descEs: "Pescado en leche de coco y aceite de palma suave, con arroz y pirão", preco: 145.00, custo: 52.00, estoque: 8, minimo: 3 }
   ];
 
   var PAL_ORDER = [4, 2, 1, 3];
@@ -374,7 +378,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     };
   }
 
-  var DEMO_KEY = "praia_pedido_unified_v5";
+  var DEMO_KEY = "praia_pedido_unified_v6";
   function loadDemoState() {
     var d = LS.get(DEMO_KEY);
     if (!d || !d.cfg || !Array.isArray(d.cfg.menu) || !Array.isArray(d.historico)) {
@@ -416,6 +420,525 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
   var newSecOpen = false;
   var draftItemCat = "";
   var draftItemSec = "";
+  var rawSavedLang = LS.get("bp-lang-client");
+  var clientLang = (rawSavedLang === "en" || rawSavedLang === "es") ? rawSavedLang : "pt";
+
+  // ---- Sistema Trilíngue do Cliente (PT padrão; EN/ES apenas por clique explícito) ----
+  var I18N = {
+    pt: {
+      mesaAtivaTop: "Mesa ativa",
+      guardaSolTitle: "Guarda-sol ",
+      guardaSolHero: "Guarda-Sol #",
+      welcomeTitle: "Bem-vindo!",
+      welcomeSub: "Informe seu nome e celular para vincular seus pedidos.",
+      nameLabel: "Nome ou apelido",
+      namePlaceholder: "Ex: Lucas",
+      phoneLabel: "Celular com DDD",
+      enterTableBtn: "Entrar na comanda",
+      errName: "Digite seu nome ou apelido.",
+      errPhone: "Digite o celular com DDD (10 ou 11 dígitos).",
+      errSameTable: "Este celular já está cadastrado neste guarda-sol. Cada pessoa deve se cadastrar com seu próprio número.",
+      errOtherTable: "Este celular já está ativo no Guarda-Sol #{gs}. Se trocou de mesa, solicite a transferência ao atendente.",
+      welcomeToast: "Bem-vindo(a), {nome}!",
+      billPaidTitle: "Conta paga",
+      billPaidSub: "Obrigado! Sua parte já foi recebida pelo garçom.",
+      backHomeBtn: "Voltar ao início",
+      navIni: "Início",
+      navCard: "Cardápio",
+      navCom: "Comanda",
+      navPer: "Perfil",
+      greetSub: "Olá, {nome}",
+      greetTitle: "Bem-vindo à praia",
+      tabActiveBadge: "Comanda ativa",
+      heroHeader: "COMANDA ATIVA · PIN ",
+      peopleCount: "{n} pessoa(s)",
+      openedAt: "Aberta às {h}",
+      orderingAs: "Pedindo como: {nome}",
+      statPrep: "Preparando",
+      statDeliv: "Entregues",
+      qaOrder: "Pedir",
+      qaWaiter: "Garçom",
+      qaWaiterCalled: "Chamado",
+      qaBill: "Conta",
+      qaBillCalled: "Pedida",
+      qaTable: "Mesa",
+      myTabTitle: "Minha comanda",
+      seeAll: "Ver tudo",
+      noOrders: "Nenhum pedido ainda.",
+      menuTitle: "Cardápio",
+      searchPlaceholder: "Buscar no cardápio",
+      nothingFound: "Nada encontrado.",
+      splitTable: "Dividir com a mesa",
+      splitBadge: "Dividido com a mesa",
+      soldOut: "Esgotado",
+      leftQty: "Restam {n}",
+      reviewBtnOne: "Revisar pedido · {n} item",
+      reviewBtnMany: "Revisar pedido · {n} itens",
+      reviewTitle: "Revisar pedido",
+      reviewSubOne: "{n} item selecionado · ajuste quantidades se precisar",
+      reviewSubMany: "{n} itens selecionados · ajuste quantidades se precisar",
+      offerAppliedTag: "✓ Oferta aplicada",
+      doubleOfferTitle: "Dose Dupla Relâmpago",
+      bumpOfferTitle: "Para acompanhar sua bebida",
+      doubleOfferDesc: "Leve a 2ª unidade de {nome} agora com {pct}% de desconto!",
+      bumpOfferDesc: "Adicione {nome} agora com {pct}% OFF só neste envio!",
+      doubleBtn: "Adicionar 2ª dose · {preco}",
+      bumpBtn: "Adicionar com {pct}% OFF · {preco}",
+      doubleAppliedNote: "Se remover a 1ª unidade, o desconto da 2ª cai automaticamente.",
+      bumpAppliedNote: "Válida somente neste pedido enquanto houver bebidas.",
+      doubleAppliedBadge: "2ª dose -{pct}% aplicada",
+      bumpAppliedBadge: "Oferta -{pct}% aplicada",
+      secondFor: "2ª por ",
+      forPrice: "Por ",
+      obsLabel: "Observação do pedido (opcional)",
+      obsPlaceholder: "Ex: Sem cebola, cerveja trincando, pouco gelo, ponto da carne...",
+      backBtn: "Voltar",
+      confirmSendBtn: "Confirmar e enviar ({n})",
+      callWaiterBtn: "Chamar garçom",
+      calledWaiterBtn: "Garçom chamado",
+      askBillBtn: "Pedir a conta",
+      askedBillBtn: "Conta pedida",
+      profileTitle: "Perfil",
+      phoneLast4: "Celular final {n}",
+      noPhone: "Sem celular",
+      saveWaBtn: "Salvar link da comanda no meu WhatsApp",
+      saveWaMsg: "Minha comanda ativa na {bar} (Guarda-Sol #{gs}): {link}",
+      profileHelp: "Se fechar o navegador, basta abrir o site novamente neste celular ou tocar no link salvo no seu WhatsApp. Outras pessoas da mesa entram pelo QR Code com o próprio celular. Para trocar de guarda-sol, solicite ao atendente.",
+      peopleAtTable: "Pessoas da mesa",
+      last4Prefix: "final {n}",
+      origClient: "Cliente",
+      origWaiter: "Garçom",
+      stPrep: "Preparando",
+      stReady: "Feito / Pronto",
+      stDeliv: "Entregue",
+      stCanc: "Cancelado",
+      obsPrefix: "Obs:",
+      stockLimitToast: "Só restam {n} de {nome}",
+      offerAppliedToast: "Oferta aplicada neste pedido!",
+      orderQueuedToast: "Sem sinal 4G: pedido salvo na fila e será enviado ao reconectar!",
+      orderSentToast: "Pedido enviado para a barraca!",
+      callQueuedToast: "Sem sinal: chamado salvo e será enviado ao reconectar!",
+      waiterCalledToast: "Garçom chamado!",
+      billAskedToast: "Conta pedida ao garçom!",
+      langChangedToast: "Idioma: Português"
+    },
+    en: {
+      mesaAtivaTop: "Active tab",
+      guardaSolTitle: "Umbrella #",
+      guardaSolHero: "Umbrella #",
+      welcomeTitle: "Welcome!",
+      welcomeSub: "Enter your name and phone number to link your orders.",
+      nameLabel: "Name or nickname",
+      namePlaceholder: "E.g.: John",
+      phoneLabel: "Phone number",
+      enterTableBtn: "Join tab",
+      errName: "Please enter your name or nickname.",
+      errPhone: "Please enter a valid phone number (10 or 11 digits).",
+      errSameTable: "This phone number is already registered at this umbrella. Each guest must register with their own number.",
+      errOtherTable: "This phone is already active at Umbrella #{gs}. Ask a waiter to transfer umbrellas.",
+      welcomeToast: "Welcome, {nome}!",
+      billPaidTitle: "Bill paid",
+      billPaidSub: "Thank you! Your share has already been settled with the waiter.",
+      backHomeBtn: "Back to start",
+      navIni: "Home",
+      navCard: "Menu",
+      navCom: "My Tab",
+      navPer: "Profile",
+      greetSub: "Hello, {nome}",
+      greetTitle: "Welcome to the beach",
+      tabActiveBadge: "Active tab",
+      heroHeader: "ACTIVE TAB · PIN ",
+      peopleCount: "{n} guest(s)",
+      openedAt: "Opened at {h}",
+      orderingAs: "Ordering as: {nome}",
+      statPrep: "Preparing",
+      statDeliv: "Delivered",
+      qaOrder: "Order",
+      qaWaiter: "Waiter",
+      qaWaiterCalled: "Called",
+      qaBill: "Bill",
+      qaBillCalled: "Requested",
+      qaTable: "Guests",
+      myTabTitle: "My tab",
+      seeAll: "See all",
+      noOrders: "No orders yet.",
+      menuTitle: "Menu",
+      searchPlaceholder: "Search menu",
+      nothingFound: "Nothing found.",
+      splitTable: "Split with the table",
+      splitBadge: "Split with table",
+      soldOut: "Sold out",
+      leftQty: "Only {n} left",
+      reviewBtnOne: "Review order · {n} item",
+      reviewBtnMany: "Review order · {n} items",
+      reviewTitle: "Review order",
+      reviewSubOne: "{n} item selected · adjust quantities if needed",
+      reviewSubMany: "{n} items selected · adjust quantities if needed",
+      offerAppliedTag: "✓ Offer applied",
+      doubleOfferTitle: "Flash Double Round",
+      bumpOfferTitle: "Pair with your drink",
+      doubleOfferDesc: "Get a 2nd {nome} right now for {pct}% OFF!",
+      bumpOfferDesc: "Add {nome} now for {pct}% OFF on this order only!",
+      doubleBtn: "Add 2nd round · {preco}",
+      bumpBtn: "Add for {pct}% OFF · {preco}",
+      doubleAppliedNote: "If you remove the 1st unit, the 2nd round discount drops automatically.",
+      bumpAppliedNote: "Valid on this order only while drinks are included.",
+      doubleAppliedBadge: "2nd round -{pct}% applied",
+      bumpAppliedBadge: "Offer -{pct}% applied",
+      secondFor: "2nd for ",
+      forPrice: "For ",
+      obsLabel: "Order note (optional)",
+      obsPlaceholder: "E.g.: No onions, extra ice, less sugar, well done...",
+      backBtn: "Back",
+      confirmSendBtn: "Confirm & send ({n})",
+      callWaiterBtn: "Call waiter",
+      calledWaiterBtn: "Waiter called",
+      askBillBtn: "Request bill",
+      askedBillBtn: "Bill requested",
+      profileTitle: "Profile",
+      phoneLast4: "Phone ending in {n}",
+      noPhone: "No phone",
+      saveWaBtn: "Save tab link to my WhatsApp",
+      saveWaMsg: "My active tab at {bar} (Umbrella #{gs}): {link}",
+      profileHelp: "If you close the browser, simply reopen this page on this phone or tap the link saved in your WhatsApp. Other guests join via the QR Code on their own phone. Only staff can change umbrellas.",
+      peopleAtTable: "Guests at table",
+      last4Prefix: "ending {n}",
+      origClient: "Guest",
+      origWaiter: "Waiter",
+      stPrep: "Preparing",
+      stReady: "Ready",
+      stDeliv: "Delivered",
+      stCanc: "Cancelled",
+      obsPrefix: "Note:",
+      stockLimitToast: "Only {n} left of {nome}",
+      offerAppliedToast: "Offer applied to this order!",
+      orderQueuedToast: "Weak 4G signal: order saved and will send when back online!",
+      orderSentToast: "Order sent to the beach bar!",
+      callQueuedToast: "Offline: request saved and will send automatically!",
+      waiterCalledToast: "Waiter called!",
+      billAskedToast: "Bill requested!",
+      langChangedToast: "Language: English"
+    },
+    es: {
+      mesaAtivaTop: "Mesa activa",
+      guardaSolTitle: "Sombrilla #",
+      guardaSolHero: "Sombrilla #",
+      welcomeTitle: "¡Bienvenido!",
+      welcomeSub: "Ingresa tu nombre y teléfono para vincular tus pedidos.",
+      nameLabel: "Nombre o apodo",
+      namePlaceholder: "Ej: Carlos",
+      phoneLabel: "Teléfono / WhatsApp",
+      enterTableBtn: "Entrar a la mesa",
+      errName: "Ingresa tu nombre o apodo.",
+      errPhone: "Ingresa un número válido (10 u 11 dígitos).",
+      errSameTable: "Este teléfono ya está registrado en esta sombrilla. Cada persona debe usar su propio número.",
+      errOtherTable: "Este teléfono ya está activo en la Sombrilla #{gs}. Pide al mesero cambiar de mesa.",
+      welcomeToast: "¡Bienvenido(a), {nome}!",
+      billPaidTitle: "Cuenta pagada",
+      billPaidSub: "¡Gracias! Tu parte ya fue pagada al mesero.",
+      backHomeBtn: "Volver al inicio",
+      navIni: "Inicio",
+      navCard: "Menú",
+      navCom: "Mi Cuenta",
+      navPer: "Perfil",
+      greetSub: "Hola, {nome}",
+      greetTitle: "¡Bienvenido a la playa!",
+      tabActiveBadge: "Cuenta activa",
+      heroHeader: "CUENTA ACTIVA · PIN ",
+      peopleCount: "{n} persona(s)",
+      openedAt: "Abierta a las {h}",
+      orderingAs: "Pidiendo como: {nome}",
+      statPrep: "Preparando",
+      statDeliv: "Entregados",
+      qaOrder: "Pedir",
+      qaWaiter: "Mesero",
+      qaWaiterCalled: "Llamado",
+      qaBill: "Cuenta",
+      qaBillCalled: "Pedida",
+      qaTable: "Mesa",
+      myTabTitle: "Mi cuenta",
+      seeAll: "Ver todo",
+      noOrders: "Ningún pedido aún.",
+      menuTitle: "Menú",
+      searchPlaceholder: "Buscar en el menú",
+      nothingFound: "Nada encontrado.",
+      splitTable: "Dividir con la mesa",
+      splitBadge: "Dividido con la mesa",
+      soldOut: "Agotado",
+      leftQty: "Quedan {n}",
+      reviewBtnOne: "Revisar pedido · {n} ítem",
+      reviewBtnMany: "Revisar pedido · {n} ítems",
+      reviewTitle: "Revisar pedido",
+      reviewSubOne: "{n} ítem seleccionado · ajusta las cantidades si quieres",
+      reviewSubMany: "{n} ítems seleccionados · ajusta las cantidades si quieres",
+      offerAppliedTag: "✓ Oferta aplicada",
+      doubleOfferTitle: "Doble Ronda Relámpago",
+      bumpOfferTitle: "Para acompañar tu bebida",
+      doubleOfferDesc: "¡Lleva la 2ª unidad de {nome} ahora con {pct}% de descuento!",
+      bumpOfferDesc: "¡Agrega {nome} ahora con {pct}% OFF solo en este envío!",
+      doubleBtn: "Agregar 2ª ronda · {preco}",
+      bumpBtn: "Agregar con {pct}% OFF · {preco}",
+      doubleAppliedNote: "Si quitas la 1ª unidad, el descuento de la 2ª cae automáticamente.",
+      bumpAppliedNote: "Válido solo en este pedido mientras haya bebidas.",
+      doubleAppliedBadge: "2ª ronda -{pct}% aplicada",
+      bumpAppliedBadge: "Oferta -{pct}% aplicada",
+      secondFor: "2ª por ",
+      forPrice: "Por ",
+      obsLabel: "Observación del pedido (opcional)",
+      obsPlaceholder: "Ej: Sin cebolla, sin hielo, poco azúcar, bien cocido...",
+      backBtn: "Volver",
+      confirmSendBtn: "Confirmar y enviar ({n})",
+      callWaiterBtn: "Llamar mesero",
+      calledWaiterBtn: "Mesero llamado",
+      askBillBtn: "Pedir la cuenta",
+      askedBillBtn: "Cuenta pedida",
+      profileTitle: "Perfil",
+      phoneLast4: "Teléfono terminado en {n}",
+      noPhone: "Sin teléfono",
+      saveWaBtn: "Guardar enlace de mi cuenta en WhatsApp",
+      saveWaMsg: "Mi cuenta activa en {bar} (Sombrilla #{gs}): {link}",
+      profileHelp: "Si cierras el navegador, vuelve a abrir esta página en tu celular o toca el enlace guardado en tu WhatsApp. Otras personas entran con el código QR desde su propio teléfono. El cambio de sombrilla lo hace el mesero.",
+      peopleAtTable: "Personas en la mesa",
+      last4Prefix: "final {n}",
+      origClient: "Cliente",
+      origWaiter: "Mesero",
+      stPrep: "Preparando",
+      stReady: "Listo",
+      stDeliv: "Entregado",
+      stCanc: "Cancelado",
+      obsPrefix: "Nota:",
+      stockLimitToast: "Solo quedan {n} de {nome}",
+      offerAppliedToast: "¡Oferta aplicada a este pedido!",
+      orderQueuedToast: "Sin señal 4G: ¡pedido guardado y se enviará al reconectar!",
+      orderSentToast: "¡Pedido enviado al bar!",
+      callQueuedToast: "Sin señal: ¡llamado guardado y se enviará al reconectar!",
+      waiterCalledToast: "¡Mesero llamado!",
+      billAskedToast: "¡Cuenta solicitada!",
+      langChangedToast: "Idioma: Español"
+    }
+  };
+
+  var CAT_MAP = {
+    Bebidas: { en: "Drinks", es: "Bebidas" },
+    "Porções": { en: "Shareable Bites", es: "Porciones" },
+    Porcoes: { en: "Shareable Bites", es: "Porciones" },
+    Lanches: { en: "Snacks", es: "Snacks" },
+    Sobremesas: { en: "Desserts", es: "Postres" },
+    Pratos: { en: "Main Dishes", es: "Platos" },
+    Drinks: { en: "Cocktails", es: "Cócteles" },
+    Petiscos: { en: "Appetizers", es: "Entradas" }
+  };
+
+  function isClientI18nActive() {
+    if (garcom) return false;
+    return appMode === "client_cloud" || (appMode === "demo" && view === "cliente");
+  }
+
+  function curLang() {
+    return isClientI18nActive() ? clientLang : "pt";
+  }
+
+  function t(key, vars) {
+    var lang = curLang();
+    var dict = I18N[lang] || I18N.pt;
+    var str = dict[key] != null ? dict[key] : (I18N.pt[key] != null ? I18N.pt[key] : key);
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        str = str.split("{" + k + "}").join(String(vars[k] == null ? "" : vars[k]));
+      });
+    }
+    return str;
+  }
+
+  function catLabel(c) {
+    var lang = curLang();
+    if (lang === "pt") return c;
+    var entry = CAT_MAP[c] || CAT_MAP[stripAccents(c)];
+    return (entry && entry[lang]) || c;
+  }
+
+  var CULINARY_DICT = [
+    ["agua de coco", "Fresh Coconut Water", "Agua de Coco Natural"],
+    ["caipirinha de morango", "Strawberry Caipirinha", "Caipiriña de Fresa"],
+    ["caipirinha de limao", "Lime Caipirinha", "Caipiriña de Lima"],
+    ["caipirinha", "Brazilian Caipirinha", "Caipiriña"],
+    ["isca de peixe", "Crispy Breaded Fish Strips", "Tiras de Pescado Empanizado"],
+    ["camarao ao alho e oleo", "Garlic Sautéed Shrimp", "Camarones al Ajillo"],
+    ["pastel de camarao", "Crispy Shrimp Pastry", "Empanada Crujiente de Camarón"],
+    ["pastel", "Crispy Brazilian Pastry", "Empanada Crujiente"],
+    ["batata frita", "Crispy French Fries", "Papas Fritas Crujientes"],
+    ["cerveja", "Ice-Cold Beer", "Cerveza Bien Fría"],
+    ["chopp", "Draft Beer", "Cerveza de Barril"],
+    ["refrigerante", "Chilled Soda", "Refresco Frío"],
+    ["suco de maracuja", "Fresh Passion Fruit Juice", "Jugo Natural de Maracuyá"],
+    ["suco de laranja", "Fresh Orange Juice", "Jugo Natural de Naranja"],
+    ["suco de abacaxi", "Fresh Pineapple Juice", "Jugo Natural de Piña"],
+    ["suco", "Fresh Fruit Juice", "Jugo Natural"],
+    ["sanduiche natural", "Fresh Natural Sandwich", "Sándwich Natural"],
+    ["sanduiche", "Sandwich", "Sándwich"],
+    ["acai", "Açaí Bowl", "Bowl de Açaí"],
+    ["picole", "Tropical Fruit Popsicle", "Paleta de Frutas"],
+    ["moqueca", "Brazilian Fish Moqueca", "Moqueca de Pescado"],
+    ["frango", "Chicken", "Pollo"],
+    ["peixe", "Fish", "Pescado"],
+    ["camarao", "Shrimp", "Camarón"],
+    ["carne", "Beef", "Carne"],
+    ["queijo", "Cheese", "Queso"]
+  ];
+
+  function localTranslateMenu(nome, desc) {
+    var nClean = String(nome || "").trim();
+    var dClean = String(desc || "").trim();
+    var nLow = stripAccents(nClean);
+    function guessText(raw, langKey) {
+      var rLow = stripAccents(raw);
+      for (var i = 0; i < CULINARY_DICT.length; i++) {
+        if (rLow.indexOf(CULINARY_DICT[i][0]) !== -1) {
+          if (raw === nClean) return CULINARY_DICT[i][langKey === "en" ? 1 : 2];
+        }
+      }
+      var repMap = langKey === "en"
+        ? [[/\bnatural\b/gi, "Fresh"], [/\bfeito na hora\b/gi, "Made to order"], [/\bcom gelo\b/gi, "with ice"], [/\bgelad[ao]s?\b/gi, "Chilled"], [/\bcrocante\b/gi, "Crispy"], [/\bpor[çc][aã]o\b/gi, "Portion"], [/\bmolho\b/gi, "sauce"], [/\blim[aã]o\b/gi, "lime"], [/\bmorango\b/gi, "strawberry"], [/\bmaracuj[aá]\b/gi, "passion fruit"], [/\bfruta(s)?\b/gi, "fruit"], [/\bsuco\b/gi, "Juice"]]
+        : [[/\bnatural\b/gi, "Natural"], [/\bfeito na hora\b/gi, "Hecho al momento"], [/\bcom gelo\b/gi, "con hielo"], [/\bgelad[ao]s?\b/gi, "Bien frío"], [/\bcrocante\b/gi, "Crujiente"], [/\bpor[çc][aã]o\b/gi, "Porción"], [/\bmolho\b/gi, "salsa"], [/\blim[aã]o\b/gi, "limón"], [/\bmorango\b/gi, "fresa"], [/\bmaracuj[aá]\b/gi, "maracuyá"], [/\bfruta(s)?\b/gi, "frutas"], [/\bsuco\b/gi, "Jugo"]];
+      var out = raw;
+      repMap.forEach(function (pair) { out = out.replace(pair[0], pair[1]); });
+      return out || raw;
+    }
+    var nEn = guessText(nClean, "en");
+    var nEs = guessText(nClean, "es");
+    // Preserva medidas no final do nome (ex: 300ml, 600ml) se a regra simplificada omitiu
+    var mlMatch = nClean.match(/(\d+\s*ml|\d+g)/i);
+    if (mlMatch && nEn.indexOf(mlMatch[1]) === -1 && nLow.length > 0) nEn += " " + mlMatch[1];
+    if (mlMatch && nEs.indexOf(mlMatch[1]) === -1 && nLow.length > 0) nEs += " " + mlMatch[1];
+    return {
+      nomeEn: nEn,
+      descEn: dClean ? guessText(dClean, "en") : "",
+      nomeEs: nEs,
+      descEs: dClean ? guessText(dClean, "es") : ""
+    };
+  }
+
+  function localTranslateObsToPt(text, lang) {
+    var out = String(text || "").trim();
+    if (!out || lang === "pt") return out;
+    var pairs = lang === "es"
+      ? [
+          [/\bpor favor\b/gi, "por favor"],
+          [/\bsin cebolla\b/gi, "sem cebola"],
+          [/\bsin cilantro\b/gi, "sem coentro"],
+          [/\bsin ajo\b/gi, "sem alho"],
+          [/\bsin hielo\b/gi, "sem gelo"],
+          [/\bhielo extra\b/gi, "gelo extra"],
+          [/\bmucho hielo\b/gi, "bastante gelo"],
+          [/\bpoco hielo\b/gi, "pouco gelo"],
+          [/\bsin az[uú]car\b/gi, "sem açúcar"],
+          [/\bpoco az[uú]car\b/gi, "pouco açúcar"],
+          [/\bm[aá]s az[uú]car\b/gi, "mais açúcar"],
+          [/\blim[oó]n extra\b/gi, "limão extra"],
+          [/\bsin sal\b/gi, "sem sal"],
+          [/\bbien cocid[oa]\b/gi, "bem passado"],
+          [/\bt[eé]rmino medio\b/gi, "ao ponto"],
+          [/\bpoco cocid[oa]\b/gi, "mal passado"],
+          [/\bbien fr[ií][ao]\b/gi, "bem gelada"],
+          [/\bmayonesa aparte\b/gi, "maionese à parte"],
+          [/\bsalsa aparte\b/gi, "molho à parte"],
+          [/\bsin mayonesa\b/gi, "sem maionese"],
+          [/\bsin gluten\b/gi, "sem glúten"],
+          [/\bsin lactosa\b/gi, "sem lactose"],
+          [/\bal[eé]rgic[oa] a camar[oó]n\b/gi, "alérgico a camarão"],
+          [/\bal[eé]rgic[oa] a mariscos\b/gi, "alérgico a frutos do mar"],
+          [/\bcon hielo\b/gi, "com gelo"],
+          [/\bcon\b/gi, "com"],
+          [/\bsin\b/gi, "sem"],
+          [/\by\b/gi, "e"]
+        ]
+      : [
+          [/\bplease\b/gi, "por favor"],
+          [/\bwithout onions?\b/gi, "sem cebola"],
+          [/\bno onions?\b/gi, "sem cebola"],
+          [/\bwithout cilantro\b/gi, "sem coentro"],
+          [/\bno cilantro\b/gi, "sem coentro"],
+          [/\bwithout garlic\b/gi, "sem alho"],
+          [/\bno garlic\b/gi, "sem alho"],
+          [/\bwithout ice\b/gi, "sem gelo"],
+          [/\bno ice\b/gi, "sem gelo"],
+          [/\bextra ice\b/gi, "gelo extra"],
+          [/\blight ice\b/gi, "pouco gelo"],
+          [/\bno sugar\b/gi, "sem açúcar"],
+          [/\bwithout sugar\b/gi, "sem açúcar"],
+          [/\bless sugar\b/gi, "pouco açúcar"],
+          [/\bextra sugar\b/gi, "mais açúcar"],
+          [/\bextra lime\b/gi, "limão extra"],
+          [/\bextra lemon\b/gi, "limão extra"],
+          [/\bno salt\b/gi, "sem sal"],
+          [/\bwell done\b/gi, "bem passado"],
+          [/\bmedium rare\b/gi, "ao ponto para mal"],
+          [/\bmedium\b/gi, "ao ponto"],
+          [/\brare\b/gi, "mal passado"],
+          [/\bvery cold\b/gi, "bem gelada"],
+          [/\bice cold\b/gi, "trincando de gelada"],
+          [/\bsauce on the side\b/gi, "molho à parte"],
+          [/\bon the side\b/gi, "à parte"],
+          [/\bno mayo\b/gi, "sem maionese"],
+          [/\bgluten free\b/gi, "sem glúten"],
+          [/\blactose free\b/gi, "sem lactose"],
+          [/\ballergic to shrimp\b/gi, "alérgico a camarão"],
+          [/\bshellfish allergy\b/gi, "alergia a frutos do mar"],
+          [/\bwith ice\b/gi, "com gelo"],
+          [/\bwith\b/gi, "com"],
+          [/\bwithout\b/gi, "sem"],
+          [/\bno\b/gi, "sem"],
+          [/\band\b/gi, "e"]
+        ];
+    pairs.forEach(function (pair) { out = out.replace(pair[0], pair[1]); });
+    out = out.trim();
+    return out ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+  }
+
+  function itemName(m) {
+    if (!m) return "";
+    var lang = curLang();
+    if (lang === "en") return m.nomeEn || localTranslateMenu(m.nome, m.desc).nomeEn || m.nome;
+    if (lang === "es") return m.nomeEs || localTranslateMenu(m.nome, m.desc).nomeEs || m.nome;
+    return m.nome;
+  }
+
+  function itemDesc(m) {
+    if (!m) return "";
+    var lang = curLang();
+    if (lang === "en") return m.descEn || (m.desc ? localTranslateMenu(m.nome, m.desc).descEn : "") || m.desc || "";
+    if (lang === "es") return m.descEs || (m.desc ? localTranslateMenu(m.nome, m.desc).descEs : "") || m.desc || "";
+    return m.desc || "";
+  }
+
+  function orderItemDisplayName(i) {
+    var lang = curLang();
+    if (lang === "pt") return i.n;
+    var baseMenu = i.mid ? menuById(i.mid) : null;
+    if (!baseMenu) {
+      var cleanPt = String(i.n || "").replace(/\s*\((?:2ª Dose|Oferta)\s*-\d+%\)$/, "").trim();
+      baseMenu = activeMenuList().find(function (x) { return x.nome === cleanPt; }) || null;
+    }
+    var baseTitle = baseMenu ? itemName(baseMenu) : i.n;
+    var suffixMatch = String(i.n || "").match(/\((2ª Dose|Oferta)\s*(-\d+%)\)$/);
+    if (suffixMatch) {
+      var tag = suffixMatch[1] === "2ª Dose"
+        ? (lang === "en" ? "2nd Round " : "2ª Ronda ")
+        : (lang === "en" ? "Offer " : "Oferta ");
+      return baseTitle + " (" + tag + suffixMatch[2] + ")";
+    }
+    return baseTitle;
+  }
+
+  function langSwitcherHtml() {
+    return (
+      '<div class="lang-sw" role="group" aria-label="Idioma">' +
+        ["pt", "en", "es"].map(function (code) {
+          return '<button type="button" class="' + (clientLang === code ? "on" : "") + '" data-act="setLang" data-v="' + code + '">' + code.toUpperCase() + "</button>";
+        }).join("") +
+      "</div>"
+    );
+  }
 
   var S = loadDemoState();
 
@@ -804,50 +1327,68 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
   }
 
   var iChip = function (i) {
-    return i.x ? '<span class="chip c-x">Cancelado</span>' : (i.s === "entregue" ? '<span class="chip c-e">Entregue</span>' : (i.s === "pronto" ? '<span class="chip c-b">Feito / Pronto</span>' : '<span class="chip c-p">Preparando</span>'));
+    return i.x
+      ? '<span class="chip c-x">' + esc(t("stCanc")) + "</span>"
+      : (i.s === "entregue"
+        ? '<span class="chip c-e">' + esc(t("stDeliv")) + "</span>"
+        : (i.s === "pronto"
+          ? '<span class="chip c-b">' + esc(t("stReady")) + "</span>"
+          : '<span class="chip c-p">' + esc(t("stPrep")) + "</span>"));
   };
 
   var origPill = function (por) {
     return por === "garçom"
-      ? '<span class="orig-chip orig-garcom">Garçom</span>'
-      : '<span class="orig-chip orig-cliente">Cliente</span>';
+      ? '<span class="orig-chip orig-garcom">' + esc(t("origWaiter")) + "</span>"
+      : '<span class="orig-chip orig-cliente">' + esc(t("origClient")) + "</span>";
   };
 
   var greetHeader = function (nome) {
     return (
       '<div class="greet-bar">' +
-        '<div><div class="greet-sub">Olá, ' + esc(nome || "visitante") + '</div><div class="greet-title">Bem-vindo à praia</div></div>' +
-        '<span class="chip c-e">Comanda ativa</span>' +
+        '<div><div class="greet-sub">' + esc(t("greetSub", { nome: nome || "..." })) + '</div><div class="greet-title">' + esc(t("greetTitle")) + "</div></div>" +
+        '<span class="chip c-e">' + esc(t("tabActiveBadge")) + "</span>" +
       "</div>"
     );
   };
 
+  function renderStaffObs(p, isKds) {
+    if (!p || !p.obs) return "";
+    var cls = isKds ? "obs-kds" : "obs-box";
+    var sty = isKds ? "" : ' style="margin:0 0 6px"';
+    if (p.obsLang && p.obsLang !== "pt" && p.obsOrig) {
+      return '<div class="' + cls + '"' + sty + "><b>Obs (" + esc(String(p.obsLang).toUpperCase()) + " → PT):</b> " + esc(p.obs) + '<div class="obs-orig">Original: "' + esc(p.obsOrig) + '"</div></div>';
+    }
+    return '<div class="' + cls + '"' + sty + "><b>Obs:</b> " + esc(p.obs) + "</div>";
+  }
+
   var orderCardClient = function (p) {
+    var obsTxt = (curLang() !== "pt" && p.obsOrig) ? p.obsOrig : p.obs;
     return (
       '<div class="card">' +
         '<div class="orig-hd">' +
-          '<div class="orig-left">' + origPill(p.por) + '<b>' + esc(p.pn || "") + "</b></div>" +
+          '<div class="orig-left">' + origPill(p.por) + "<b>" + esc(p.pn || "") + "</b></div>" +
           '<span class="s">' + hora(p.em) + "</span>" +
         "</div>" +
         (p.itens || []).map(function (i) { return rowC(i, false); }).join("") +
-        (p.obs ? '<div class="obs-box"><b>Obs:</b> ' + esc(p.obs) + "</div>" : "") +
+        (obsTxt ? '<div class="obs-box"><b>' + esc(t("obsPrefix")) + "</b> " + esc(obsTxt) + "</div>" : "") +
       "</div>"
     );
   };
 
   var rowC = function (i, sub) {
-    return '<div class="r"><div class="g"><div class="' + (i.x ? "cx" : "") + '"><b>' + i.q + "×</b> " + esc(i.n) + "</div>" + (sub ? '<div class="s" style="display:flex;align-items:center;gap:6px;margin-top:2px">' + origPill(i.por) + "<span>" + esc(i.pn || "") + " · " + hora(i.em) + "</span></div>" : "") + "</div>" + iChip(i) + "</div>";
+    return '<div class="r"><div class="g"><div class="' + (i.x ? "cx" : "") + '"><b>' + i.q + "×</b> " + esc(orderItemDisplayName(i)) + "</div>" + (sub ? '<div class="s" style="display:flex;align-items:center;gap:6px;margin-top:2px">' + origPill(i.por) + "<span>" + esc(i.pn || "") + " · " + hora(i.em) + "</span></div>" : "") + "</div>" + iChip(i) + "</div>";
   };
 
   function itemRow(i) {
     var q = cart[i.id] || 0, st = estSt(i), esg = st === "esgotado";
+    var dispNome = itemName(i), dispDesc = itemDesc(i);
     return (
       '<div class="it">' +
         '<div class="ir">' +
-          '<div class="g"><b>' + esc(i.nome) + "</b>" + (i.desc ? '<div class="s">' + esc(i.desc) + "</div>" : "") + '<div class="pr">' + brl(i.preco) + (st === "baixo" ? ' <span class="chip c-p">Restam ' + i.estoque + "</span>" : "") + "</div></div>" +
-          (esg ? '<span class="chip c-d">Esgotado</span>' : '<div class="stp"><button type="button" data-act="menos" data-v="' + esc(i.id) + '" aria-label="Tirar ' + esc(i.nome) + '">' + ic("minus", 16) + "</button><b>" + q + '</b><button type="button" class="pl" data-act="mais" data-v="' + esc(i.id) + '" aria-label="Adicionar ' + esc(i.nome) + '">' + ic("plus", 16) + "</button></div>") +
+          '<div class="g"><b>' + esc(dispNome) + "</b>" + (dispDesc ? '<div class="s">' + esc(dispDesc) + "</div>" : "") + '<div class="pr">' + brl(i.preco) + (st === "baixo" ? ' <span class="chip c-p">' + esc(t("leftQty", { n: i.estoque })) + "</span>" : "") + "</div></div>" +
+          (esg ? '<span class="chip c-d">' + esc(t("soldOut")) + "</span>" : '<div class="stp"><button type="button" data-act="menos" data-v="' + esc(i.id) + '" aria-label="- ' + esc(dispNome) + '">' + ic("minus", 16) + "</button><b>" + q + '</b><button type="button" class="pl" data-act="mais" data-v="' + esc(i.id) + '" aria-label="+ ' + esc(dispNome) + '">' + ic("plus", 16) + "</button></div>") +
         "</div>" +
-        (q && !esg ? '<button type="button" class="tgl' + (divSet[i.id] ? " on" : "") + '" data-act="dvd" data-v="' + esc(i.id) + '">' + (divSet[i.id] ? ic("check", 14) + " " : "") + "Dividir com a mesa</button>" : "") +
+        (q && !esg ? '<button type="button" class="tgl' + (divSet[i.id] ? " on" : "") + '" data-act="dvd" data-v="' + esc(i.id) + '">' + (divSet[i.id] ? ic("check", 14) + " " : "") + esc(t("splitTable")) + "</button>" : "") +
       "</div>"
     );
   }
@@ -857,17 +1398,21 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     listAll.forEach(function (i) { if (cats.indexOf(i.cat) === -1) cats.push(i.cat); });
     if (cats.length && cats.indexOf(cat) === -1) cat = cats[0];
     var sq = stripAccents(busca);
-    var list = listAll.filter(function (i) { return sq ? stripAccents(i.nome + " " + (i.desc || "")).indexOf(sq) !== -1 : i.cat === cat; });
+    var list = listAll.filter(function (i) {
+      if (!sq) return i.cat === cat;
+      var hay = [i.nome, i.desc, i.nomeEn, i.descEn, i.nomeEs, i.descEs].filter(Boolean).join(" ");
+      return stripAccents(hay).indexOf(sq) !== -1;
+    });
     return (
-      '<div class="srch">' + ic("search", 18) + '<input id="busca" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio" value="' + esc(busca) + '"></div>' +
-      '<div class="chips">' + cats.map(function (k) { return '<button type="button" class="' + (k === cat && !sq ? "on" : "") + '" data-act="cat" data-v="' + esc(k) + '">' + esc(k) + "</button>"; }).join("") + "</div>" +
-      '<div class="card" style="padding:2px 14px">' + (list.map(itemRow).join("") || '<p class="m">Nada encontrado.</p>') + "</div>"
+      '<div class="srch">' + ic("search", 18) + '<input id="busca" type="search" placeholder="' + esc(t("searchPlaceholder")) + '" aria-label="' + esc(t("searchPlaceholder")) + '" value="' + esc(busca) + '"></div>' +
+      '<div class="chips">' + cats.map(function (k) { return '<button type="button" class="' + (k === cat && !sq ? "on" : "") + '" data-act="cat" data-v="' + esc(k) + '">' + esc(catLabel(k)) + "</button>"; }).join("") + "</div>" +
+      '<div class="card" style="padding:2px 14px">' + (list.map(itemRow).join("") || '<p class="m">' + esc(t("nothingFound")) + "</p>") + "</div>"
     );
   }
 
   function sendBar(g) {
     var n = Object.values(cart).reduce(function (a, b) { return a + b; }, 0);
-    return n ? '<div class="sb' + (g ? " g" : "") + '"><div class="in"><button type="button" class="hot full" data-act="abrirRevisao">Revisar pedido · ' + n + (n > 1 ? " itens" : " item") + "</button></div></div>" : "";
+    return n ? '<div class="sb' + (g ? " g" : "") + '"><div class="in"><button type="button" class="hot full" data-act="abrirRevisao">' + esc(t(n > 1 ? "reviewBtnMany" : "reviewBtnOne", { n: n })) + "</button></div></div>" : "";
   }
 
   var isBarSector = function (m) {
@@ -985,22 +1530,23 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       var m = menuById(id);
       if (!m) return "";
       var q = cart[id] || 0;
+      var dispNome = itemName(m);
       var hasOffer = offer && offer.applied && offer.item && offer.item.id === id;
-      var badgeTxt = hasOffer ? (offer.type === "double" ? " · 2ª dose -" + offer.pct + "% aplicada" : " · Oferta -" + offer.pct + "% aplicada") : "";
+      var badgeTxt = hasOffer ? t(offer.type === "double" ? "doubleAppliedBadge" : "bumpAppliedBadge", { pct: offer.pct }) : "";
       return (
         '<div class="it">' +
           '<div class="ir">' +
-            '<div class="g"><b>' + esc(m.nome) + "</b>" +
-              (hasOffer ? '<div class="s" style="color:var(--green-ink);font-weight:700">' + esc(badgeTxt.replace(" · ", "")) + "</div>" : "") +
-              (divSet[id] ? '<div class="s" style="color:var(--acc);font-weight:700">Dividido com a mesa</div>' : "") +
+            '<div class="g"><b>' + esc(dispNome) + "</b>" +
+              (hasOffer ? '<div class="s" style="color:var(--green-ink);font-weight:700">' + esc(badgeTxt) + "</div>" : "") +
+              (divSet[id] ? '<div class="s" style="color:var(--acc);font-weight:700">' + esc(t("splitBadge")) + "</div>" : "") +
             "</div>" +
             '<div class="stp">' +
-              '<button type="button" data-act="menos" data-v="' + esc(id) + '" aria-label="Tirar ' + esc(m.nome) + '">' + ic("minus", 16) + "</button>" +
+              '<button type="button" data-act="menos" data-v="' + esc(id) + '" aria-label="- ' + esc(dispNome) + '">' + ic("minus", 16) + "</button>" +
               "<b>" + q + "</b>" +
-              '<button type="button" class="pl" data-act="mais" data-v="' + esc(id) + '" aria-label="Adicionar ' + esc(m.nome) + '">' + ic("plus", 16) + "</button>" +
+              '<button type="button" class="pl" data-act="mais" data-v="' + esc(id) + '" aria-label="+ ' + esc(dispNome) + '">' + ic("plus", 16) + "</button>" +
             "</div>" +
           "</div>" +
-          '<button type="button" class="tgl' + (divSet[id] ? " on" : "") + '" data-act="dvd" data-v="' + esc(id) + '">' + (divSet[id] ? ic("check", 14) + " " : "") + "Dividir com a mesa</button>" +
+          '<button type="button" class="tgl' + (divSet[id] ? " on" : "") + '" data-act="dvd" data-v="' + esc(id) + '">' + (divSet[id] ? ic("check", 14) + " " : "") + esc(t("splitTable")) + "</button>" +
         "</div>"
       );
     }).join("");
@@ -1008,27 +1554,24 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     var offerHtml = "";
     if (offer) {
       var mOf = offer.item;
+      var mOfNome = itemName(mOf);
       if (offer.applied) {
         offerHtml =
           '<div class="upsell-card applied">' +
-            '<div class="upsell-hd"><span class="upsell-tag">✓ Oferta aplicada</span><span class="chip c-e">-' + offer.pct + '% OFF</span></div>' +
-            '<div><b>' + esc(mOf.nome) + '</b>' +
-              '<div class="upsell-price"><s>' + brl(offer.origPrice) + "</s> " + (offer.type === "double" ? "2ª por " : "Por ") + brl(offer.promoPrice) + "</div>" +
-              '<div class="xs" style="margin-top:3px">' + (offer.type === "double" ? "Se remover a 1ª unidade, o desconto da 2ª cai automaticamente." : "Válida somente neste pedido enquanto houver bebidas.") + "</div>" +
+            '<div class="upsell-hd"><span class="upsell-tag">' + esc(t("offerAppliedTag")) + '</span><span class="chip c-e">-' + offer.pct + "% OFF</span></div>" +
+            "<div><b>" + esc(mOfNome) + "</b>" +
+              '<div class="upsell-price"><s>' + brl(offer.origPrice) + "</s> " + esc(offer.type === "double" ? t("secondFor") : t("forPrice")) + brl(offer.promoPrice) + "</div>" +
+              '<div class="xs" style="margin-top:3px">' + esc(t(offer.type === "double" ? "doubleAppliedNote" : "bumpAppliedNote")) + "</div>" +
             "</div>" +
           "</div>";
       } else {
-        var titleTxt = offer.type === "double" ? "Dose Dupla Relâmpago" : "Para acompanhar sua bebida";
-        var descTxt = offer.type === "double"
-          ? "Leve a 2ª unidade de " + esc(mOf.nome) + " agora com " + offer.pct + "% de desconto!"
-          : "Adicione " + esc(mOf.nome) + " agora com " + offer.pct + "% OFF só neste envio!";
-        var btnTxt = offer.type === "double"
-          ? "Adicionar 2ª dose · " + brl(offer.promoPrice)
-          : "Adicionar com " + offer.pct + "% OFF · " + brl(offer.promoPrice);
+        var titleTxt = t(offer.type === "double" ? "doubleOfferTitle" : "bumpOfferTitle");
+        var descTxt = esc(t(offer.type === "double" ? "doubleOfferDesc" : "bumpOfferDesc", { nome: mOfNome, pct: offer.pct }));
+        var btnTxt = esc(t(offer.type === "double" ? "doubleBtn" : "bumpBtn", { pct: offer.pct, preco: brl(offer.promoPrice) }));
         offerHtml =
           '<div class="upsell-card">' +
-            '<div class="upsell-hd"><span class="upsell-tag">' + titleTxt + '</span><span class="chip c-b">-' + offer.pct + '% OFF</span></div>' +
-            '<div style="font-size:13.5px;margin-bottom:8px"><b>' + descTxt + '</b><div class="upsell-price"><s>' + brl(offer.origPrice) + "</s> " + (offer.type === "double" ? "2ª por " : "Por ") + brl(offer.promoPrice) + "</div></div>" +
+            '<div class="upsell-hd"><span class="upsell-tag">' + esc(titleTxt) + '</span><span class="chip c-b">-' + offer.pct + "% OFF</span></div>" +
+            '<div style="font-size:13.5px;margin-bottom:8px"><b>' + descTxt + '</b><div class="upsell-price"><s>' + brl(offer.origPrice) + "</s> " + esc(offer.type === "double" ? t("secondFor") : t("forPrice")) + brl(offer.promoPrice) + "</div></div>" +
             '<button type="button" class="pri full sm" data-act="aceitarUpsell" data-v="' + offer.type + "|" + esc(mOf.id) + '">' + btnTxt + "</button>" +
           "</div>";
       }
@@ -1036,21 +1579,21 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
 
     modal.hidden = false;
     modal.innerHTML =
-      '<div class="rev-sheet" role="dialog" aria-modal="true" aria-label="Revisar pedido">' +
+      '<div class="rev-sheet" role="dialog" aria-modal="true" aria-label="' + esc(t("reviewTitle")) + '">' +
         '<div class="rev-hd">' +
-          '<div><h3>Revisar pedido</h3><div class="s">' + totalUn + (totalUn > 1 ? " itens selecionados" : " item selecionado") + " · ajuste quantidades se precisar</div></div>" +
-          '<button type="button" class="sm" data-act="fecharRevisao" aria-label="Fechar">✕</button>' +
+          "<div><h3>" + esc(t("reviewTitle")) + '</h3><div class="s">' + esc(t(totalUn > 1 ? "reviewSubMany" : "reviewSubOne", { n: totalUn })) + "</div></div>" +
+          '<button type="button" class="sm" data-act="fecharRevisao" aria-label="' + esc(t("backBtn")) + '">✕</button>' +
         "</div>" +
         '<div class="rev-body">' +
           rows +
           offerHtml +
-          '<label for="ped-obs">Observação do pedido (opcional)</label>' +
-          '<textarea id="ped-obs" maxlength="240" placeholder="Ex: Sem cebola, cerveja trincando, pouco gelo, ponto da carne...">' + esc(draftOrderObs) + "</textarea>" +
+          '<label for="ped-obs">' + esc(t("obsLabel")) + "</label>" +
+          '<textarea id="ped-obs" maxlength="240" placeholder="' + esc(t("obsPlaceholder")) + '">' + esc(draftOrderObs) + "</textarea>" +
         "</div>" +
         '<div class="rev-foot">' +
           '<div class="btns" style="margin-top:0">' +
-            '<button type="button" data-act="fecharRevisao">Voltar</button>' +
-            '<button type="button" class="hot" data-act="enviar">Confirmar e enviar (' + totalUn + ")</button>" +
+            '<button type="button" data-act="fecharRevisao">' + esc(t("backBtn")) + "</button>" +
+            '<button type="button" class="hot" data-act="enviar">' + esc(t("confirmSendBtn", { n: totalUn })) + "</button>" +
           "</div>" +
         "</div>" +
       "</div>";
@@ -1143,19 +1686,19 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
 
     if (!eu) {
       return (
-        '<div class="hd2"><div><small>' + esc(bar.nome) + "</small><h1>Guarda-sol " + com.gs + "</h1></div></div>" +
-        '<div class="card"><h2>Bem-vindo!</h2><p class="m" style="margin:6px 0 0">Informe seu nome e celular para vincular seus pedidos nesta mesa.</p>' +
-        '<label for="pn">Nome ou apelido</label><input id="pn" placeholder="Ex: Lucas" value="' + esc(draftGuestNome) + '">' +
-        '<label for="fone">Celular com DDD</label><input id="fone" type="tel" inputmode="numeric" placeholder="(13) 99812-9912" value="' + esc(draftGuestFone) + '">' +
-        '<div class="err" id="e-fone"></div><button type="button" class="pri full" style="margin-top:12px" data-act="entrarP">Entrar na comanda</button></div>'
+        '<div class="hd2"><div><small>' + esc(bar.nome) + "</small><h1>" + esc(t("guardaSolTitle")) + com.gs + "</h1></div></div>" +
+        '<div class="card"><h2>' + esc(t("welcomeTitle")) + '</h2><p class="m" style="margin:6px 0 0">' + esc(t("welcomeSub")) + "</p>" +
+        '<label for="pn">' + esc(t("nameLabel")) + '</label><input id="pn" placeholder="' + esc(t("namePlaceholder")) + '" value="' + esc(draftGuestNome) + '">' +
+        '<label for="fone">' + esc(t("phoneLabel")) + '</label><input id="fone" type="tel" inputmode="numeric" placeholder="(13) 99812-9912" value="' + esc(draftGuestFone) + '">' +
+        '<div class="err" id="e-fone"></div><button type="button" class="pri full" style="margin-top:12px" data-act="entrarP">' + esc(t("enterTableBtn")) + "</button></div>"
       );
     }
 
     if (pagosIds.indexOf(eu.id) !== -1) {
-      return '<div class="card"><h2>Conta paga</h2><p class="m">Obrigado! Sua parte já foi recebida pelo garçom.</p><button type="button" class="pri full" data-act="sairMesa">Voltar ao início</button></div>';
+      return '<div class="card"><h2>' + esc(t("billPaidTitle")) + '</h2><p class="m">' + esc(t("billPaidSub")) + '</p><button type="button" class="pri full" data-act="sairMesa">' + esc(t("backHomeBtn")) + "</button></div>";
     }
 
-    bnav([["home", "Início", "ini"], ["menu", "Cardápio", "card"], ["list", "Comanda", "com"], ["user", "Perfil", "per"]], tabC, "goC");
+    bnav([["home", t("navIni"), "ini"], ["menu", t("navCard"), "card"], ["list", t("navCom"), "com"], ["user", t("navPer"), "per"]], tabC, "goC");
 
     var all = [];
     peds.forEach(function (p) {
@@ -1167,25 +1710,25 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     var ac = all.filter(function (i) { return !i.x; });
     var ch = com.ch || {};
 
-    if (tabC === "card") return greetHeader(eu.nome) + '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Cardápio</h1></div></div>" + menuHTML() + sendBar(false);
+    if (tabC === "card") return greetHeader(eu.nome) + '<div class="hd2"><div><small>' + esc(t("guardaSolTitle")) + com.gs + "</small><h1>" + esc(t("menuTitle")) + "</h1></div></div>" + menuHTML() + sendBar(false);
     if (tabC === "com") {
       return (
         greetHeader(eu.nome) +
-        '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Minha comanda</h1></div></div>" +
-        (peds.length ? peds.slice().reverse().map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">Nenhum pedido ainda.</p></div>') +
-        '<div class="btns"><button type="button" data-act="chama" data-v="garcom">' + (ch.garcom ? "Garçom chamado" : "Chamar garçom") + '</button><button type="button" data-act="chama" data-v="conta">' + (ch.conta ? "Conta pedida" : "Pedir a conta") + "</button></div>"
+        '<div class="hd2"><div><small>' + esc(t("guardaSolTitle")) + com.gs + "</small><h1>" + esc(t("myTabTitle")) + "</h1></div></div>" +
+        (peds.length ? peds.slice().reverse().map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">' + esc(t("noOrders")) + "</p></div>") +
+        '<div class="btns"><button type="button" data-act="chama" data-v="garcom">' + esc(ch.garcom ? t("calledWaiterBtn") : t("callWaiterBtn")) + '</button><button type="button" data-act="chama" data-v="conta">' + esc(ch.conta ? t("askedBillBtn") : t("askBillBtn")) + "</button></div>"
       );
     }
     if (tabC === "per") {
       var myLink = window.location.origin + window.location.pathname + "?qr=" + encodeURIComponent(com.tok);
-      var waSaveMsg = encodeURIComponent("Minha comanda ativa na " + bar.nome + " (Guarda-Sol #" + String(com.gs).padStart(2, "0") + "): " + myLink);
+      var waSaveMsg = encodeURIComponent(t("saveWaMsg", { bar: bar.nome, gs: String(com.gs).padStart(2, "0"), link: myLink }));
       return (
         greetHeader(eu.nome) +
-        '<div class="hd2"><div><small>Guarda-sol ' + com.gs + "</small><h1>Perfil</h1></div></div>" +
-        '<div class="card"><h3>' + esc(eu.nome) + '</h3><p class="s" style="margin:2px 0 10px">' + (eu.fone ? "Celular final " + esc(eu.fone.slice(-4)) : "Sem celular") + "</p>" +
-        '<a class="btn grn full" style="margin-bottom:10px" href="https://wa.me/?text=' + waSaveMsg + '" target="_blank" rel="noopener">Salvar link da comanda no meu WhatsApp</a>' +
-        '<p class="xs" style="margin:0">Se fechar o navegador, basta abrir o site novamente neste celular ou tocar no link salvo no seu WhatsApp. Outras pessoas da mesa entram pelo QR Code com o próprio celular. Para trocar de guarda-sol, solicite ao atendente.</p></div>' +
-        '<div class="card"><h3>Pessoas da mesa</h3>' + Object.values(com.pess || {}).map(function (p) { return '<div class="r"><div class="g"><b>' + esc(p.nome) + '</b></div><span class="s">' + (p.fone ? "final " + esc(p.fone.slice(-4)) : "") + "</span></div>"; }).join("") + "</div>"
+        '<div class="hd2"><div><small>' + esc(t("guardaSolTitle")) + com.gs + "</small><h1>" + esc(t("profileTitle")) + "</h1></div></div>" +
+        '<div class="card"><h3>' + esc(eu.nome) + '</h3><p class="s" style="margin:2px 0 10px">' + esc(eu.fone ? t("phoneLast4", { n: eu.fone.slice(-4) }) : t("noPhone")) + "</p>" +
+        '<a class="btn grn full" style="margin-bottom:10px" href="https://wa.me/?text=' + waSaveMsg + '" target="_blank" rel="noopener">' + esc(t("saveWaBtn")) + "</a>" +
+        '<p class="xs" style="margin:0">' + esc(t("profileHelp")) + "</p></div>" +
+        '<div class="card"><h3>' + esc(t("peopleAtTable")) + "</h3>" + Object.values(com.pess || {}).map(function (p) { return '<div class="r"><div class="g"><b>' + esc(p.nome) + '</b></div><span class="s">' + (p.fone ? esc(t("last4Prefix", { n: p.fone.slice(-4) })) : "") + "</span></div>"; }).join("") + "</div>"
       );
     }
 
@@ -1193,12 +1736,12 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     var en = ac.filter(function (i) { return i.s === "entregue"; }).reduce(function (a, i) { return a + i.q; }, 0);
     return (
       greetHeader(eu.nome) +
-      '<div class="hero"><div class="hd"><div><small>COMANDA ATIVA · PIN ' + esc(com.pin) + "</small><h1>Guarda-Sol #" + String(com.gs).padStart(2, "0") + "</h1></div></div>" +
-      '<div class="chs"><span>' + Object.keys(com.pess || {}).length + " pessoa(s)</span><span>Aberta às " + hora(com.abertaEm) + "</span><span>Pedindo como: " + esc(eu.nome) + "</span></div>" +
-      '<div class="st"><div><small>Preparando</small><b>' + pr + "</b></div><div><small>Entregues</small><b>" + en + "</b></div></div></div>" +
-      '<div class="qa"><button type="button" class="q pd" data-act="goC" data-v="card"><span>' + ic("plus") + '</span>Pedir</button><button type="button" class="q" data-act="chama" data-v="garcom"><span>' + ic("bellr") + "</span>" + (ch.garcom ? "Chamado" : "Garçom") + '</button><button type="button" class="q" data-act="chama" data-v="conta"><span>' + ic("receipt") + "</span>" + (ch.conta ? "Pedida" : "Conta") + '</button><button type="button" class="q" data-act="goC" data-v="per"><span>' + ic("users") + '</span>Mesa</button></div>' +
-      '<div class="sec"><b>Minha comanda</b><button type="button" class="ln" data-act="goC" data-v="com">Ver tudo</button></div>' +
-      (peds.length ? peds.slice().reverse().slice(0, 3).map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">Nenhum pedido ainda.</p></div>')
+      '<div class="hero"><div class="hd"><div><small>' + esc(t("heroHeader")) + esc(com.pin) + "</small><h1>" + esc(t("guardaSolHero")) + String(com.gs).padStart(2, "0") + "</h1></div></div>" +
+      '<div class="chs"><span>' + esc(t("peopleCount", { n: Object.keys(com.pess || {}).length })) + "</span><span>" + esc(t("openedAt", { h: hora(com.abertaEm) })) + "</span><span>" + esc(t("orderingAs", { nome: eu.nome })) + "</span></div>" +
+      '<div class="st"><div><small>' + esc(t("statPrep")) + "</small><b>" + pr + "</b></div><div><small>" + esc(t("statDeliv")) + "</small><b>" + en + "</b></div></div></div>" +
+      '<div class="qa"><button type="button" class="q pd" data-act="goC" data-v="card"><span>' + ic("plus") + "</span>" + esc(t("qaOrder")) + '</button><button type="button" class="q" data-act="chama" data-v="garcom"><span>' + ic("bellr") + "</span>" + esc(ch.garcom ? t("qaWaiterCalled") : t("qaWaiter")) + '</button><button type="button" class="q" data-act="chama" data-v="conta"><span>' + ic("receipt") + "</span>" + esc(ch.conta ? t("qaBillCalled") : t("qaBill")) + '</button><button type="button" class="q" data-act="goC" data-v="per"><span>' + ic("users") + "</span>" + esc(t("qaTable")) + "</button></div>" +
+      '<div class="sec"><b>' + esc(t("myTabTitle")) + '</b><button type="button" class="ln" data-act="goC" data-v="com">' + esc(t("seeAll")) + "</button></div>" +
+      (peds.length ? peds.slice().reverse().slice(0, 3).map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">' + esc(t("noOrders")) + "</p></div>")
     );
   }
 
@@ -1234,42 +1777,52 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     var eu = curPid ? (com.pess || {})[curPid] : null, pg = com.pagos || [];
     if (!eu) {
       return (
-        '<div class="hd2"><div><small>' + esc(cfg().nome) + "</small><h1>Guarda-Sol #" + String(com.gs).padStart(2, "0") + "</h1></div></div>" +
-        '<div class="card"><h2>Bem-vindo!</h2><p class="m" style="margin:6px 0 0">Informe seu nome e celular para vincular seus pedidos.</p>' +
-        '<label for="pn">Nome ou apelido</label><input id="pn" placeholder="Ex: Lucas" value="' + esc(draftGuestNome) + '">' +
-        '<label for="fone">Celular com DDD</label><input id="fone" type="tel" inputmode="numeric" placeholder="(13) 99812-9912" value="' + esc(draftGuestFone) + '">' +
-        '<div class="err" id="e-fone"></div><button type="button" class="pri full" style="margin-top:12px" data-act="entrarP">Entrar na comanda</button></div>'
+        '<div class="hd desk-only" style="margin-bottom:8px"><span></span>' + langSwitcherHtml() + "</div>" +
+        '<div class="hd2"><div><small>' + esc(cfg().nome) + "</small><h1>" + esc(t("guardaSolHero")) + String(com.gs).padStart(2, "0") + "</h1></div></div>" +
+        '<div class="card"><h2>' + esc(t("welcomeTitle")) + '</h2><p class="m" style="margin:6px 0 0">' + esc(t("welcomeSub")) + "</p>" +
+        '<label for="pn">' + esc(t("nameLabel")) + '</label><input id="pn" placeholder="' + esc(t("namePlaceholder")) + '" value="' + esc(draftGuestNome) + '">' +
+        '<label for="fone">' + esc(t("phoneLabel")) + '</label><input id="fone" type="tel" inputmode="numeric" placeholder="(13) 99812-9912" value="' + esc(draftGuestFone) + '">' +
+        '<div class="err" id="e-fone"></div><button type="button" class="pri full" style="margin-top:12px" data-act="entrarP">' + esc(t("enterTableBtn")) + "</button></div>"
       );
     }
     if (pg.some(function (x) { return x.pid === eu.id; })) {
-      return '<div class="card"><h2>Conta paga</h2><p class="m">Obrigado! Sua parte já foi recebida.</p><button type="button" class="pri full" data-act="sairMesa">Voltar ao início</button></div>';
+      return '<div class="card"><h2>' + esc(t("billPaidTitle")) + '</h2><p class="m">' + esc(t("billPaidSub")) + '</p><button type="button" class="pri full" data-act="sairMesa">' + esc(t("backHomeBtn")) + "</button></div>";
     }
-    bnav([["home", "Início", "ini"], ["menu", "Cardápio", "card"], ["list", "Comanda", "com"], ["user", "Perfil", "per"]], tabC, "goC");
-    var deskCliTabs = '<div class="chips desk-only"><button type="button" class="' + (tabC === "ini" ? "on" : "") + '" data-act="goC" data-v="ini">Início</button><button type="button" class="' + (tabC === "card" ? "on" : "") + '" data-act="goC" data-v="card">Cardápio</button><button type="button" class="' + (tabC === "com" ? "on" : "") + '" data-act="goC" data-v="com">Comanda</button><button type="button" class="' + (tabC === "per" ? "on" : "") + '" data-act="goC" data-v="per">Perfil</button></div>';
+    bnav([["home", t("navIni"), "ini"], ["menu", t("navCard"), "card"], ["list", t("navCom"), "com"], ["user", t("navPer"), "per"]], tabC, "goC");
+    var deskCliTabs =
+      '<div class="hd desk-only" style="margin-bottom:10px;gap:8px;flex-wrap:wrap">' +
+        '<div class="chips" style="padding:0">' +
+          '<button type="button" class="' + (tabC === "ini" ? "on" : "") + '" data-act="goC" data-v="ini">' + esc(t("navIni")) + "</button>" +
+          '<button type="button" class="' + (tabC === "card" ? "on" : "") + '" data-act="goC" data-v="card">' + esc(t("navCard")) + "</button>" +
+          '<button type="button" class="' + (tabC === "com" ? "on" : "") + '" data-act="goC" data-v="com">' + esc(t("navCom")) + "</button>" +
+          '<button type="button" class="' + (tabC === "per" ? "on" : "") + '" data-act="goC" data-v="per">' + esc(t("navPer")) + "</button>" +
+        "</div>" +
+        langSwitcherHtml() +
+      "</div>";
     var pedsCom = pedsDe(com.id);
     var all = pedsCom.flatMap(function (p) { return p.itens.map(function (i) { return Object.assign({}, i, { em: p.em, pn: p.pn, por: p.por }); }); }).sort(function (a, b) { return b.em - a.em; });
     var ac = all.filter(function (i) { return !i.x; }), ch = com.ch || {};
-    if (tabC === "card") return deskCliTabs + greetHeader(eu.nome) + '<div class="hd2"><div><small>Guarda-Sol #' + String(com.gs).padStart(2, "0") + "</small><h1>Cardápio</h1></div></div>" + menuHTML() + sendBar(false);
+    if (tabC === "card") return deskCliTabs + greetHeader(eu.nome) + '<div class="hd2"><div><small>' + esc(t("guardaSolHero")) + String(com.gs).padStart(2, "0") + "</small><h1>" + esc(t("menuTitle")) + "</h1></div></div>" + menuHTML() + sendBar(false);
     if (tabC === "com") {
       return (
         deskCliTabs +
         greetHeader(eu.nome) +
-        '<div class="hd2"><div><small>Guarda-Sol #' + String(com.gs).padStart(2, "0") + "</small><h1>Minha comanda</h1></div></div>" +
-        (pedsCom.length ? pedsCom.slice().reverse().map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">Nenhum pedido ainda.</p></div>') +
-        '<div class="btns"><button type="button" data-act="chama" data-v="garcom">' + (ch.garcom ? "Garçom chamado" : "Chamar garçom") + '</button><button type="button" data-act="chama" data-v="conta">' + (ch.conta ? "Conta pedida" : "Pedir a conta") + "</button></div>"
+        '<div class="hd2"><div><small>' + esc(t("guardaSolHero")) + String(com.gs).padStart(2, "0") + "</small><h1>" + esc(t("myTabTitle")) + "</h1></div></div>" +
+        (pedsCom.length ? pedsCom.slice().reverse().map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">' + esc(t("noOrders")) + "</p></div>") +
+        '<div class="btns"><button type="button" data-act="chama" data-v="garcom">' + esc(ch.garcom ? t("calledWaiterBtn") : t("callWaiterBtn")) + '</button><button type="button" data-act="chama" data-v="conta">' + esc(ch.conta ? t("askedBillBtn") : t("askBillBtn")) + "</button></div>"
       );
     }
     if (tabC === "per") {
       var myDemoLink = window.location.origin + window.location.pathname + "?qr=" + encodeURIComponent(com.tok);
-      var waDemoMsg = encodeURIComponent("Minha comanda ativa na " + cfg().nome + " (Guarda-Sol #" + String(com.gs).padStart(2, "0") + "): " + myDemoLink);
+      var waDemoMsg = encodeURIComponent(t("saveWaMsg", { bar: cfg().nome, gs: String(com.gs).padStart(2, "0"), link: myDemoLink }));
       return (
         deskCliTabs +
         greetHeader(eu.nome) +
-        '<div class="hd2"><div><small>Guarda-Sol #' + String(com.gs).padStart(2, "0") + "</small><h1>Perfil</h1></div></div>" +
-        '<div class="card"><h3>' + esc(eu.nome) + '</h3><p class="s" style="margin:2px 0 10px">' + (eu.fone ? "Celular final " + esc(eu.fone.slice(-4)) : "Sem celular") + "</p>" +
-        '<a class="btn grn full" style="margin-bottom:10px" href="https://wa.me/?text=' + waDemoMsg + '" target="_blank" rel="noopener">Salvar link da comanda no meu WhatsApp</a>' +
-        '<p class="xs" style="margin:0">Se fechar o navegador, basta abrir o site novamente neste celular ou tocar no link salvo no seu WhatsApp. Outras pessoas da mesa entram pelo QR Code com o próprio celular. A troca de guarda-sol só pode ser feita pelo atendente.</p></div>' +
-        '<div class="card"><h3>Pessoas da mesa</h3>' + Object.values(com.pess).map(function (p) { return '<div class="r"><div class="g"><b>' + esc(p.nome) + '</b></div><span class="s">' + (p.fone ? "final " + esc(p.fone.slice(-4)) : "") + "</span></div>"; }).join("") + "</div>"
+        '<div class="hd2"><div><small>' + esc(t("guardaSolHero")) + String(com.gs).padStart(2, "0") + "</small><h1>" + esc(t("profileTitle")) + "</h1></div></div>" +
+        '<div class="card"><h3>' + esc(eu.nome) + '</h3><p class="s" style="margin:2px 0 10px">' + esc(eu.fone ? t("phoneLast4", { n: eu.fone.slice(-4) }) : t("noPhone")) + "</p>" +
+        '<a class="btn grn full" style="margin-bottom:10px" href="https://wa.me/?text=' + waDemoMsg + '" target="_blank" rel="noopener">' + esc(t("saveWaBtn")) + "</a>" +
+        '<p class="xs" style="margin:0">' + esc(t("profileHelp")) + "</p></div>" +
+        '<div class="card"><h3>' + esc(t("peopleAtTable")) + "</h3>" + Object.values(com.pess).map(function (p) { return '<div class="r"><div class="g"><b>' + esc(p.nome) + '</b></div><span class="s">' + (p.fone ? esc(t("last4Prefix", { n: p.fone.slice(-4) })) : "") + "</span></div>"; }).join("") + "</div>"
       );
     }
     var pr = ac.filter(function (i) { return i.s !== "entregue"; }).reduce(function (a, i) { return a + i.q; }, 0);
@@ -1277,12 +1830,12 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     return (
       deskCliTabs +
       greetHeader(eu.nome) +
-      '<div class="hero"><div class="hd"><div><small>COMANDA ATIVA · PIN ' + esc(com.pin) + "</small><h1>Guarda-Sol #" + String(com.gs).padStart(2, "0") + "</h1></div></div>" +
-      '<div class="chs"><span>' + Object.keys(com.pess).length + " pessoa(s)</span><span>Aberta às " + hora(com.abertaEm) + "</span><span>Pedindo como: " + esc(eu.nome) + "</span></div>" +
-      '<div class="st"><div><small>Preparando</small><b>' + pr + "</b></div><div><small>Entregues</small><b>" + en + "</b></div></div></div>" +
-      '<div class="qa"><button type="button" class="q pd" data-act="goC" data-v="card"><span>' + ic("plus") + '</span>Pedir</button><button type="button" class="q" data-act="chama" data-v="garcom"><span>' + ic("bellr") + "</span>" + (ch.garcom ? "Chamado" : "Garçom") + '</button><button type="button" class="q" data-act="chama" data-v="conta"><span>' + ic("receipt") + "</span>" + (ch.conta ? "Pedida" : "Conta") + '</button><button type="button" class="q" data-act="goC" data-v="per"><span>' + ic("users") + '</span>Mesa</button></div>' +
-      '<div class="sec"><b>Minha comanda</b><button type="button" class="ln" data-act="goC" data-v="com">Ver tudo</button></div>' +
-      (pedsCom.length ? pedsCom.slice().reverse().slice(0, 3).map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">Nenhum pedido ainda.</p></div>')
+      '<div class="hero"><div class="hd"><div><small>' + esc(t("heroHeader")) + esc(com.pin) + "</small><h1>" + esc(t("guardaSolHero")) + String(com.gs).padStart(2, "0") + "</h1></div></div>" +
+      '<div class="chs"><span>' + esc(t("peopleCount", { n: Object.keys(com.pess).length })) + "</span><span>" + esc(t("openedAt", { h: hora(com.abertaEm) })) + "</span><span>" + esc(t("orderingAs", { nome: eu.nome })) + "</span></div>" +
+      '<div class="st"><div><small>' + esc(t("statPrep")) + "</small><b>" + pr + "</b></div><div><small>" + esc(t("statDeliv")) + "</small><b>" + en + "</b></div></div></div>" +
+      '<div class="qa"><button type="button" class="q pd" data-act="goC" data-v="card"><span>' + ic("plus") + "</span>" + esc(t("qaOrder")) + '</button><button type="button" class="q" data-act="chama" data-v="garcom"><span>' + ic("bellr") + "</span>" + esc(ch.garcom ? t("qaWaiterCalled") : t("qaWaiter")) + '</button><button type="button" class="q" data-act="chama" data-v="conta"><span>' + ic("receipt") + "</span>" + esc(ch.conta ? t("qaBillCalled") : t("qaBill")) + '</button><button type="button" class="q" data-act="goC" data-v="per"><span>' + ic("users") + "</span>" + esc(t("qaTable")) + "</button></div>" +
+      '<div class="sec"><b>' + esc(t("myTabTitle")) + '</b><button type="button" class="ln" data-act="goC" data-v="com">' + esc(t("seeAll")) + "</button></div>" +
+      (pedsCom.length ? pedsCom.slice().reverse().slice(0, 3).map(orderCardClient).join("") : '<div class="card"><p class="m" style="margin:0">' + esc(t("noOrders")) + "</p></div>")
     );
   }
 
@@ -1300,7 +1853,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       return h;
     }
     var ped = ps.map(function (p) {
-      return '<div class="ped"><div class="orig-hd" style="border-bottom:0;padding-bottom:2px"><div class="orig-left">' + origPill(p.por) + "<b>" + esc(p.pn || "") + '</b></div><span class="s">' + hora(p.em) + "</span></div>" + (p.obs ? '<div class="obs-box" style="margin:0 0 6px"><b>Obs:</b> ' + esc(p.obs) + "</div>" : "") + p.itens.map(function (i, k) { return itRow(i, p, k); }).join("") + "</div>";
+      return '<div class="ped"><div class="orig-hd" style="border-bottom:0;padding-bottom:2px"><div class="orig-left">' + origPill(p.por) + "<b>" + esc(p.pn || "") + '</b></div><span class="s">' + hora(p.em) + "</span></div>" + renderStaffObs(p, false) + p.itens.map(function (i, k) { return itRow(i, p, k); }).join("") + "</div>";
     }).join("");
     return ped + '<div class="tot"><span>Total até agora</span><span>' + brl(totCom(cid)) + "</span></div>";
   }
@@ -1438,14 +1991,14 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     if (ktab === "ok") {
       var psOk = all.filter(function (p) { return new Date(p.em).toDateString() === hj && !p.itens.some(isNovo); }).sort(function (a, b) { return (b.ph || b.em) - (a.ph || a.em); });
       return hd + (psOk.length ? '<div class="kds-grid">' + psOk.map(function (p) {
-        return '<div class="card"><div class="hd"><span class="gsn">Guarda-sol ' + p.gs + "</span><small>" + (p.ph ? "pronto às " + hora(p.ph) + " · " + dur(p.ph - p.em) : hora(p.em)) + "</small></div>" + (p.obs ? '<div class="obs-box" style="margin:6px 0"><b>Obs:</b> ' + esc(p.obs) + "</div>" : "") + p.itens.filter(function (i) { return !i.x; }).map(function (i) { return '<div class="line"><span><b>' + i.q + "×</b> " + esc(i.n) + "</span></div>"; }).join("") + "</div>";
+        return '<div class="card"><div class="hd"><span class="gsn">Guarda-sol ' + p.gs + "</span><small>" + (p.ph ? "pronto às " + hora(p.ph) + " · " + dur(p.ph - p.em) : hora(p.em)) + "</small></div>" + renderStaffObs(p, false) + p.itens.filter(function (i) { return !i.x; }).map(function (i) { return '<div class="line"><span><b>' + i.q + "×</b> " + esc(i.n) + "</span></div>"; }).join("") + "</div>";
       }).join("") + "</div>" : '<div class="card"><p class="m" style="margin:0">Nada pronto ainda.</p></div>');
     }
     var ps = all.filter(function (p) { return p.itens.some(function (i) { return isNovo(i) && (kfil === "tudo" || sOf(i) === kfil); }); }).sort(function (a, b) { return a.em - b.em; });
     return hd + (ps.length ? '<div class="kds-grid">' + ps.map(function (p) {
       var orderSecIds = [];
       p.itens.forEach(function (i) { var sc = sOf(i); if (isNovo(i) && orderSecIds.indexOf(sc) === -1) orderSecIds.push(sc); });
-      return '<div class="card order"><div class="hd"><span class="gsn">GS ' + p.gs + "</span>" + tm(p.em) + '</div><div class="orig-left" style="margin-top:4px">' + origPill(p.por) + "<small>" + esc(p.pn || "") + "</small></div>" + (p.obs ? '<div class="obs-kds">Obs: ' + esc(p.obs) + "</div>" : "") +
+      return '<div class="card order"><div class="hd"><span class="gsn">GS ' + p.gs + "</span>" + tm(p.em) + '</div><div class="orig-left" style="margin-top:4px">' + origPill(p.por) + "<small>" + esc(p.pn || "") + "</small></div>" + renderStaffObs(p, true) +
         orderSecIds.filter(function (s) { return kfil === "tudo" || kfil === s; }).map(function (s) {
           var it = p.itens.filter(function (i) { return isNovo(i) && sOf(i) === s; });
           var lbl = sectorLabel(s);
@@ -1623,7 +2176,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
               "</div>" +
               groupItems.map(function (m) {
                 var mg = m.preco > 0 ? ((m.preco - (m.custo || 0)) / m.preco) * 100 : 0;
-                var promoTags = (m.doubleAtivo ? ' <span class="chip c-b">Double -' + (m.doublePct || 35) + "%</span>" : "") + (m.bumpAtivo ? ' <span class="chip c-p">Oferta -' + (m.bumpPct || 15) + "%</span>" : "");
+                var promoTags = (m.doubleAtivo ? ' <span class="chip c-b">Double -' + (m.doublePct || 35) + "%</span>" : "") + (m.bumpAtivo ? ' <span class="chip c-p">Oferta -' + (m.bumpPct || 15) + "%</span>" : "") + (m.nomeEn && m.nomeEs ? ' <span class="chip c-e">EN/ES</span>' : "");
                 return '<div class="line"><div><b>' + esc(m.nome) + ' · <span class="num">' + brl(m.preco) + "</span></b>" + promoTags + '<br><small class="num">' + esc(sectorLabel(m.set)) + " · margem " + fmtPct(mg) + " · estoque " + m.estoque + '</small></div><div class="rt"><button type="button" class="sm" data-act="edita" data-v="' + esc(m.id) + '">Editar</button><button type="button" class="dng-soft sm" data-act="remove" data-v="' + esc(m.id) + '">✕</button></div></div>';
               }).join("") +
             "</div>"
@@ -1665,6 +2218,17 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
               '<div class="row2" style="align-items:center;margin-top:8px">' +
                 '<label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer"><input id="ibump" type="checkbox" style="width:18px;height:18px;min-height:0"' + (ed && ed.bumpAtivo ? " checked" : "") + '><span>Combo Bebida → Comida</span></label>' +
                 '<input id="ibump-pct" type="number" min="5" max="50" value="' + (ed ? (ed.bumpPct || 15) : 15) + '" aria-label="Desconto Combo %">' +
+              "</div>" +
+            "</div>" +
+            '<div class="conta" style="margin-top:10px">' +
+              '<div class="hd" style="margin-bottom:6px"><span style="font-size:12.5px;font-weight:800">Tradução para Turistas (EN / ES)</span><button type="button" class="sm" data-act="traduzirItem">Traduzir automático (EN/ES)</button></div>' +
+              '<div class="row2">' +
+                '<div><label for="inome-en" style="margin-top:4px">Nome (Inglês)</label><input id="inome-en" value="' + (ed ? esc(ed.nomeEn || "") : "") + '" placeholder="Ex: Strawberry Caipirinha"></div>' +
+                '<div><label for="inome-es" style="margin-top:4px">Nome (Espanhol)</label><input id="inome-es" value="' + (ed ? esc(ed.nomeEs || "") : "") + '" placeholder="Ej: Caipiriña de Fresa"></div>' +
+              "</div>" +
+              '<div class="row2">' +
+                '<div><label for="idesc-en">Descrição (EN)</label><input id="idesc-en" value="' + (ed ? esc(ed.descEn || "") : "") + '" placeholder="Fresh strawberries, ice & cachaça"></div>' +
+                '<div><label for="idesc-es">Descrição (ES)</label><input id="idesc-es" value="' + (ed ? esc(ed.descEs || "") : "") + '" placeholder="Fresas frescas, hielo y cachaça"></div>' +
               "</div>" +
             "</div>" +
             '<div class="btns">' + (ed ? '<button type="button" data-act="cancelaEd">Cancelar</button>' : "") + '<button type="button" class="pri" data-act="salvaItem">' + (ed ? "Atualizar item" : "Adicionar item") + "</button></div>" +
@@ -1874,18 +2438,20 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         else nomeEl.textContent = cfg().nome;
       }
 
-      // Controles do canto superior direito (paleta visível também para o Cliente!)
+      // Controles do canto superior direito (paleta + seletor PT|EN|ES para o Cliente!)
       var topRight = $("top-right");
       if (topRight) {
         var palBtns = '<div class="pal" role="group" aria-label="Cor">' + PAL_ORDER.map(function (k) {
           return '<button type="button" class="' + (pal() == k ? "on" : "") + '" data-act="pal" data-v="' + k + '" aria-label="Cor ' + PALN[k] + '"><i style="background:' + PALC[k] + '"></i></button>';
         }).join("") + "</div>";
+        var showClientLang = (appMode === "client_cloud") || (appMode === "demo" && view === "cliente");
+        var langHtml = showClientLang ? langSwitcherHtml() : "";
         if (appMode === "owner_cloud") {
           topRight.innerHTML = palBtns + '<button type="button" class="sm" data-act="doLogout">Sair</button>';
         } else if (appMode === "demo") {
-          topRight.innerHTML = palBtns + '<button type="button" class="sm" data-act="exitDemo">Login</button>';
+          topRight.innerHTML = (showClientLang ? langHtml : palBtns) + '<button type="button" class="sm" data-act="exitDemo">Login</button>';
         } else if (appMode === "client_cloud") {
-          topRight.innerHTML = palBtns + '<span class="chip c-e" style="font-size:11px">Mesa ativa</span>';
+          topRight.innerHTML = langHtml + palBtns;
         } else {
           topRight.innerHTML = palBtns;
         }
@@ -2297,10 +2863,17 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       toast(n + " item(ns) repostos.");
       saveDemo();
     },
+    setLang: function (v) {
+      if (v !== "pt" && v !== "en" && v !== "es") return;
+      clientLang = v;
+      LS.set("bp-lang-client", v);
+      toast(t("langChangedToast"));
+      render();
+    },
     cat: function (v) { cat = v; busca = ""; render(); },
     mais: function (v) {
       var it = menuById(v), q = cart[v] || 0;
-      if (it && typeof it.estoque === "number" && q >= it.estoque) { toast("Só restam " + it.estoque + " de " + it.nome); return; }
+      if (it && typeof it.estoque === "number" && q >= it.estoque) { toast(t("stockLimitToast", { n: it.estoque, nome: itemName(it) })); return; }
       cart[v] = q + 1; syncActivePromo(); render();
     },
     menos: function (v) { if (cart[v]) { cart[v]--; if (!cart[v]) { delete cart[v]; delete divSet[v]; } } syncActivePromo(); render(); },
@@ -2317,11 +2890,11 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       var parts = String(v || "").split("|"), tp = parts[0], mid = parts[1], it = menuById(mid);
       if (!it) return;
       var q = cart[mid] || 0;
-      if (typeof it.estoque === "number" && q + 1 > it.estoque) { toast("Só restam " + it.estoque + " de " + it.nome); return; }
+      if (typeof it.estoque === "number" && q + 1 > it.estoque) { toast(t("stockLimitToast", { n: it.estoque, nome: itemName(it) })); return; }
       cart[mid] = q + 1;
       activePromo = { type: tp, mid: mid };
       syncActivePromo();
-      toast("Oferta aplicada neste pedido!");
+      toast(t("offerAppliedToast"));
       render();
     },
     fecharRecibo: function () { lastReceipt = null; render(); },
@@ -2365,8 +2938,8 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     entrarP: async function () {
       var n = String(($("pn") || {}).value || draftGuestNome || "").trim(), f = dig(($("fone") || {}).value || draftGuestFone);
       var err = $("e-fone");
-      if (!n) { if (err) err.textContent = "Digite seu nome ou apelido."; return; }
-      if (f.length < 10 || f.length > 11) { if (err) err.textContent = "Digite o celular com DDD (10 ou 11 dígitos)."; return; }
+      if (!n) { if (err) err.textContent = t("errName"); return; }
+      if (f.length < 10 || f.length > 11) { if (err) err.textContent = t("errPhone"); return; }
       if (appMode === "client_cloud") {
         var res = await window.PraiaCloud.clientRegisterGuest(clientTok, n, f);
         if (res && res.ok) {
@@ -2374,7 +2947,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
           draftGuestFone = "";
           LS.set("bp-pid-" + clientTok, res.pid);
           await refreshClientCloud(false);
-          toast("Bem-vindo(a), " + n + "!");
+          toast(t("welcomeToast", { nome: n }));
         } else if (err) {
           err.textContent = (res && res.error) || "Erro ao registrar.";
         }
@@ -2388,7 +2961,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         return c.aberta && c.id !== com.id && c.pess && c.pess[f];
       });
       if (otherOpen) {
-        if (err) err.textContent = "Este celular já está ativo no Guarda-Sol #" + String(otherOpen.gs).padStart(2, "0") + ". Se trocou de mesa, solicite a transferência ao atendente.";
+        if (err) err.textContent = t("errOtherTable", { gs: String(otherOpen.gs).padStart(2, "0") });
         return;
       }
       // Regra 2: bloqueia mesmo número no mesmo guarda-sol se for outro aparelho
@@ -2396,7 +2969,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       if (com.pess[f]) {
         var existingDev = com.pess[f].device_id || "";
         if (!existingDev || existingDev !== myDevId) {
-          if (err) err.textContent = "Este celular já está cadastrado neste guarda-sol. Cada pessoa deve se cadastrar com seu próprio número.";
+          if (err) err.textContent = t("errSameTable");
           return;
         }
       }
@@ -2404,7 +2977,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       draftGuestFone = "";
       LS.set("bp-pid", f);
       com.pess[f] = com.pess[f] || { id: f, nome: n, fone: f, device_id: myDevId };
-      toast("Bem-vindo(a), " + n + "!");
+      toast(t("welcomeToast", { nome: n }));
       saveDemo();
     },
     trocaP: function () {
@@ -2427,6 +3000,17 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     enviar: async function () {
       var obsVal = String(($("ped-obs") || {}).value != null ? ($("ped-obs") || {}).value : draftOrderObs || "").trim().slice(0, 240);
       syncActivePromo();
+      var obsPt = obsVal, obsOrig = "", obsLang = "pt";
+      if (!garcom && obsVal && clientLang !== "pt") {
+        obsOrig = obsVal;
+        obsLang = clientLang;
+        var aiPt = null;
+        if (appMode === "client_cloud" && window.PraiaCloud && typeof window.PraiaCloud.translateObsToPtAI === "function") {
+          aiPt = await window.PraiaCloud.translateObsToPtAI(obsVal, clientLang);
+        }
+        obsPt = (aiPt || localTranslateObsToPt(obsVal, clientLang) || obsVal).slice(0, 240);
+      }
+
       if (appMode === "client_cloud") {
         var comC = clientCloudData && clientCloudData.comanda;
         var pidC = LS.get("bp-pid-" + clientTok);
@@ -2440,11 +3024,11 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
           }
         }
         if (!payloadItems.length) return;
-        var res = await window.PraiaCloud.clientPlaceOrder(clientTok, pidC, payloadItems, obsVal);
+        var res = await window.PraiaCloud.clientPlaceOrder(clientTok, pidC, payloadItems, obsPt, obsOrig, obsLang);
         if (res && res.ok) {
           cart = {}; divSet = {}; activePromo = null; reviewOpen = false; draftOrderObs = ""; tabC = "com";
-          if (res.queued) toast("Sem sinal 4G: pedido salvo na fila e será enviado ao reconectar!");
-          else { toast("Pedido enviado para a barraca!"); await refreshClientCloud(true); }
+          if (res.queued) toast(t("orderQueuedToast"));
+          else { toast(t("orderSentToast")); await refreshClientCloud(true); }
           render();
         } else {
           toast((res && res.error) || "Erro ao enviar pedido.");
@@ -2461,7 +3045,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       for (var id in cart) {
         var q = cart[id], m = menuById(id);
         if (!m || !q) continue;
-        if (typeof m.estoque === "number" && q > m.estoque) { toast("Estoque insuficiente: " + m.nome); return; }
+        if (typeof m.estoque === "number" && q > m.estoque) { toast(t("stockLimitToast", { n: m.estoque, nome: itemName(m) })); return; }
         stockConsume.push({ mid: m.id, q: q });
         var divFlag = divSet[id] ? 1 : 0;
         if (!garcom && activePromo && activePromo.mid === id && activePromo.type === "double" && m.doubleAtivo && q >= 2) {
@@ -2487,7 +3071,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
               await window.PraiaCloud.updateMenuItemStock(S.barraca_id, mObj, mObj.estoque, "venda", -stockConsume[j].q, "GS " + com.gs);
             }
           }
-          await window.PraiaCloud.createWaiterOrder(S.barraca_id, com, pid, pe.nome, itens, obsVal);
+          await window.PraiaCloud.createWaiterOrder(S.barraca_id, com, pid, pe.nome, itens, obsPt);
           cart = {}; divSet = {}; activePromo = null; reviewOpen = false; draftOrderObs = ""; garcom = false; view = "atendente"; tab = "com"; ocom = com.id;
           beep(false);
           toast("Pedido lançado na nuvem!");
@@ -2504,20 +3088,20 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         }
       });
       var pidNew = uid();
-      S.ped[pidNew] = { id: pidNew, com: com.id, gs: com.gs, pid: pid, pn: pe.nome, obs: obsVal, itens: itens, em: Date.now(), por: garcom ? "garçom" : "cliente" };
+      S.ped[pidNew] = { id: pidNew, com: com.id, gs: com.gs, pid: pid, pn: pe.nome, obs: obsPt, obsOrig: obsOrig, obsLang: obsLang, itens: itens, em: Date.now(), por: garcom ? "garçom" : "cliente" };
       cart = {}; divSet = {}; activePromo = null; reviewOpen = false; draftOrderObs = "";
       beep(false);
-      toast("Pedido enviado para a barraca!");
+      toast(garcom ? "Pedido enviado para a barraca!" : t("orderSentToast"));
       if (garcom) { garcom = false; view = "atendente"; tab = "com"; ocom = com.id; }
       else { tabC = "com"; }
       saveDemo();
     },
-    chama: async function (t) {
+    chama: async function (tp) {
       if (appMode === "client_cloud") {
         var pidC = LS.get("bp-pid-" + clientTok);
-        var res = await window.PraiaCloud.clientCallService(clientTok, pidC, t);
+        var res = await window.PraiaCloud.clientCallService(clientTok, pidC, tp);
         if (res && res.ok) {
-          toast(res.queued ? "Sem sinal: chamado salvo e será enviado ao reconectar!" : (t === "conta" ? "Conta pedida ao garçom!" : "Garçom chamado!"));
+          toast(res.queued ? t("callQueuedToast") : t(tp === "conta" ? "billAskedToast" : "waiterCalledToast"));
           if (!res.queued) await refreshClientCloud(true);
           render();
         }
@@ -2527,8 +3111,8 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       if (!com) return;
       com.ch = com.ch || {};
       var pe = (com.pess || {})[LS.get("bp-pid")];
-      com.ch[t] = { em: Date.now(), nome: pe ? pe.nome : "" };
-      toast(t === "conta" ? "Conta pedida ao garçom!" : "Garçom chamado!");
+      com.ch[tp] = { em: Date.now(), nome: pe ? pe.nome : "" };
+      toast(t(tp === "conta" ? "billAskedToast" : "waiterCalledToast"));
       saveDemo();
     },
     atendido: async function (v) {
@@ -2811,11 +3395,31 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       var box = $("box-new-sec"); if (box) box.hidden = true;
       toast("Setor criado: " + val);
     },
+    traduzirItem: async function () {
+      var n = String(($("inome") || {}).value || "").trim();
+      var ds = String(($("idesc") || {}).value || "").trim();
+      if (!n) { toast("Digite o título do produto em português primeiro."); return; }
+      var tr = null;
+      if (appMode === "owner_cloud" && window.PraiaCloud && typeof window.PraiaCloud.translateMenuItemAI === "function") {
+        tr = await window.PraiaCloud.translateMenuItemAI(n, ds);
+      }
+      var usedAi = !!(tr && tr.nomeEn && tr.nomeEs);
+      if (!usedAi) tr = localTranslateMenu(n, ds);
+      if ($("inome-en")) $("inome-en").value = tr.nomeEn || "";
+      if ($("idesc-en")) $("idesc-en").value = tr.descEn || "";
+      if ($("inome-es")) $("inome-es").value = tr.nomeEs || "";
+      if ($("idesc-es")) $("idesc-es").value = tr.descEs || "";
+      toast(usedAi ? "Traduzido com IA (EN / ES)!" : "Tradução sugerida preenchida (EN / ES).");
+    },
     edita: function (v) { editId = v; newCatOpen = false; newSecOpen = false; render(); },
     cancelaEd: function () { editId = null; newCatOpen = false; newSecOpen = false; render(); },
     salvaItem: async function () {
       var n = String(($("inome") || {}).value || "").trim();
       var ds = String(($("idesc") || {}).value || "").trim();
+      var nEn = String(($("inome-en") || {}).value || "").trim();
+      var dEn = String(($("idesc-en") || {}).value || "").trim();
+      var nEs = String(($("inome-es") || {}).value || "").trim();
+      var dEs = String(($("idesc-es") || {}).value || "").trim();
       var k = ($("icat") || {}).value || "Bebidas";
       if (k === "__new__") {
         k = String(($("icat-new") || {}).value || "").trim();
@@ -2838,9 +3442,21 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       var bPct = Math.max(5, Math.min(50, parseInt(($("ibump-pct") || {}).value, 10) || 15));
       if (!n || !(p > 0)) { toast("Preencha nome e preço válido."); return; }
 
+      if (!nEn || !nEs) {
+        var autoTr = null;
+        if (appMode === "owner_cloud" && window.PraiaCloud && typeof window.PraiaCloud.translateMenuItemAI === "function") {
+          autoTr = await window.PraiaCloud.translateMenuItemAI(n, ds);
+        }
+        if (!autoTr || !autoTr.nomeEn || !autoTr.nomeEs) autoTr = localTranslateMenu(n, ds);
+        if (!nEn) nEn = autoTr.nomeEn || "";
+        if (!dEn && ds) dEn = autoTr.descEn || "";
+        if (!nEs) nEs = autoTr.nomeEs || "";
+        if (!dEs && ds) dEs = autoTr.descEs || "";
+      }
+
       if (appMode === "owner_cloud") {
         try {
-          await window.PraiaCloud.saveMenuItem(S.barraca_id, { id: editId, nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn, doubleAtivo: dAtivo, doublePct: dPct, bumpAtivo: bAtivo, bumpPct: bPct }, !!editId);
+          await window.PraiaCloud.saveMenuItem(S.barraca_id, { id: editId, nome: n, desc: ds, nomeEn: nEn, descEn: dEn, nomeEs: nEs, descEs: dEs, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn, doubleAtivo: dAtivo, doublePct: dPct, bumpAtivo: bAtivo, bumpPct: bPct }, !!editId);
           editId = null; newCatOpen = false; newSecOpen = false; draftItemCat = k; draftItemSec = st;
           toast("Cardápio atualizado!"); await refreshOwnerCloud(false);
         } catch (err) { toast("Erro: " + err.message); }
@@ -2849,11 +3465,11 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
 
       if (editId) {
         var ant = menuById(editId), antes = ant ? ant.estoque : es;
-        cfg().menu = cfg().menu.map(function (i) { return i.id === editId ? { id: i.id, nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn, doubleAtivo: dAtivo, doublePct: dPct, bumpAtivo: bAtivo, bumpPct: bPct } : i; });
+        cfg().menu = cfg().menu.map(function (i) { return i.id === editId ? { id: i.id, nome: n, desc: ds, nomeEn: nEn, descEn: dEn, nomeEs: nEs, descEs: dEs, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn, doubleAtivo: dAtivo, doublePct: dPct, bumpAtivo: bAtivo, bumpPct: bPct } : i; });
         if (es !== antes) logEstLocal({ id: editId, nome: n, estoque: es }, "ajuste", es - antes, "Edição do item");
         editId = null;
       } else {
-        var novo = { id: uid(), nome: n, desc: ds, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn, doubleAtivo: dAtivo, doublePct: dPct, bumpAtivo: bAtivo, bumpPct: bPct };
+        var novo = { id: uid(), nome: n, desc: ds, nomeEn: nEn, descEn: dEn, nomeEs: nEs, descEs: dEs, cat: k, set: st, preco: p, custo: cu, estoque: es, minimo: mn, doubleAtivo: dAtivo, doublePct: dPct, bumpAtivo: bAtivo, bumpPct: bPct };
         cfg().menu.push(novo);
         if (es > 0) logEstLocal(novo, "entrada", es, "Estoque inicial");
       }
