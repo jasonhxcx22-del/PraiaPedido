@@ -1,5 +1,5 @@
-/* PraiaPedido — Service Worker v9 (Cache local seguro p/ 4G fraco de praia) */
-var CACHE_NAME = "praiapedido-shell-v9";
+/* PraiaPedido — Service Worker v11 (Cache local seguro p/ 4G fraco de praia) */
+var CACHE_NAME = "praiapedido-shell-v11";
 var SHELL_FILES = [
   "./",
   "./index.html",

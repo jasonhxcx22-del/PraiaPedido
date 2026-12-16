@@ -81,6 +81,12 @@ textarea{min-height:76px;padding:10px 12px;resize:vertical}
 .upsell-card.applied .upsell-tag{background:var(--green)}
 .upsell-price{font-size:13px;font-weight:800;color:var(--acc);margin-top:3px}
 .upsell-price s{color:var(--mut);font-weight:600;margin-right:5px}
+.roi-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 6px}
+.roi-kpi{background:var(--green-soft);border:1px solid #86EFAC;border-radius:12px;padding:8px 10px}
+.roi-kpi small{display:block;font-size:10.5px;font-weight:700;color:var(--green-ink);line-height:1.2}
+.roi-kpi b{display:block;font-size:15px;font-weight:800;color:var(--green-ink);margin-top:2px;font-variant-numeric:tabular-nums}
+.roi-box{margin-top:6px;padding:7px 10px;border-radius:10px;background:var(--green-soft);border:1px solid #bbf7d0;color:var(--green-ink);font-size:12px;line-height:1.4}
+.roi-box.warn{background:var(--red-soft);border-color:#fecaca;color:var(--red-ink)}
 .rec-card{background:var(--green-soft);border:1.5px solid #86EFAC;border-radius:18px;padding:14px 15px;margin-bottom:12px}
 @media (min-width:640px){.rev-backdrop{align-items:center}}
 label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
@@ -374,15 +380,17 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         { id: "mem-2", user_id: "demo-att", role: "atendente", nome: "Carlos (Garçom)", email: "carlos@barraca.com.br" },
         { id: "mem-3", user_id: "demo-coz", role: "cozinha", nome: "Lúcia (Cozinha)", email: "lucia@barraca.com.br" }
       ],
-      convites: []
+      convites: [],
+      upsellRules: []
     };
   }
 
-  var DEMO_KEY = "praia_pedido_unified_v6";
+  var DEMO_KEY = "praia_pedido_unified_v8";
   function loadDemoState() {
     var d = LS.get(DEMO_KEY);
     if (!d || !d.cfg || !Array.isArray(d.cfg.menu) || !Array.isArray(d.historico)) {
       d = createSeedData();
+      d.upsellRules = generateLocalSmartRules(d.cfg.menu, d.historico);
       LS.set(DEMO_KEY, d);
     }
     if (!Array.isArray(d.membros)) {
@@ -393,6 +401,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       ];
     }
     if (!Array.isArray(d.convites)) d.convites = [];
+    if (!Array.isArray(d.upsellRules)) d.upsellRules = generateLocalSmartRules(d.cfg.menu, d.historico);
     if (!d.myUserId) d.myUserId = "demo-owner";
     return d;
   }
@@ -420,6 +429,9 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
   var newSecOpen = false;
   var draftItemCat = "";
   var draftItemSec = "";
+  var newRuleOpen = false;
+  var draftRuleType = "item_combo";
+  var aiBusy = false;
   var rawSavedLang = LS.get("bp-lang-client");
   var clientLang = (rawSavedLang === "en" || rawSavedLang === "es") ? rawSavedLang : "pt";
 
@@ -480,14 +492,17 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       offerAppliedTag: "✓ Oferta aplicada",
       doubleOfferTitle: "Dose Dupla Relâmpago",
       bumpOfferTitle: "Para acompanhar sua bebida",
+      foodToDrinkTitle: "Para acompanhar seu prato",
+      comboOfferTitle: "Combinação perfeita",
       doubleOfferDesc: "Leve a 2ª unidade de {nome} agora com {pct}% de desconto!",
       bumpOfferDesc: "Adicione {nome} agora com {pct}% OFF só neste envio!",
+      comboOfferDesc: "Combine seu pedido com {nome} por {pct}% OFF agora!",
       doubleBtn: "Adicionar 2ª dose · {preco}",
       bumpBtn: "Adicionar com {pct}% OFF · {preco}",
       doubleAppliedNote: "Se remover a 1ª unidade, o desconto da 2ª cai automaticamente.",
-      bumpAppliedNote: "Válida somente neste pedido enquanto houver bebidas.",
+      bumpAppliedNote: "Válida somente neste pedido enquanto o item gatilho permanecer.",
       doubleAppliedBadge: "2ª dose -{pct}% aplicada",
-      bumpAppliedBadge: "Oferta -{pct}% aplicada",
+      bumpAppliedBadge: "Combo -{pct}% aplicado",
       secondFor: "2ª por ",
       forPrice: "Por ",
       obsLabel: "Observação do pedido (opcional)",
@@ -577,14 +592,17 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       offerAppliedTag: "✓ Offer applied",
       doubleOfferTitle: "Flash Double Round",
       bumpOfferTitle: "Pair with your drink",
+      foodToDrinkTitle: "Cold drink pairing",
+      comboOfferTitle: "Chef's recommended pairing",
       doubleOfferDesc: "Get a 2nd {nome} right now for {pct}% OFF!",
       bumpOfferDesc: "Add {nome} now for {pct}% OFF on this order only!",
+      comboOfferDesc: "Add {nome} to your order for {pct}% OFF right now!",
       doubleBtn: "Add 2nd round · {preco}",
       bumpBtn: "Add for {pct}% OFF · {preco}",
       doubleAppliedNote: "If you remove the 1st unit, the 2nd round discount drops automatically.",
-      bumpAppliedNote: "Valid on this order only while drinks are included.",
+      bumpAppliedNote: "Valid on this order while qualifying items stay in cart.",
       doubleAppliedBadge: "2nd round -{pct}% applied",
-      bumpAppliedBadge: "Offer -{pct}% applied",
+      bumpAppliedBadge: "Combo -{pct}% applied",
       secondFor: "2nd for ",
       forPrice: "For ",
       obsLabel: "Order note (optional)",
@@ -674,14 +692,17 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       offerAppliedTag: "✓ Oferta aplicada",
       doubleOfferTitle: "Doble Ronda Relámpago",
       bumpOfferTitle: "Para acompañar tu bebida",
+      foodToDrinkTitle: "Bebida fría para acompañar",
+      comboOfferTitle: "Combinación recomendada",
       doubleOfferDesc: "¡Lleva la 2ª unidad de {nome} ahora con {pct}% de descuento!",
       bumpOfferDesc: "¡Agrega {nome} ahora con {pct}% OFF solo en este envío!",
+      comboOfferDesc: "¡Combina tu pedido con {nome} por {pct}% OFF ahora!",
       doubleBtn: "Agregar 2ª ronda · {preco}",
       bumpBtn: "Agregar con {pct}% OFF · {preco}",
       doubleAppliedNote: "Si quitas la 1ª unidad, el descuento de la 2ª cae automáticamente.",
-      bumpAppliedNote: "Válido solo en este pedido mientras haya bebidas.",
+      bumpAppliedNote: "Válido solo en este pedido mientras siga el ítem principal.",
       doubleAppliedBadge: "2ª ronda -{pct}% aplicada",
-      bumpAppliedBadge: "Oferta -{pct}% aplicada",
+      bumpAppliedBadge: "Combo -{pct}% aplicado",
       secondFor: "2ª por ",
       forPrice: "Por ",
       obsLabel: "Observación del pedido (opcional)",
@@ -916,18 +937,366 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     if (lang === "pt") return i.n;
     var baseMenu = i.mid ? menuById(i.mid) : null;
     if (!baseMenu) {
-      var cleanPt = String(i.n || "").replace(/\s*\((?:2ª Dose|Oferta)\s*-\d+%\)$/, "").trim();
+      var cleanPt = String(i.n || "").replace(/\s*\((?:2ª Dose|Oferta|Combo)\s*-\d+%\)$/, "").trim();
       baseMenu = activeMenuList().find(function (x) { return x.nome === cleanPt; }) || null;
     }
     var baseTitle = baseMenu ? itemName(baseMenu) : i.n;
-    var suffixMatch = String(i.n || "").match(/\((2ª Dose|Oferta)\s*(-\d+%)\)$/);
+    var suffixMatch = String(i.n || "").match(/\((2ª Dose|Oferta|Combo)\s*(-\d+%)\)$/);
     if (suffixMatch) {
       var tag = suffixMatch[1] === "2ª Dose"
         ? (lang === "en" ? "2nd Round " : "2ª Ronda ")
-        : (lang === "en" ? "Offer " : "Oferta ");
+        : (suffixMatch[1] === "Combo" ? "Combo " : (lang === "en" ? "Offer " : "Oferta "));
       return baseTitle + " (" + tag + suffixMatch[2] + ")";
     }
     return baseTitle;
+  }
+
+  function buildSalesSummary(menu, historico) {
+    var byNome = {};
+    (menu || []).forEach(function (m) { byNome[m.nome] = m; });
+    var itemStats = {};
+    var pairCounts = {};
+    (historico || []).forEach(function (h) {
+      var seen = [];
+      (h.itens || []).forEach(function (it) {
+        var nm = String(it.nome || "").replace(/\s*\((?:2ª Dose|Oferta|Combo)\s*-\d+%\)$/, "").trim();
+        var m = byNome[nm];
+        if (!m) return;
+        itemStats[m.id] = (itemStats[m.id] || 0) + (Number(it.qtd) || 1);
+        if (seen.indexOf(m.id) === -1) seen.push(m.id);
+      });
+      for (var i = 0; i < seen.length; i++) {
+        for (var j = i + 1; j < seen.length; j++) {
+          var a = seen[i], b = seen[j];
+          var key = a < b ? (a + "|" + b) : (b + "|" + a);
+          pairCounts[key] = (pairCounts[key] || 0) + 1;
+        }
+      }
+    });
+    var pairs = Object.keys(pairCounts).map(function (k) {
+      var pts = k.split("|");
+      return { a: pts[0], b: pts[1], count: pairCounts[k] };
+    }).sort(function (x, y) { return y.count - x.count; }).slice(0, 12);
+    var topItems = Object.keys(itemStats).map(function (id) {
+      return { id: id, qty: itemStats[id] };
+    }).sort(function (x, y) { return y.qty - x.qty; }).slice(0, 12);
+    return { totalOrders: (historico || []).length, pairs: pairs, topItems: topItems };
+  }
+
+  function generateLocalSmartRules(menu, historico) {
+    var list = (menu || []).filter(function (m) { return typeof m.estoque !== "number" || m.estoque > 0; });
+    if (!list.length) return [];
+    var sum = buildSalesSummary(list, historico || []);
+    var byId = {};
+    list.forEach(function (m) { byId[m.id] = m; });
+    var qtyMap = {};
+    sum.topItems.forEach(function (tIt) { qtyMap[tIt.id] = tIt.qty; });
+
+    function isBar(m) {
+      var st = stripAccents(String(m.set || ""));
+      return st === "bar" || st === "bebidas";
+    }
+    function marginPct(m) {
+      return m.preco > 0 ? Math.round(((m.preco - (m.custo || 0)) / m.preco) * 100) : 50;
+    }
+    function safePct(m, ideal) {
+      var maxOk = m.preco > 0 ? Math.floor(((m.preco - (m.custo || 0) * 1.25) / m.preco) * 100) : ideal;
+      var margCap = Math.max(10, Math.floor(marginPct(m) * 0.65));
+      return Math.max(10, Math.min(ideal, maxOk, margCap));
+    }
+
+    var rules = [];
+    // 1. Dose Dupla na bebida de maior margem (com estoque >= 2)
+    var drinks = list.filter(function (m) { return isBar(m) && (typeof m.estoque !== "number" || m.estoque >= 2); })
+      .sort(function (a, b) {
+        return ((b.doubleAtivo ? 15 : 0) + marginPct(b)) - ((a.doubleAtivo ? 15 : 0) + marginPct(a));
+      });
+    var topDrinkDouble = drinks.find(function (m) { return stripAccents(m.nome).indexOf("caipirinha") !== -1 || marginPct(m) >= 55; }) || drinks[0];
+    if (topDrinkDouble) {
+      var dPct = topDrinkDouble.doubleAtivo ? Number(topDrinkDouble.doublePct || 35) : safePct(topDrinkDouble, 30);
+      rules.push({
+        id: "r-auto-double",
+        ativo: true,
+        prioridade: 92,
+        tipo: "double",
+        gatilhoItemId: topDrinkDouble.id,
+        gatilhoCat: "",
+        ofertaItemId: topDrinkDouble.id,
+        descPct: dPct,
+        horaInicio: 0,
+        horaFim: 23,
+        titulo: "Dose Dupla Relâmpago",
+        motivo: "Margem de " + marginPct(topDrinkDouble) + "% e boa saída — 2ª dose com " + dPct + "% OFF eleva o ticket mantendo lucro.",
+        origem: "auto"
+      });
+    }
+
+    // 2. Par real do histórico de vendas (Bebida + Comida que mais saem juntas)
+    var barFoodPair = null;
+    for (var i = 0; i < sum.pairs.length; i++) {
+      var pr = sum.pairs[i], ma = byId[pr.a], mb = byId[pr.b];
+      if (!ma || !mb) continue;
+      if (isBar(ma) && !isBar(mb)) { barFoodPair = { trig: ma, off: mb, cnt: pr.count }; break; }
+      if (isBar(mb) && !isBar(ma)) { barFoodPair = { trig: mb, off: ma, cnt: pr.count }; break; }
+    }
+    if (barFoodPair) {
+      var pPct = safePct(barFoodPair.off, 12);
+      rules.push({
+        id: "r-auto-pair",
+        ativo: true,
+        prioridade: 86,
+        tipo: "item_combo",
+        gatilhoItemId: barFoodPair.trig.id,
+        gatilhoCat: "",
+        ofertaItemId: barFoodPair.off.id,
+        descPct: pPct,
+        horaInicio: 0,
+        horaFim: 23,
+        titulo: "Combo Campeão da Praia",
+        motivo: barFoodPair.cnt + " pedidos no histórico compraram " + barFoodPair.trig.nome + " + " + barFoodPair.off.nome + " juntos.",
+        origem: "auto"
+      });
+    }
+
+    // 3. Categoria Pratos -> Sobremesa
+    var desserts = list.filter(function (m) { return stripAccents(m.cat) === "sobremesas"; })
+      .sort(function (a, b) { return marginPct(b) - marginPct(a); });
+    var hasPratos = list.some(function (m) { return stripAccents(m.cat) === "pratos"; });
+    if (hasPratos && desserts.length) {
+      var dItem = desserts[0];
+      var cPct = safePct(dItem, 15);
+      rules.push({
+        id: "r-auto-cat",
+        ativo: true,
+        prioridade: 82,
+        tipo: "cat_combo",
+        gatilhoItemId: null,
+        gatilhoCat: "Pratos",
+        ofertaItemId: dItem.id,
+        descPct: cPct,
+        horaInicio: 0,
+        horaFim: 23,
+        titulo: "Sobremesa pós-almoço",
+        motivo: "Quem pede Pratos raramente olha Sobremesas — " + dItem.nome + " tem margem de " + marginPct(dItem) + "%.",
+        origem: "auto"
+      });
+    }
+
+    // 4. Comida -> Bebida (quando pediu comida/porção sem nenhuma bebida)
+    var coldDrinks = list.filter(function (m) { return isBar(m) && stripAccents(m.cat) === "bebidas"; })
+      .sort(function (a, b) { return ((qtyMap[b.id] || 0) + marginPct(b)) - ((qtyMap[a.id] || 0) + marginPct(a)); });
+    if (coldDrinks.length) {
+      var drk = coldDrinks[0];
+      var cbPct = safePct(drk, 15);
+      rules.push({
+        id: "r-auto-cb",
+        ativo: true,
+        prioridade: 78,
+        tipo: "comida_bebida",
+        gatilhoItemId: null,
+        gatilhoCat: "",
+        ofertaItemId: drk.id,
+        descPct: cbPct,
+        horaInicio: 0,
+        horaFim: 23,
+        titulo: "Bebida trincando p/ acompanhar",
+        motivo: "Cliente pediu só comida — oferece " + drk.nome + " (margem " + marginPct(drk) + "%) antes de fechar o envio.",
+        origem: "auto"
+      });
+    }
+
+    // 5. Bebida -> Petisco (quando pediu apenas bebidas)
+    var snacks = list.filter(function (m) { return !isBar(m) && (stripAccents(m.cat) === "porcoes" || stripAccents(m.cat) === "lanches"); })
+      .sort(function (a, b) { return ((b.bumpAtivo ? 20 : 0) + marginPct(b)) - ((a.bumpAtivo ? 20 : 0) + marginPct(a)); });
+    if (snacks.length) {
+      var snk = snacks[0];
+      var bcPct = snk.bumpAtivo ? Number(snk.bumpPct || 15) : safePct(snk, 15);
+      rules.push({
+        id: "r-auto-bc",
+        ativo: true,
+        prioridade: 74,
+        tipo: "bebida_comida",
+        gatilhoItemId: null,
+        gatilhoCat: "",
+        ofertaItemId: snk.id,
+        descPct: bcPct,
+        horaInicio: 0,
+        horaFim: 23,
+        titulo: "Petisco perfeito p/ sua bebida",
+        motivo: "Margem de " + marginPct(snk) + "% e preparo rápido quando o pedido só tem bebidas.",
+        origem: "auto"
+      });
+    }
+
+    // 6. Combo Manhã (08h-12h): Água de Coco -> Lanche ou Açaí
+    var coco = list.find(function (m) { return stripAccents(m.nome).indexOf("coco") !== -1; });
+    var lancheManha = list.find(function (m) { return stripAccents(m.cat) === "lanches" || stripAccents(m.nome).indexOf("acai") !== -1; });
+    if (coco && lancheManha && coco.id !== lancheManha.id) {
+      var mPct = safePct(lancheManha, 15);
+      rules.push({
+        id: "r-auto-manha",
+        ativo: true,
+        prioridade: 70,
+        tipo: "item_combo",
+        gatilhoItemId: coco.id,
+        gatilhoCat: "",
+        ofertaItemId: lancheManha.id,
+        descPct: mPct,
+        horaInicio: 8,
+        horaFim: 12,
+        titulo: "Combo Café na Areia (08h–12h)",
+        motivo: "Na faixa da manhã (8h–12h), quem pede Água de Coco aceita fácil um lanche leve.",
+        origem: "auto"
+      });
+    }
+
+    return rules;
+  }
+
+  function calcRuleRoi(rule, menu, historico) {
+    var list = menu || [];
+    var ofItem = list.find(function (m) { return m.id === rule.ofertaItemId; });
+    if (!ofItem) return null;
+    var preco = Number(ofItem.preco || 0);
+    var custo = Number(ofItem.custo || 0);
+    var pct = Math.max(1, Math.min(90, Number(rule.descPct || 15)));
+    var promoPrice = Math.round(preco * (100 - pct)) / 100;
+    var lucroUn = Math.round((promoPrice - custo) * 100) / 100;
+    var margemPromo = promoPrice > 0 ? (lucroUn / promoPrice) * 100 : 0;
+
+    var hist = historico || [];
+    var hasHist = hist.length >= 3;
+    var diasBase = 7;
+    if (hasHist) {
+      var minTs = Infinity, maxTs = 0;
+      hist.forEach(function (h) {
+        var ts = Number(h.fechadaEm || 0);
+        if (ts > 0) {
+          if (ts < minTs) minTs = ts;
+          if (ts > maxTs) maxTs = ts;
+        }
+      });
+      if (maxTs >= minTs && minTs < Infinity) {
+        diasBase = Math.max(1, Math.min(30, Math.round((maxTs - minTs) / 86400000) + 1));
+      }
+    }
+    var contasPorSem = hasHist ? Math.max(15, Math.round((hist.length / diasBase) * 7)) : 80;
+
+    var byNome = {};
+    list.forEach(function (m) { byNome[m.nome] = m; });
+    function isBarM(m) {
+      var st = stripAccents(String(m.set || ""));
+      return st === "bar" || st === "bebidas";
+    }
+
+    var itemOrders = {}, catOrders = {}, barOrders = 0, barOnlyOrders = 0, foodOrders = 0;
+    if (hasHist) {
+      hist.forEach(function (h) {
+        var seenItem = {}, seenCat = {}, hasBarH = false, hasFoodH = false;
+        (h.itens || []).forEach(function (it) {
+          var nm = String(it.nome || "").replace(/\s*\((?:2ª Dose|Oferta|Combo)\s*-\d+%\)$/, "").trim();
+          var mm = byNome[nm];
+          if (!mm) return;
+          seenItem[mm.id] = true;
+          var ck = stripAccents(mm.cat || "");
+          if (ck) seenCat[ck] = true;
+          if (isBarM(mm)) hasBarH = true; else hasFoodH = true;
+        });
+        Object.keys(seenItem).forEach(function (k) { itemOrders[k] = (itemOrders[k] || 0) + 1; });
+        Object.keys(seenCat).forEach(function (k) { catOrders[k] = (catOrders[k] || 0) + 1; });
+        if (hasBarH) barOrders++;
+        if (hasBarH && !hasFoodH) barOnlyOrders++;
+        if (hasFoodH) foodOrders++;
+      });
+    }
+
+    var trigSem = 0, convRate = 0.18;
+    if (rule.tipo === "double") {
+      var cntD = hasHist ? (itemOrders[ofItem.id] || Math.round(hist.length * 0.14)) : 14;
+      trigSem = hasHist ? (cntD / diasBase) * 7 : cntD;
+      convRate = 0.22;
+    } else if (rule.tipo === "bebida_comida") {
+      var cntBc = hasHist ? Math.max(barOnlyOrders, Math.round(barOrders * 0.42)) : 32;
+      trigSem = hasHist ? (cntBc / diasBase) * 7 : cntBc;
+      convRate = 0.18;
+    } else if (rule.tipo === "comida_bebida") {
+      var cntCb = hasHist ? Math.max(10, Math.round(foodOrders * 0.55)) : 28;
+      trigSem = hasHist ? (cntCb / diasBase) * 7 : cntCb;
+      convRate = 0.20;
+    } else if (rule.tipo === "item_combo") {
+      var cntIc = hasHist ? (itemOrders[rule.gatilhoItemId] || Math.round(hist.length * 0.14)) : 16;
+      trigSem = hasHist ? (cntIc / diasBase) * 7 : cntIc;
+      convRate = 0.18;
+    } else if (rule.tipo === "cat_combo") {
+      var ckT = stripAccents(String(rule.gatilhoCat || ""));
+      var cntCc = hasHist ? (catOrders[ckT] || Math.round(hist.length * 0.12)) : 14;
+      trigSem = hasHist ? (cntCc / diasBase) * 7 : cntCc;
+      convRate = 0.20;
+    }
+
+    var hIni = Number(rule.horaInicio == null ? 0 : rule.horaInicio);
+    var hFim = Number(rule.horaFim == null ? 23 : rule.horaFim);
+    var spanHrs = hIni <= hFim ? (hFim - hIni + 1) : (24 - hIni + hFim + 1);
+    var winFactor = spanHrs >= 14 ? 1 : Math.max(0.35, Math.min(1, spanHrs / 10));
+
+    var unSem = Math.max(3, Math.min(45, Math.round(trigSem * convRate * winFactor)));
+    var unMes = Math.round(unSem * 4.3);
+    var lucroSem = Math.round(lucroUn * unSem * 100) / 100;
+    var lucroMes = Math.round(lucroUn * unMes * 100) / 100;
+    var recSem = Math.round(promoPrice * unSem * 100) / 100;
+    var recMes = Math.round(promoPrice * unMes * 100) / 100;
+
+    return {
+      preco: preco,
+      custo: custo,
+      promoPrice: promoPrice,
+      lucroUn: lucroUn,
+      margemPromo: margemPromo,
+      unSem: unSem,
+      unMes: unMes,
+      lucroSem: lucroSem,
+      lucroMes: lucroMes,
+      recSem: recSem,
+      recMes: recMes,
+      contasPorSem: contasPorSem,
+      baseRef: !hasHist,
+      isLoss: lucroUn <= 0,
+      isLowMargin: lucroUn > 0 && margemPromo < 18
+    };
+  }
+
+  function renderRuleRoiHtml(roi, compact) {
+    if (!roi) return "";
+    if (roi.isLoss) {
+      return (
+        '<div class="roi-box warn">' +
+          "<b>⚠️ Prejuízo de " + brl(roi.lucroUn) + "/un!</b> Oferta por " + brl(roi.promoPrice) + " fica abaixo do custo (" + brl(roi.custo) + "). Reduza o % OFF." +
+        "</div>"
+      );
+    }
+    var headLine = "<b>Lucro líquido: +" + brl(roi.lucroUn) + "/un</b> · oferta " + brl(roi.promoPrice) + " (custo " + brl(roi.custo) + " · margem " + fmtPct(roi.margemPromo) + ")";
+    var projLine = "Se vender <b>~" + roi.unSem + " un/sem</b>: <b>+" + brl(roi.lucroSem) + "/sem</b> · <b>+" + brl(roi.lucroMes) + "/mês</b> de lucro extra" + (compact ? "" : " (receita +" + brl(roi.recMes) + "/mês)");
+    return '<div class="roi-box' + (roi.isLowMargin ? " warn" : "") + '"><div>' + headLine + "</div><div>" + projLine + "</div></div>";
+  }
+
+  function getDraftRuleFromForm() {
+    var tipo = ($("r-tipo") || {}).value || draftRuleType || "item_combo";
+    var oItem = ($("r-oitem") || {}).value || "";
+    var gItem = tipo === "item_combo" ? (($("r-gitem") || {}).value || "") : (tipo === "double" ? oItem : "");
+    var gCat = tipo === "cat_combo" ? (($("r-gcat") || {}).value || "") : "";
+    var pct = Math.max(5, Math.min(70, parseInt(($("r-pct") || {}).value, 10) || 15));
+    var hIni = Math.max(0, Math.min(23, parseInt(($("r-hini") || {}).value, 10) || 0));
+    var hFimRaw = parseInt(($("r-hfim") || {}).value, 10);
+    var hFim = isNaN(hFimRaw) ? 23 : Math.max(0, Math.min(23, hFimRaw));
+    return { tipo: tipo, gatilhoItemId: gItem, gatilhoCat: gCat, ofertaItemId: oItem, descPct: pct, horaInicio: hIni, horaFim: hFim };
+  }
+
+  function updateRuleSim() {
+    var box = $("rule-sim");
+    if (!box) return;
+    var r = getDraftRuleFromForm();
+    var roi = calcRuleRoi(r, (S && S.cfg ? S.cfg.menu : []), (S ? S.historico : []));
+    box.innerHTML = renderRuleRoiHtml(roi, false);
   }
 
   function langSwitcherHtml() {
@@ -1017,7 +1386,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
   var hora = function (t) { return new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
   var uid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
   var dig = function (s) { return String(s || "").replace(/\D/g, ""); };
-  var stripAccents = function (s) {
+  function stripAccents(s) {
     var map = {
       "á": "a", "à": "a", "â": "a", "ã": "a", "ä": "a",
       "é": "e", "ê": "e", "ë": "e",
@@ -1026,7 +1395,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       "ú": "u", "û": "u", "ü": "u", "ç": "c"
     };
     return String(s || "").toLowerCase().replace(/[áàâãäéêëíîïóôõöúûüç]/g, function (c) { return map[c] || c; });
-  };
+  }
   var dateKey = function (t) {
     var d = new Date(t);
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -1424,8 +1793,89 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     return Math.round(Number(preco || 0) * (100 - Number(pct || 0))) / 100;
   }
 
+  function activeUpsellRules() {
+    if (appMode === "client_cloud" && clientCloudData && Array.isArray(clientCloudData.upsellRules)) {
+      return clientCloudData.upsellRules;
+    }
+    return (S && Array.isArray(S.upsellRules)) ? S.upsellRules : [];
+  }
+
+  function isHourInWindow(hStart, hEnd) {
+    var hr = new Date().getHours();
+    var s = Number(hStart == null ? 0 : hStart);
+    var e = Number(hEnd == null ? 23 : hEnd);
+    if (s <= e) return hr >= s && hr <= e;
+    return hr >= s || hr <= e;
+  }
+
+  function ruleMatchesCart(rule, appliedMode) {
+    if (!rule || rule.ativo === false) return false;
+    if (!isHourInWindow(rule.horaInicio, rule.horaFim)) return false;
+    var ofItem = menuById(rule.ofertaItemId);
+    if (!ofItem) return false;
+
+    var ids = Object.keys(cart).filter(function (id) { return cart[id] > 0; });
+    if (!ids.length) return false;
+    var qOf = cart[ofItem.id] || 0;
+
+    if (rule.tipo === "double") {
+      if (appliedMode) return qOf >= 2 && (typeof ofItem.estoque !== "number" || ofItem.estoque >= 2);
+      return qOf === 1 && (typeof ofItem.estoque !== "number" || ofItem.estoque >= 2);
+    }
+
+    if (appliedMode) {
+      if (qOf < 1) return false;
+    } else {
+      if (qOf > 0) return false;
+      if (typeof ofItem.estoque === "number" && ofItem.estoque < 1) return false;
+    }
+
+    if (rule.tipo === "bebida_comida") {
+      var hasBar = false, hasOtherKitchen = false;
+      ids.forEach(function (id) {
+        var mm = menuById(id);
+        if (!mm) return;
+        if (isBarSector(mm)) hasBar = true;
+        else if (!appliedMode || id !== ofItem.id) hasOtherKitchen = true;
+      });
+      return hasBar && !hasOtherKitchen;
+    }
+
+    if (rule.tipo === "comida_bebida") {
+      var hasKitchen = false, hasOtherBar = false;
+      ids.forEach(function (id) {
+        var mm = menuById(id);
+        if (!mm) return;
+        if (!isBarSector(mm)) hasKitchen = true;
+        else if (!appliedMode || id !== ofItem.id) hasOtherBar = true;
+      });
+      return hasKitchen && !hasOtherBar;
+    }
+
+    if (rule.tipo === "item_combo") {
+      return !!(rule.gatilhoItemId && rule.gatilhoItemId !== ofItem.id && (cart[rule.gatilhoItemId] || 0) >= 1);
+    }
+
+    if (rule.tipo === "cat_combo") {
+      var targetCat = stripAccents(String(rule.gatilhoCat || ""));
+      if (!targetCat) return false;
+      return ids.some(function (id) {
+        if (id === ofItem.id) return false;
+        var mm = menuById(id);
+        return mm && stripAccents(mm.cat) === targetCat;
+      });
+    }
+
+    return false;
+  }
+
   function syncActivePromo() {
     if (!activePromo || garcom) { activePromo = null; return; }
+    if (activePromo.ruleId) {
+      var foundRule = activeUpsellRules().find(function (r) { return r.id === activePromo.ruleId; });
+      if (!foundRule || !ruleMatchesCart(foundRule, true)) activePromo = null;
+      return;
+    }
     var m = menuById(activePromo.mid);
     var q = cart[activePromo.mid] || 0;
     if (!m) { activePromo = null; return; }
@@ -1452,61 +1902,94 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
   function getUpsellOffer() {
     if (garcom) return null;
     syncActivePromo();
+    var rules = activeUpsellRules();
+
     if (activePromo) {
       var ma = menuById(activePromo.mid);
       if (ma) {
-        var pctA = activePromo.type === "double" ? Number(ma.doublePct || 35) : Number(ma.bumpPct || 15);
+        var rAct = activePromo.ruleId ? rules.find(function (r) { return r.id === activePromo.ruleId; }) : null;
+        var pctA = rAct ? Number(rAct.descPct || 15) : (activePromo.type === "double" ? Number(ma.doublePct || 35) : Number(ma.bumpPct || 15));
         return {
           applied: true,
+          ruleId: rAct ? rAct.id : null,
           type: activePromo.type,
           item: ma,
           pct: pctA,
+          titulo: rAct ? rAct.titulo : "",
           origPrice: Number(ma.preco),
           promoPrice: calcPromoPrice(ma.preco, pctA)
         };
       }
     }
+
     var ids = Object.keys(cart).filter(function (id) { return cart[id] > 0; });
     if (!ids.length) return null;
 
-    // Regra 1 (Maior prioridade): Dose Dupla (1 unidade no carrinho de item com doubleAtivo)
-    for (var i = 0; i < ids.length; i++) {
-      var id = ids[i], m = menuById(id);
-      if (m && m.doubleAtivo && (cart[id] || 0) === 1 && (typeof m.estoque !== "number" || m.estoque >= 2)) {
-        var dPct = Number(m.doublePct || 35);
-        return {
-          applied: false,
-          type: "double",
-          item: m,
-          pct: dPct,
-          origPrice: Number(m.preco),
-          promoPrice: calcPromoPrice(m.preco, dPct)
-        };
+    // Prioridade 1: Motor Dinâmico (regras geradas por IA / Analisador / Dono)
+    var sorted = rules.slice().sort(function (a, b) { return Number(b.prioridade || 50) - Number(a.prioridade || 50); });
+    for (var rx = 0; rx < sorted.length; rx++) {
+      var rr = sorted[rx];
+      if (ruleMatchesCart(rr, false)) {
+        var ofM = menuById(rr.ofertaItemId);
+        if (ofM) {
+          var pctR = Number(rr.descPct || 15);
+          return {
+            applied: false,
+            ruleId: rr.id,
+            type: rr.tipo,
+            item: ofM,
+            pct: pctR,
+            titulo: rr.titulo || "",
+            origPrice: Number(ofM.preco),
+            promoPrice: calcPromoPrice(ofM.preco, pctR)
+          };
+        }
       }
     }
 
-    // Regra 2 (Venda Cruzada Bebida -> Comida): apenas bebidas no carrinho, nenhum item de cozinha
-    var hasBar = false, hasKitchen = false;
-    ids.forEach(function (k) {
-      var mm = menuById(k);
-      if (!mm) return;
-      if (isBarSector(mm)) hasBar = true;
-      else hasKitchen = true;
-    });
-    if (hasBar && !hasKitchen) {
-      var list = activeMenuList();
-      for (var j = 0; j < list.length; j++) {
-        var b = list[j];
-        if (b && b.bumpAtivo && !(cart[b.id] > 0) && (typeof b.estoque !== "number" || b.estoque >= 1)) {
-          var bPct = Number(b.bumpPct || 15);
+    // Prioridade 2 (Fallback legado caso barraca ainda não tenha tabela de regras dinâmica)
+    if (!rules.length) {
+      for (var i = 0; i < ids.length; i++) {
+        var id = ids[i], m = menuById(id);
+        if (m && m.doubleAtivo && (cart[id] || 0) === 1 && (typeof m.estoque !== "number" || m.estoque >= 2)) {
+          var dPct = Number(m.doublePct || 35);
           return {
             applied: false,
-            type: "bump",
-            item: b,
-            pct: bPct,
-            origPrice: Number(b.preco),
-            promoPrice: calcPromoPrice(b.preco, bPct)
+            ruleId: null,
+            type: "double",
+            item: m,
+            pct: dPct,
+            titulo: "",
+            origPrice: Number(m.preco),
+            promoPrice: calcPromoPrice(m.preco, dPct)
           };
+        }
+      }
+
+      var hasBar = false, hasKitchen = false;
+      ids.forEach(function (k) {
+        var mm = menuById(k);
+        if (!mm) return;
+        if (isBarSector(mm)) hasBar = true;
+        else hasKitchen = true;
+      });
+      if (hasBar && !hasKitchen) {
+        var list = activeMenuList();
+        for (var j = 0; j < list.length; j++) {
+          var b = list[j];
+          if (b && b.bumpAtivo && !(cart[b.id] > 0) && (typeof b.estoque !== "number" || b.estoque >= 1)) {
+            var bPct = Number(b.bumpPct || 15);
+            return {
+              applied: false,
+              ruleId: null,
+              type: "bump",
+              item: b,
+              pct: bPct,
+              titulo: "",
+              origPrice: Number(b.preco),
+              promoPrice: calcPromoPrice(b.preco, bPct)
+            };
+          }
         }
       }
     }
@@ -1565,14 +2048,18 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
             "</div>" +
           "</div>";
       } else {
-        var titleTxt = t(offer.type === "double" ? "doubleOfferTitle" : "bumpOfferTitle");
-        var descTxt = esc(t(offer.type === "double" ? "doubleOfferDesc" : "bumpOfferDesc", { nome: mOfNome, pct: offer.pct }));
+        var titleKey = offer.type === "double"
+          ? "doubleOfferTitle"
+          : (offer.type === "comida_bebida" ? "foodToDrinkTitle" : (offer.type === "bebida_comida" || offer.type === "bump" ? "bumpOfferTitle" : "comboOfferTitle"));
+        var titleTxt = (curLang() === "pt" && offer.titulo) ? offer.titulo : t(titleKey);
+        var descKey = offer.type === "double" ? "doubleOfferDesc" : (offer.type === "bebida_comida" || offer.type === "bump" ? "bumpOfferDesc" : "comboOfferDesc");
+        var descTxt = esc(t(descKey, { nome: mOfNome, pct: offer.pct }));
         var btnTxt = esc(t(offer.type === "double" ? "doubleBtn" : "bumpBtn", { pct: offer.pct, preco: brl(offer.promoPrice) }));
         offerHtml =
           '<div class="upsell-card">' +
             '<div class="upsell-hd"><span class="upsell-tag">' + esc(titleTxt) + '</span><span class="chip c-b">-' + offer.pct + "% OFF</span></div>" +
             '<div style="font-size:13.5px;margin-bottom:8px"><b>' + descTxt + '</b><div class="upsell-price"><s>' + brl(offer.origPrice) + "</s> " + esc(offer.type === "double" ? t("secondFor") : t("forPrice")) + brl(offer.promoPrice) + "</div></div>" +
-            '<button type="button" class="pri full sm" data-act="aceitarUpsell" data-v="' + offer.type + "|" + esc(mOf.id) + '">' + btnTxt + "</button>" +
+            '<button type="button" class="pri full sm" data-act="aceitarUpsell" data-v="' + offer.type + "|" + esc(mOf.id) + "|" + esc(offer.ruleId || "") + '">' + btnTxt + "</button>" +
           "</div>";
       }
     }
@@ -1608,7 +2095,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     return (
       '<div class="hero"><small>SISTEMA DE COMANDA DIGITAL</small><h1>PraiaPedido</h1><p style="margin:4px 0 0;opacity:.92;font-size:13px">Sincronização em tempo real entre cliente na areia, garçom, cozinha e dono em casa.</p></div>' +
       '<div class="chips">' +
-        '<button type="button" class="' + (portalTab === "login" ? "on" : "") + '" data-act="ptab" data-v="login">Entrar (Dono/Equipe)</button>' +
+        '<button type="button" class="' + (portalTab === "login" ? "on" : "") + '" data-act="ptab" data-v="login">Entrar (Gestão/Equipe)</button>' +
         '<button type="button" class="' + (portalTab === "signup" ? "on" : "") + '" data-act="ptab" data-v="signup">Criar Barraca</button>' +
         '<button type="button" class="' + (portalTab === "cliente_pin" ? "on" : "") + '" data-act="ptab" data-v="cliente_pin">Sou Cliente</button>' +
       "</div>" +
@@ -2182,6 +2669,111 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
             "</div>"
           );
         }).join("");
+    var rulesList = (S && Array.isArray(S.upsellRules)) ? S.upsellRules : [];
+    var totLucroSem = 0, totLucroMes = 0, totRecMes = 0, refContasSem = 80, refIsBase = true;
+    var ruleRois = {};
+    rulesList.forEach(function (r) {
+      var roi = calcRuleRoi(r, c.menu, S.historico || []);
+      if (roi) {
+        ruleRois[r.id] = roi;
+        refContasSem = roi.contasPorSem;
+        refIsBase = roi.baseRef;
+        if (r.ativo && !roi.isLoss) {
+          totLucroSem += roi.lucroSem;
+          totLucroMes += roi.lucroMes;
+          totRecMes += roi.recMes;
+        }
+      }
+    });
+
+    var RULE_TYPE_LBL = {
+      double: "Dose Dupla",
+      bebida_comida: "Bebida → Comida",
+      comida_bebida: "Comida → Bebida",
+      item_combo: "Item → Complemento",
+      cat_combo: "Categoria → Complemento"
+    };
+    var initialDraftRule = null;
+    if (newRuleOpen && c.menu.length) {
+      initialDraftRule = {
+        tipo: draftRuleType,
+        gatilhoItemId: c.menu[0].id,
+        gatilhoCat: cats[0] || "",
+        ofertaItemId: c.menu[0].id,
+        descPct: 15,
+        horaInicio: 0,
+        horaFim: 23
+      };
+    }
+    var summaryHtml = rulesList.length
+      ? '<div class="roi-summary">' +
+          '<div class="roi-kpi"><small>Lucro extra / sem</small><b class="num">+' + brl(totLucroSem) + "</b></div>" +
+          '<div class="roi-kpi"><small>Lucro extra / mês</small><b class="num">+' + brl(totLucroMes) + "</b></div>" +
+          '<div class="roi-kpi"><small>Receita extra / mês</small><b class="num">+' + brl(totRecMes) + "</b></div>" +
+        '</div><div class="xs" style="margin-bottom:8px">Projeção conservadora (18%–22% de aceitação) para ' + (refIsBase ? "estimativa inicial de " + refContasSem : refContasSem) + " contas/sem — já descontado o custo dos produtos.</div>"
+      : "";
+
+    var rulesCardHtml =
+      '<div class="card"><div class="hd" style="margin-bottom:6px"><div><h3 style="font-size:14.5px">Motor Inteligente de Combos (IA)</h3><div class="s">Simula lucro líquido, receita mensal e protege sua margem</div></div></div>' +
+        summaryHtml +
+        '<div class="btns" style="margin-top:6px;margin-bottom:10px">' +
+          '<button type="button" class="pri sm" data-act="gerarCombosIA"' + (aiBusy ? " disabled" : "") + ">" + (aiBusy ? "Analisando..." : "✨ Gerar sugestões com IA") + "</button>" +
+          '<button type="button" class="sm" data-act="toggleNewRule">' + (newRuleOpen ? "Fechar formulário" : "+ Nova regra manual") + "</button>" +
+        "</div>" +
+        (newRuleOpen
+          ? '<div class="conta" style="margin-bottom:10px">' +
+              '<label for="r-tipo" style="margin-top:2px">Tipo de gatilho</label>' +
+              '<select id="r-tipo">' +
+                '<option value="item_combo"' + (draftRuleType === "item_combo" ? " selected" : "") + ">Quando pedir um Item → Oferecer outro</option>" +
+                '<option value="cat_combo"' + (draftRuleType === "cat_combo" ? " selected" : "") + ">Quando pedir uma Categoria → Oferecer item</option>" +
+                '<option value="comida_bebida"' + (draftRuleType === "comida_bebida" ? " selected" : "") + ">Comida sem Bebida → Oferecer bebida</option>" +
+                '<option value="bebida_comida"' + (draftRuleType === "bebida_comida" ? " selected" : "") + ">Só Bebida → Oferecer petisco</option>" +
+                '<option value="double"' + (draftRuleType === "double" ? " selected" : "") + ">Dose Dupla (2ª unidade do item)</option>" +
+              "</select>" +
+              '<div id="rule-gitem-wrap"' + (draftRuleType === "item_combo" ? "" : " hidden") + '><label for="r-gitem">Item gatilho (se o cliente pedir...)</label><select id="r-gitem">' + c.menu.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.nome) + "</option>"; }).join("") + "</select></div>" +
+              '<div id="rule-gcat-wrap"' + (draftRuleType === "cat_combo" ? "" : " hidden") + '><label for="r-gcat">Categoria gatilho (se o cliente pedir...)</label><select id="r-gcat">' + cats.map(function (ct) { return '<option value="' + esc(ct) + '">' + esc(ct) + "</option>"; }).join("") + "</select></div>" +
+              '<label for="r-oitem">Item ofertado com desconto</label><select id="r-oitem">' + c.menu.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.nome) + " (" + brl(m.preco) + " · custo " + brl(m.custo || 0) + ")</option>"; }).join("") + "</select>" +
+              '<div class="row3">' +
+                '<div><label for="r-pct">% OFF</label><input id="r-pct" type="number" min="5" max="70" value="15"></div>' +
+                '<div><label for="r-hini">De (h)</label><input id="r-hini" type="number" min="0" max="23" value="0"></div>' +
+                '<div><label for="r-hfim">Até (h)</label><input id="r-hfim" type="number" min="0" max="23" value="23"></div>' +
+              "</div>" +
+              '<label for="r-titulo">Título da oferta (opcional)</label><input id="r-titulo" placeholder="Ex: Combo Café na Areia">' +
+              '<div id="rule-sim" style="margin-top:8px">' + (initialDraftRule ? renderRuleRoiHtml(calcRuleRoi(initialDraftRule, c.menu, S.historico || []), false) : "") + "</div>" +
+              '<div class="btns" style="margin-top:10px"><button type="button" class="sm" data-act="toggleNewRule">Cancelar</button><button type="button" class="pri sm" data-act="salvaRule">Salvar regra</button></div>' +
+            "</div>"
+          : "") +
+        (rulesList.length === 0
+          ? '<p class="m" style="margin:4px 0 0">Nenhuma regra dinâmica criada ainda. Toque em "Gerar sugestões com IA".</p>'
+          : rulesList.map(function (r) {
+              var ofM = menuById(r.ofertaItemId);
+              var gM = r.gatilhoItemId ? menuById(r.gatilhoItemId) : null;
+              var condTxt = r.tipo === "double"
+                ? ("2ª unidade de " + (ofM ? ofM.nome : "Item"))
+                : (r.tipo === "bebida_comida"
+                  ? ("Só bebida → " + (ofM ? ofM.nome : "Item"))
+                  : (r.tipo === "comida_bebida"
+                    ? ("Comida s/ bebida → " + (ofM ? ofM.nome : "Item"))
+                    : (r.tipo === "cat_combo"
+                      ? (r.gatilhoCat + " → " + (ofM ? ofM.nome : "Item"))
+                      : ((gM ? gM.nome : "Item") + " → " + (ofM ? ofM.nome : "Item")))));
+              var origTag = r.origem === "ia" ? "IA Gemini" : (r.origem === "auto" ? "Smart" : "Manual");
+              var winTxt = (Number(r.horaInicio || 0) === 0 && Number(r.horaFim == null ? 23 : r.horaFim) === 23)
+                ? "Dia todo"
+                : (String(r.horaInicio || 0).padStart(2, "0") + "h–" + String(r.horaFim == null ? 23 : r.horaFim).padStart(2, "0") + "h");
+              var roiHtml = renderRuleRoiHtml(ruleRois[r.id], false);
+              return (
+                '<div class="line" style="flex-direction:column;align-items:stretch;gap:6px">' +
+                  '<div class="hd"><div><b>' + esc(condTxt) + '</b> <span class="chip c-b">-' + Number(r.descPct || 15) + '%</span> <span class="chip ' + (r.ativo ? "c-e" : "c-x") + '">' + esc(origTag) + '</span>' +
+                    '<div class="s">' + esc(RULE_TYPE_LBL[r.tipo] || r.tipo) + " · " + esc(winTxt) + (r.titulo ? " · " + esc(r.titulo) : "") + "</div>" +
+                    (r.motivo ? '<div class="xs" style="margin-top:2px">' + esc(r.motivo) + "</div>" : "") +
+                  '</div><div class="rt"><button type="button" class="sm" data-act="toggleRule" data-v="' + esc(r.id) + '">' + (r.ativo ? "Ativa" : "Pausada") + '</button><button type="button" class="dng-soft sm" data-act="removeRule" data-v="' + esc(r.id) + '">✕</button></div></div>' +
+                  roiHtml +
+                "</div>"
+              );
+            }).join("")) +
+      "</div>";
+
     return (
       '<div class="web-grid-2">' +
         '<div>' +
@@ -2234,13 +2826,16 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
             '<div class="btns">' + (ed ? '<button type="button" data-act="cancelaEd">Cancelar</button>' : "") + '<button type="button" class="pri" data-act="salvaItem">' + (ed ? "Atualizar item" : "Adicionar item") + "</button></div>" +
           "</div>" +
         "</div>" +
-        '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Itens cadastrados (' + c.menu.length + ")</h3>" +
-          '<div class="chips" style="padding-bottom:6px">' +
-            ["Todas"].concat(usedCats).map(function (ct) {
-              return '<button type="button" class="' + (adminCatFilter === ct ? "on" : "") + '" data-act="adminCat" data-v="' + esc(ct) + '">' + esc(ct) + "</button>";
-            }).join("") +
+        '<div>' +
+          rulesCardHtml +
+          '<div class="card"><h3 style="font-size:14.5px;margin-bottom:8px">Itens cadastrados (' + c.menu.length + ")</h3>" +
+            '<div class="chips" style="padding-bottom:6px">' +
+              ["Todas"].concat(usedCats).map(function (ct) {
+                return '<button type="button" class="' + (adminCatFilter === ct ? "on" : "") + '" data-act="adminCat" data-v="' + esc(ct) + '">' + esc(ct) + "</button>";
+              }).join("") +
+            "</div>" +
+            groupedItemsHtml +
           "</div>" +
-          groupedItemsHtml +
         "</div>" +
       "</div>"
     );
@@ -2887,12 +3482,12 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     },
     fecharRevisao: function () { reviewOpen = false; render(); },
     aceitarUpsell: function (v) {
-      var parts = String(v || "").split("|"), tp = parts[0], mid = parts[1], it = menuById(mid);
+      var parts = String(v || "").split("|"), tp = parts[0], mid = parts[1], rid = parts[2] || "", it = menuById(mid);
       if (!it) return;
       var q = cart[mid] || 0;
       if (typeof it.estoque === "number" && q + 1 > it.estoque) { toast(t("stockLimitToast", { n: it.estoque, nome: itemName(it) })); return; }
       cart[mid] = q + 1;
-      activePromo = { type: tp, mid: mid };
+      activePromo = { type: tp, mid: mid, ruleId: rid || null };
       syncActivePromo();
       toast(t("offerAppliedToast"));
       render();
@@ -3019,7 +3614,10 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         for (var idC in cart) {
           if (cart[idC] > 0) {
             var itemObj = { mid: idC, q: cart[idC], d: divSet[idC] ? 1 : 0 };
-            if (activePromo && activePromo.mid === idC) itemObj.promo = activePromo.type;
+            if (activePromo && activePromo.mid === idC) {
+              itemObj.promo = activePromo.type;
+              if (activePromo.ruleId) itemObj.ruleId = activePromo.ruleId;
+            }
             payloadItems.push(itemObj);
           }
         }
@@ -3041,6 +3639,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       var pid = garcom ? ($("gpid") || {}).value : LS.get("bp-pid");
       var pe = (com.pess || {})[pid];
       if (!pe) { toast("Informe ou selecione a pessoa do pedido."); return; }
+      var rActOrd = (activePromo && activePromo.ruleId) ? activeUpsellRules().find(function (r) { return r.id === activePromo.ruleId; }) : null;
       var itens = [], stockConsume = [];
       for (var id in cart) {
         var q = cart[id], m = menuById(id);
@@ -3048,7 +3647,12 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
         if (typeof m.estoque === "number" && q > m.estoque) { toast(t("stockLimitToast", { n: m.estoque, nome: itemName(m) })); return; }
         stockConsume.push({ mid: m.id, q: q });
         var divFlag = divSet[id] ? 1 : 0;
-        if (!garcom && activePromo && activePromo.mid === id && activePromo.type === "double" && m.doubleAtivo && q >= 2) {
+        if (!garcom && activePromo && activePromo.mid === id && rActOrd && q >= (rActOrd.tipo === "double" ? 2 : 1)) {
+          var rPct = Number(rActOrd.descPct || 15);
+          var rLbl = rActOrd.tipo === "double" ? (" (2ª Dose -" + rPct + "%)") : (" (Combo -" + rPct + "%)");
+          itens.push({ mid: m.id, n: m.nome + rLbl, p: calcPromoPrice(m.preco, rPct), custo: m.custo || 0, q: 1, d: divFlag, s: "novo", set: m.set, promo: rActOrd.tipo });
+          if (q > 1) itens.push({ mid: m.id, n: m.nome, p: m.preco, custo: m.custo || 0, q: q - 1, d: divFlag, s: "novo", set: m.set });
+        } else if (!garcom && activePromo && activePromo.mid === id && activePromo.type === "double" && m.doubleAtivo && q >= 2) {
           var dPct = Number(m.doublePct || 35);
           itens.push({ mid: m.id, n: m.nome, p: m.preco, custo: m.custo || 0, q: q - 1, d: divFlag, s: "novo", set: m.set });
           itens.push({ mid: m.id, n: m.nome + " (2ª Dose -" + dPct + "%)", p: calcPromoPrice(m.preco, dPct), custo: m.custo || 0, q: 1, d: divFlag, s: "novo", set: m.set, promo: "double" });
@@ -3395,6 +3999,112 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
       var box = $("box-new-sec"); if (box) box.hidden = true;
       toast("Setor criado: " + val);
     },
+    gerarCombosIA: async function () {
+      if (aiBusy) return;
+      var menu = cfg().menu || [];
+      if (menu.length < 2) { toast("Cadastre pelo menos 2 itens no cardápio."); return; }
+      aiBusy = true;
+      render();
+      var summary = buildSalesSummary(menu, S.historico || []);
+      var aiRules = null;
+      if (appMode === "owner_cloud" && window.PraiaCloud && typeof window.PraiaCloud.suggestUpsellsAI === "function") {
+        aiRules = await window.PraiaCloud.suggestUpsellsAI(menu, summary);
+      }
+      var usedAi = !!(aiRules && aiRules.length);
+      var nextRules = usedAi ? aiRules : generateLocalSmartRules(menu, S.historico || []);
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.replaceAiUpsellRules(S.barraca_id, nextRules);
+          aiBusy = false;
+          toast(usedAi ? ("✨ " + nextRules.length + " combos gerados com IA Gemini!") : (nextRules.length + " sugestões inteligentes geradas pela margem e vendas!"));
+          await refreshOwnerCloud(false);
+          return;
+        } catch (err) {
+          aiBusy = false;
+          toast("Erro ao salvar regras: " + (err.message || err));
+          render();
+          return;
+        }
+      }
+      var manuais = (S.upsellRules || []).filter(function (r) { return r.origem === "manual"; });
+      S.upsellRules = nextRules.concat(manuais);
+      aiBusy = false;
+      toast(nextRules.length + " sugestões inteligentes atualizadas!");
+      saveDemo();
+    },
+    toggleNewRule: function () {
+      newRuleOpen = !newRuleOpen;
+      render();
+    },
+    salvaRule: async function () {
+      var tipo = ($("r-tipo") || {}).value || "item_combo";
+      var gItem = tipo === "item_combo" ? (($("r-gitem") || {}).value || null) : null;
+      var gCat = tipo === "cat_combo" ? String(($("r-gcat") || {}).value || "").trim() : "";
+      var oItem = ($("r-oitem") || {}).value || "";
+      var pct = Math.max(5, Math.min(70, parseInt(($("r-pct") || {}).value, 10) || 15));
+      var hIni = Math.max(0, Math.min(23, parseInt(($("r-hini") || {}).value, 10) || 0));
+      var hFimRaw = parseInt(($("r-hfim") || {}).value, 10);
+      var hFim = isNaN(hFimRaw) ? 23 : Math.max(0, Math.min(23, hFimRaw));
+      var titulo = String(($("r-titulo") || {}).value || "").trim();
+      if (!oItem) { toast("Escolha o item ofertado."); return; }
+      if (tipo === "double") gItem = oItem;
+      if (tipo === "item_combo" && gItem === oItem) { toast("Escolha um item ofertado diferente do gatilho."); return; }
+      if (tipo === "cat_combo" && !gCat) { toast("Escolha a categoria gatilho."); return; }
+      var ruleObj = {
+        ativo: true,
+        prioridade: 88,
+        tipo: tipo,
+        gatilhoItemId: gItem,
+        gatilhoCat: gCat,
+        ofertaItemId: oItem,
+        descPct: pct,
+        horaInicio: hIni,
+        horaFim: hFim,
+        titulo: titulo,
+        motivo: "Regra personalizada criada pela gestão.",
+        origem: "manual"
+      };
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.saveUpsellRule(S.barraca_id, ruleObj);
+          newRuleOpen = false;
+          toast("Regra de combo salva!");
+          await refreshOwnerCloud(false);
+        } catch (err) { toast("Erro: " + (err.message || err)); }
+        return;
+      }
+      ruleObj.id = "r-" + uid();
+      S.upsellRules = [ruleObj].concat(S.upsellRules || []);
+      newRuleOpen = false;
+      toast("Regra de combo criada!");
+      saveDemo();
+    },
+    toggleRule: async function (id) {
+      var r = (S.upsellRules || []).find(function (x) { return x.id === id; });
+      if (!r) return;
+      r.ativo = !r.ativo;
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.toggleUpsellRule(id, r.ativo);
+          await refreshOwnerCloud(true);
+        } catch (err) { toast("Erro: " + (err.message || err)); }
+      }
+      toast(r.ativo ? "Regra ativada." : "Regra pausada.");
+      saveDemo();
+    },
+    removeRule: async function (id) {
+      if (appMode === "owner_cloud") {
+        try {
+          await window.PraiaCloud.deleteUpsellRule(id);
+          toast("Regra removida.");
+          await refreshOwnerCloud(false);
+        } catch (err) { toast("Erro: " + (err.message || err)); }
+        return;
+      }
+      S.upsellRules = (S.upsellRules || []).filter(function (x) { return x.id !== id; });
+      toast("Regra removida.");
+      saveDemo();
+    },
     traduzirItem: async function () {
       var n = String(($("inome") || {}).value || "").trim();
       var ds = String(($("idesc") || {}).value || "").trim();
@@ -3528,6 +4238,7 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
     if (e.target.id === "pn") { draftGuestNome = e.target.value; return; }
     if (e.target.id === "fone") { draftGuestFone = e.target.value; return; }
     if (e.target.id === "ped-obs") { draftOrderObs = e.target.value; return; }
+    if (e.target.id === "r-pct" || e.target.id === "r-hini" || e.target.id === "r-hfim") { updateRuleSim(); return; }
     if (e.target.id === "busca") {
       var posStart = e.target.selectionStart, posEnd = e.target.selectionEnd;
       busca = e.target.value;
@@ -3539,7 +4250,15 @@ label{font-size:12.5px;font-weight:700;display:block;margin:10px 0 4px}
 
   document.addEventListener("change", function (e) {
     if (!e.target) return;
-    if (e.target.id === "icat" && e.target.value === "__new__") {
+    if (e.target.id === "r-tipo") {
+      draftRuleType = e.target.value;
+      var gw = $("rule-gitem-wrap"), gcw = $("rule-gcat-wrap");
+      if (gw) gw.hidden = (draftRuleType !== "item_combo");
+      if (gcw) gcw.hidden = (draftRuleType !== "cat_combo");
+      updateRuleSim();
+    } else if (e.target.id === "r-oitem" || e.target.id === "r-gitem" || e.target.id === "r-gcat") {
+      updateRuleSim();
+    } else if (e.target.id === "icat" && e.target.value === "__new__") {
       var bC = $("box-new-cat"); if (bC) bC.hidden = false;
       var elC = $("icat-new"); if (elC) elC.focus();
     } else if (e.target.id === "iset" && e.target.value === "__new__") {
