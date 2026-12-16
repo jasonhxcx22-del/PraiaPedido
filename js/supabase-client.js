@@ -210,7 +210,8 @@
         client.from("historico_vendas").select("*").eq("barraca_id", bar.id).order("fechada_em", { ascending: false }).limit(200),
         client.from("estoque_log").select("*").eq("barraca_id", bar.id).order("ts", { ascending: false }).limit(120),
         client.from("barraca_membros").select("*").eq("barraca_id", bar.id).order("created_at", { ascending: true }),
-        client.from("barraca_convites").select("*").eq("barraca_id", bar.id).eq("usado", false).order("created_at", { ascending: false })
+        client.from("barraca_convites").select("*").eq("barraca_id", bar.id).eq("usado", false).order("created_at", { ascending: false }),
+        client.from("upsell_rules").select("*").eq("barraca_id", bar.id).order("prioridade", { ascending: false }).order("created_at", { ascending: false })
       );
     }
 
@@ -282,6 +283,7 @@
     var estLog = [];
     var membros = [];
     var convites = [];
+    var upsellRules = [];
 
     if (myRole === "dono") {
       if (results[3] && !results[3].error) {
@@ -319,6 +321,25 @@
       if (results[6] && !results[6].error) {
         convites = results[6].data || [];
       }
+      if (results[7] && !results[7].error) {
+        upsellRules = (results[7].data || []).map(function (r) {
+          return {
+            id: r.id,
+            ativo: !!r.ativo,
+            prioridade: Number(r.prioridade || 50),
+            tipo: r.tipo,
+            gatilhoItemId: r.gatilho_item_id || null,
+            gatilhoCat: r.gatilho_cat || "",
+            ofertaItemId: r.oferta_item_id,
+            descPct: Number(r.desc_pct || 15),
+            horaInicio: Number(r.hora_inicio == null ? 0 : r.hora_inicio),
+            horaFim: Number(r.hora_fim == null ? 23 : r.hora_fim),
+            titulo: r.titulo || "",
+            motivo: r.motivo || "",
+            origem: r.origem || "manual"
+          };
+        });
+      }
     }
 
     return {
@@ -340,7 +361,8 @@
       historico: historico,
       estLog: estLog,
       membros: membros,
-      convites: convites
+      convites: convites,
+      upsellRules: upsellRules
     };
   }
 
@@ -561,12 +583,75 @@
     if (res.error) throw res.error;
   }
 
-  // ---- Edge Function de Tradução (Gemini 2.5 Flash com fallback gracioso) ----
+  // ---- Regras Dinâmicas de Combos / Upsell ----
 
-  async function callTranslateEdge(body) {
+  async function saveUpsellRule(barracaId, rule) {
+    var client = initClient();
+    var payload = {
+      barraca_id: barracaId,
+      ativo: rule.ativo !== false,
+      prioridade: Math.max(1, Math.min(100, Number(rule.prioridade || 60))),
+      tipo: rule.tipo,
+      gatilho_item_id: rule.gatilhoItemId || null,
+      gatilho_cat: rule.gatilhoCat || "",
+      oferta_item_id: rule.ofertaItemId,
+      desc_pct: Math.max(5, Math.min(70, Number(rule.descPct || 15))),
+      hora_inicio: Math.max(0, Math.min(23, Number(rule.horaInicio == null ? 0 : rule.horaInicio))),
+      hora_fim: Math.max(0, Math.min(23, Number(rule.horaFim == null ? 23 : rule.horaFim))),
+      titulo: String(rule.titulo || "").trim().slice(0, 80),
+      motivo: String(rule.motivo || "").trim().slice(0, 200),
+      origem: rule.origem || "manual"
+    };
+    var res = rule.id
+      ? await client.from("upsell_rules").update(payload).eq("id", rule.id).select().single()
+      : await client.from("upsell_rules").insert(payload).select().single();
+    if (res.error) throw res.error;
+    return res.data;
+  }
+
+  async function replaceAiUpsellRules(barracaId, rules) {
+    var client = initClient();
+    var delRes = await client.from("upsell_rules").delete().eq("barraca_id", barracaId).in("origem", ["ia", "auto"]);
+    if (delRes.error) throw delRes.error;
+    if (!rules || !rules.length) return [];
+    var rows = rules.map(function (r) {
+      return {
+        barraca_id: barracaId,
+        ativo: r.ativo !== false,
+        prioridade: Math.max(1, Math.min(100, Number(r.prioridade || 60))),
+        tipo: r.tipo,
+        gatilho_item_id: r.gatilhoItemId || null,
+        gatilho_cat: r.gatilhoCat || "",
+        oferta_item_id: r.ofertaItemId,
+        desc_pct: Math.max(5, Math.min(70, Number(r.descPct || 15))),
+        hora_inicio: Math.max(0, Math.min(23, Number(r.horaInicio == null ? 0 : r.horaInicio))),
+        hora_fim: Math.max(0, Math.min(23, Number(r.horaFim == null ? 23 : r.horaFim))),
+        titulo: String(r.titulo || "").trim().slice(0, 80),
+        motivo: String(r.motivo || "").trim().slice(0, 200),
+        origem: r.origem || "auto"
+      };
+    });
+    var insRes = await client.from("upsell_rules").insert(rows).select();
+    if (insRes.error) throw insRes.error;
+    return insRes.data || [];
+  }
+
+  async function toggleUpsellRule(ruleId, ativo) {
+    var res = await initClient().from("upsell_rules").update({ ativo: !!ativo }).eq("id", ruleId);
+    if (res.error) throw res.error;
+  }
+
+  async function deleteUpsellRule(ruleId) {
+    var res = await initClient().from("upsell_rules").delete().eq("id", ruleId);
+    if (res.error) throw res.error;
+  }
+
+  // ---- Edge Function de Tradução + Sugestão de Combos (Gemini 2.5 Flash com fallback gracioso) ----
+
+  async function callTranslateEdge(body, timeoutMs) {
     if (!navigator.onLine || typeof fetch !== "function") return null;
     var ctrl = typeof AbortController === "function" ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) try { ctrl.abort(); } catch (e) {} }, 4500);
+    var timer = setTimeout(function () { if (ctrl) try { ctrl.abort(); } catch (e) {} }, timeoutMs || 4500);
     try {
       var session = await getSession();
       var token = (session && session.access_token) ? session.access_token : SUPABASE_PUBLISHABLE_KEY;
@@ -604,6 +689,27 @@
   async function translateObsToPtAI(text, lang) {
     var data = await callTranslateEdge({ mode: "obs_to_pt", text: text, lang: lang || "en" });
     return (data && data.pt) ? String(data.pt).trim() : null;
+  }
+
+  async function suggestUpsellsAI(menu, salesSummary) {
+    var data = await callTranslateEdge({ mode: "suggest_upsells", menu: menu, salesSummary: salesSummary || {} }, 10000);
+    if (!data || !Array.isArray(data.rules) || !data.rules.length) return null;
+    return data.rules.map(function (r) {
+      return {
+        ativo: true,
+        prioridade: Number(r.prioridade || 70),
+        tipo: r.tipo,
+        gatilhoItemId: r.gatilho_item_id || null,
+        gatilhoCat: r.gatilho_cat || "",
+        ofertaItemId: r.oferta_item_id,
+        descPct: Number(r.desc_pct || 15),
+        horaInicio: Number(r.hora_inicio == null ? 0 : r.hora_inicio),
+        horaFim: Number(r.hora_fim == null ? 23 : r.hora_fim),
+        titulo: r.titulo || "",
+        motivo: r.motivo || "",
+        origem: "ia"
+      };
+    });
   }
 
   // ---- RPCs do Cliente (Banhista) + Fila Offline 4G ----
@@ -823,6 +929,10 @@
     updatePedido: updatePedido,
     insertSaleHistory: insertSaleHistory,
     closeAllOpenComandas: closeAllOpenComandas,
+    saveUpsellRule: saveUpsellRule,
+    replaceAiUpsellRules: replaceAiUpsellRules,
+    toggleUpsellRule: toggleUpsellRule,
+    deleteUpsellRule: deleteUpsellRule,
     getDeviceId: getDeviceId,
     clientEnterByPin: clientEnterByPin,
     clientGetState: clientGetState,
@@ -831,6 +941,7 @@
     clientCallService: clientCallService,
     translateMenuItemAI: translateMenuItemAI,
     translateObsToPtAI: translateObsToPtAI,
+    suggestUpsellsAI: suggestUpsellsAI,
     getPendingQueueCount: getPendingQueueCount,
     onQueueChange: onQueueChange,
     flushOfflineQueue: flushOfflineQueue
