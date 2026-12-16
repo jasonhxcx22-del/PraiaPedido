@@ -227,6 +227,10 @@
         set: m.setor,
         nome: m.nome,
         desc: m.descr || "",
+        nomeEn: m.nome_en || "",
+        descEn: m.descr_en || "",
+        nomeEs: m.nome_es || "",
+        descEs: m.descr_es || "",
         preco: Number(m.preco),
         custo: Number(m.custo || 0),
         estoque: Number(m.estoque || 0),
@@ -265,6 +269,8 @@
           pn: p.pn,
           por: p.por,
           obs: p.obs || "",
+          obsOrig: p.obs_orig || "",
+          obsLang: p.obs_lang || "pt",
           em: new Date(p.em).getTime(),
           ph: p.pronto_em ? new Date(p.pronto_em).getTime() : null,
           itens: Array.isArray(p.itens) ? p.itens : []
@@ -422,6 +428,10 @@
       setor: item.set,
       nome: item.nome,
       descr: item.desc || "",
+      nome_en: item.nomeEn || "",
+      descr_en: item.descEn || "",
+      nome_es: item.nomeEs || "",
+      descr_es: item.descEs || "",
       preco: item.preco,
       custo: item.custo || 0,
       estoque: item.estoque,
@@ -439,13 +449,25 @@
       return await client.from("menu_items").insert(dataPayload).select().single();
     }
     var res = await execSave(payload);
-    if (res.error && (String(res.error.message || "").indexOf("double_") !== -1 || String(res.error.message || "").indexOf("bump_") !== -1)) {
+    if (res.error) {
+      var errMsg = String(res.error.message || "");
       var fallbackPayload = Object.assign({}, payload);
-      delete fallbackPayload.double_ativo;
-      delete fallbackPayload.double_desc_pct;
-      delete fallbackPayload.bump_ativo;
-      delete fallbackPayload.bump_desc_pct;
-      res = await execSave(fallbackPayload);
+      var changedFallback = false;
+      if (errMsg.indexOf("nome_en") !== -1 || errMsg.indexOf("descr_en") !== -1 || errMsg.indexOf("nome_es") !== -1 || errMsg.indexOf("descr_es") !== -1) {
+        delete fallbackPayload.nome_en;
+        delete fallbackPayload.descr_en;
+        delete fallbackPayload.nome_es;
+        delete fallbackPayload.descr_es;
+        changedFallback = true;
+      }
+      if (errMsg.indexOf("double_") !== -1 || errMsg.indexOf("bump_") !== -1) {
+        delete fallbackPayload.double_ativo;
+        delete fallbackPayload.double_desc_pct;
+        delete fallbackPayload.bump_ativo;
+        delete fallbackPayload.bump_desc_pct;
+        changedFallback = true;
+      }
+      if (changedFallback) res = await execSave(fallbackPayload);
     }
     if (res.error) throw res.error;
     return res.data;
@@ -539,6 +561,51 @@
     if (res.error) throw res.error;
   }
 
+  // ---- Edge Function de Tradução (Gemini 2.5 Flash com fallback gracioso) ----
+
+  async function callTranslateEdge(body) {
+    if (!navigator.onLine || typeof fetch !== "function") return null;
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) try { ctrl.abort(); } catch (e) {} }, 4500);
+    try {
+      var session = await getSession();
+      var token = (session && session.access_token) ? session.access_token : SUPABASE_PUBLISHABLE_KEY;
+      var resp = await fetch(SUPABASE_URL + "/functions/v1/translate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify(body),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      clearTimeout(timer);
+      if (!resp.ok) return null;
+      var data = await resp.json();
+      return (data && data.ok) ? data : null;
+    } catch (e) {
+      clearTimeout(timer);
+      return null;
+    }
+  }
+
+  async function translateMenuItemAI(nome, desc) {
+    var data = await callTranslateEdge({ mode: "menu_item", nome: nome, desc: desc || "" });
+    if (!data) return null;
+    return {
+      nomeEn: data.nome_en || "",
+      descEn: data.desc_en || "",
+      nomeEs: data.nome_es || "",
+      descEs: data.desc_es || ""
+    };
+  }
+
+  async function translateObsToPtAI(text, lang) {
+    var data = await callTranslateEdge({ mode: "obs_to_pt", text: text, lang: lang || "en" });
+    return (data && data.pt) ? String(data.pt).trim() : null;
+  }
+
   // ---- RPCs do Cliente (Banhista) + Fila Offline 4G ----
 
   async function clientEnterByPin(slug, gs, pin) {
@@ -598,8 +665,19 @@
       p_pid: params.pid,
       p_items: params.items,
       p_idempotency_key: params.idempotencyKey,
-      p_obs: params.obs || ""
+      p_obs: params.obs || "",
+      p_obs_orig: params.obsOrig || "",
+      p_obs_lang: params.obsLang || "pt"
     });
+    if (res.error && String(res.error.message || "").indexOf("client_place_order") !== -1) {
+      res = await client.rpc("client_place_order", {
+        p_tok: params.tok,
+        p_pid: params.pid,
+        p_items: params.items,
+        p_idempotency_key: params.idempotencyKey,
+        p_obs: params.obs || ""
+      });
+    }
     if (res.error && String(res.error.message || "").indexOf("client_place_order") !== -1) {
       res = await client.rpc("client_place_order", {
         p_tok: params.tok,
@@ -611,10 +689,12 @@
     return res;
   }
 
-  async function clientPlaceOrder(tok, pid, items, obs) {
+  async function clientPlaceOrder(tok, pid, items, obs, obsOrig, obsLang) {
     var key = genIdempotencyKey();
     var cleanObs = String(obs || "").trim().slice(0, 240);
-    var payload = { type: "order", tok: tok, pid: pid, items: items, obs: cleanObs, idempotencyKey: key, createdAt: Date.now() };
+    var cleanOrig = String(obsOrig || "").trim().slice(0, 240);
+    var cleanLang = (obsLang === "en" || obsLang === "es") ? obsLang : "pt";
+    var payload = { type: "order", tok: tok, pid: pid, items: items, obs: cleanObs, obsOrig: cleanOrig, obsLang: cleanLang, idempotencyKey: key, createdAt: Date.now() };
     var client = initClient();
 
     if (!client || !navigator.onLine) {
@@ -749,6 +829,8 @@
     clientRegisterGuest: clientRegisterGuest,
     clientPlaceOrder: clientPlaceOrder,
     clientCallService: clientCallService,
+    translateMenuItemAI: translateMenuItemAI,
+    translateObsToPtAI: translateObsToPtAI,
     getPendingQueueCount: getPendingQueueCount,
     onQueueChange: onQueueChange,
     flushOfflineQueue: flushOfflineQueue
