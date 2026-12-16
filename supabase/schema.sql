@@ -30,7 +30,7 @@ create table if not exists public.menu_items (
   id uuid primary key default gen_random_uuid(),
   barraca_id uuid not null references public.barracas(id) on delete cascade,
   cat text not null default 'Bebidas',
-  setor text not null default 'coz' check (setor in ('bar', 'coz')),
+  setor text not null default 'Cozinha',
   nome text not null,
   descr text not null default '',
   preco numeric(10, 2) not null check (preco > 0),
@@ -49,7 +49,7 @@ create table if not exists public.comandas (
   aberta boolean not null default true,
   aberta_em timestamptz not null default now(),
   fechada_em timestamptz,
-  tok text not null unique default encode(gen_random_bytes(8), 'hex'),
+  tok text not null unique default substr(replace(gen_random_uuid()::text, '-', ''), 1, 16),
   pin char(4) not null,
   pess jsonb not null default '{}'::jsonb,
   pagos jsonb not null default '[]'::jsonb,
@@ -255,7 +255,7 @@ begin
   v_slug := regexp_replace(lower(v_clean_name), '[^a-z0-9]+', '-', 'g');
   v_slug := trim(both '-' from v_slug);
   if length(v_slug) < 3 then v_slug := 'barraca'; end if;
-  v_slug := left(v_slug, 24) || '-' || substr(encode(gen_random_bytes(2), 'hex'), 1, 4);
+  v_slug := left(v_slug, 24) || '-' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 4);
 
   insert into public.barracas (owner_id, slug, nome, gs_count, pal)
   values (v_uid, v_slug, v_clean_name, greatest(1, least(100, coalesce(p_gs, 20))), '3')
